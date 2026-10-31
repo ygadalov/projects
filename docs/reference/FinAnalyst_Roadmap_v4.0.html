@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIN ANALYST — План развития v4.0</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    :root{
+        --ink:#0f172a; --body:#1e293b; --muted:#64748b; --faint:#94a3b8;
+        --line:#e2e8f0; --line2:#f1f5f9; --bg:#ffffff; --soft:#f8fafc;
+        --primary:#2563eb; --primary-light:#eff6ff;
+        --accent:#7c3aed; --green:#059669; --amber:#d97706; --red:#dc2626;
+        --maxw:880px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+        font-family:'Manrope',system-ui,sans-serif; color:var(--body);
+        background:var(--soft); line-height:1.62; font-size:15px;
+        -webkit-font-smoothing:antialiased;
+    }
+    .page{
+        max-width:var(--maxw); margin:0 auto; background:var(--bg);
+        padding:64px 72px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+    }
+    h1,h2,h3,h4{color:var(--ink); font-weight:800; line-height:1.25; letter-spacing:-0.01em;}
+    h2{font-size:26px; margin:0 0 4px; padding-top:8px;}
+    h3{font-size:19px; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+    h4{font-size:15.5px; font-weight:700; margin:24px 0 8px; color:var(--body);}
+    p{margin:0 0 13px;}
+    ul,ol{margin:0 0 14px; padding-left:22px;}
+    li{margin:5px 0;}
+    a{color:var(--primary); text-decoration:none;}
+    strong{font-weight:700; color:var(--ink);}
+    code{font-family:'JetBrains Mono',monospace; font-size:.88em; background:var(--primary-light);
+        color:#1e40af; padding:1px 6px; border-radius:5px; font-weight:500;}
+    .lead{font-size:16.5px; color:var(--muted); line-height:1.6;}
+    .sec-num{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700;
+        color:var(--primary); letter-spacing:.06em; display:block; margin-bottom:2px;}
+    section{margin-bottom:8px; padding-top:20px;}
+    section + section{border-top:1px solid var(--line2);}
+    .note{border-left:4px solid var(--primary); background:var(--primary-light);
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .warn{border-left:4px solid var(--amber); background:#fffbeb;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .danger{border-left:4px solid var(--red); background:#fef2f2;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .ok{border-left:4px solid var(--green); background:#f0fdf4;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .note .tag,.warn .tag,.danger .tag,.ok .tag{font-weight:800; font-size:11px;
+        text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:3px;}
+    .note .tag{color:var(--primary);} .warn .tag{color:var(--amber);}
+    .danger .tag{color:var(--red);} .ok .tag{color:var(--green);}
+    table{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px;}
+    th{background:var(--soft); text-align:left; font-weight:700; color:var(--ink);
+        padding:9px 12px; border:1px solid var(--line); font-size:12.5px;}
+    td{padding:8px 12px; border:1px solid var(--line); vertical-align:top;}
+    td code{font-size:.85em;}
+    tr:nth-child(even) td{background:#fcfdfe;}
+    pre{font-family:'JetBrains Mono',monospace; font-size:12.5px; line-height:1.6;
+        background:var(--soft); border:1px solid var(--line); border-radius:8px;
+        padding:13px 16px; margin:14px 0; overflow-x:auto; color:#334155;}
+    /* Код задачи в заголовке пункта */
+    .id{font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:700;
+        letter-spacing:.04em; color:#fff; background:var(--primary);
+        padding:2px 8px; border-radius:6px; margin-right:9px; vertical-align:2px;}
+    .id.m{background:var(--accent);} .id.p{background:var(--green);} .id.f{background:var(--muted);}
+    .id.t{background:var(--amber);}
+    /* Статусные метки в сводной таблице */
+    .st{font-weight:700; font-size:12.5px; white-space:nowrap;}
+    .st-done{color:var(--green);} .st-open{color:var(--amber);} .st-new{color:var(--primary);}
+    .eff{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); white-space:nowrap;}
+    .cover{min-height:86vh; display:flex; flex-direction:column; justify-content:center;
+        padding:64px 72px;}
+    .cover .brand{display:flex; align-items:flex-start; gap:12px; margin-bottom:40px;}
+    .cover .mark{width:27px; height:27px; flex-shrink:0; display:block; margin-top:4px;}
+    .cover .wm{display:inline-flex; flex-direction:column; align-items:stretch;}
+    .cover .wm .nm{font-size:22px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; line-height:1;
+        white-space:nowrap; padding-right:3px;
+        background:linear-gradient(135deg,#3b82f6,#7c3aed); -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:transparent;}
+    .cover .wm small{display:block; font-size:7.5px; font-weight:600; letter-spacing:.02em; text-transform:uppercase;
+        color:var(--faint); margin-top:5px; line-height:1; white-space:nowrap;}
+    .cover h1{font-size:46px; line-height:1.1; margin:0 0 18px; letter-spacing:-0.025em;}
+    .cover h1 em{font-style:normal; color:var(--primary);}
+    .cover .sub{font-size:18px; color:var(--muted); max-width:600px; line-height:1.5;}
+    .cover .meta{margin-top:48px; display:flex; flex-wrap:wrap; gap:28px;}
+    .cover .meta div{font-size:13px;}
+    .cover .meta .k{color:var(--faint); font-weight:700; text-transform:uppercase;
+        font-size:10.5px; letter-spacing:.08em; margin-bottom:3px;}
+    .cover .meta .val{color:var(--body); font-weight:600; font-size:14px;}
+    .verdict{margin-top:36px; display:flex; gap:14px; flex-wrap:wrap;}
+    .vbadge{display:flex; align-items:center; gap:9px; background:var(--primary-light); border:1px solid #bfdbfe;
+        border-radius:10px; padding:11px 16px; font-size:13.5px; font-weight:600; color:#1e40af;}
+    .vbadge svg{width:18px; height:18px; flex-shrink:0;}
+    hr{border:none; border-top:1px solid var(--line); margin:28px 0;}
+    .small{font-size:12.5px; color:var(--muted);}
+    /* Мобильная адаптация: узкий экран не должен уезжать вбок */
+    @media screen and (max-width:700px){
+        .page,.cover{padding:32px 20px;}
+        .cover{min-height:auto;}
+        .cover h1{font-size:32px; overflow-wrap:break-word;}
+        .cover h1 em{overflow-wrap:anywhere;}
+        .cover .sub{font-size:16px;}
+        .cover .meta{gap:18px;}
+        h2{font-size:22px;} h3{font-size:17px;}
+        table{display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+        code{overflow-wrap:anywhere;}
+        .verdict{gap:10px;}
+    }
+
+    @media print{
+        @page{margin:16mm 14mm; size:A4 portrait;}
+        body{background:#fff; font-size:10.5pt; line-height:1.5;}
+        .page,.cover{box-shadow:none; max-width:none; margin:0; padding:0;}
+        .cover{min-height:auto; padding:24mm 0 0;}
+        .page-break{page-break-before:always;}
+        section{page-break-inside:auto;}
+        h2,h3,h4{page-break-after:avoid;}
+        table,.note,.warn,.danger,.ok,pre{page-break-inside:avoid;}
+        a{color:var(--ink);}
+        .no-print{display:none;}
+    }
+    .toolbar{position:fixed; top:16px; right:16px; z-index:50; display:flex; gap:8px;}
+    .toolbar button{font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+        border:1px solid var(--line); background:#fff; color:var(--body); padding:9px 16px;
+        border-radius:9px; box-shadow:0 2px 8px rgba(0,0,0,.08);}
+    .toolbar button:hover{border-color:var(--primary); color:var(--primary);}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+    <button onclick="window.print()">🖨 Печать / PDF</button>
+</div>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+    <div class="brand">
+        <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="17 17 86 86" fill="none"><defs><linearGradient id="faMark" x1="17" y1="103" x2="103" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient></defs><path d="M17.00 103.00 L17.00 80.48 Q17.00 70.15 27.33 70.15 L33.71 70.15 L33.71 103.00 Z" fill="url(#faMark)"></path><path d="M40.10 103.00 L40.10 68.05 Q40.10 57.73 50.42 57.73 L56.81 57.73 L56.81 103.00 Z" fill="url(#faMark)"></path><path d="M63.19 103.00 L63.19 50.93 Q63.19 40.60 73.52 40.60 L79.90 40.60 L79.90 103.00 Z" fill="url(#faMark)"></path><path d="M86.29 103.00 L86.29 27.33 Q86.29 17.00 96.62 17.00 L103.00 17.00 L103.00 103.00 Z" fill="url(#faMark)"></path></svg>
+        <div class="wm"><span class="nm">FIN ANALYST</span><small>FINANCIAL ASSESSMENT &amp; RISK MODEL</small></div>
+    </div>
+    <h1>План развития <em>v4.0</em></h1>
+    <div class="sub">Что нужно внести в методику FARM‑Score и что доработать в приложении Fin Analyst. Спецификация к реализации: формулы, коды строк РСБУ, места правок и результаты замеров.</div>
+    <div class="verdict">
+        <div class="vbadge"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>6 расхождений: 2 закрыто</div>
+        <div class="vbadge"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg>4 содержательных изменения модели</div>
+        <div class="vbadge"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>9 доработок приложения</div>
+        <div class="vbadge"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5"><path d="M4 6h16M4 12h10M4 18h13"/></svg>5 правок структуры методики</div>
+    </div>
+    <div class="meta">
+        <div><div class="k">Текущее приложение</div><div class="val">FIN ANALYST v3.7.7</div></div>
+        <div><div class="k">Текущая модель</div><div class="val">FARM‑Score v3.9 → v4.0</div></div>
+        <div><div class="k">Документ</div><div class="val">Рабочий план</div></div>
+        <div><div class="k">Статус</div><div class="val">Внутренний</div></div>
+        <div><div class="k">Дата</div><div class="val">Сентябрь 2026</div></div>
+    </div>
+</div>
+
+<!-- ============ CONTENT ============ -->
+<div class="page page-break">
+
+<section>
+    <span class="sec-num">РЕЗЮМЕ</span>
+    <h2>Из чего состоит план</h2>
+    <p class="lead">План разделён на две части, потому что это работа для разных людей и разных документов. <strong>Часть I — методика FARM‑Score:</strong> текст PDF, который нужно привести в соответствие с уже работающим кодом, плюс четыре содержательных изменения самой модели. <strong>Часть II — приложение:</strong> функциональные доработки, главная из которых — предиктивный контур, единственный из четырёх видов аналитики, который сегодня не закрыт.</p>
+    <p>Документ рассчитан на то, чтобы по нему сразу писались обе правки. Аналитическая часть отвечает на вопрос «почему», а раздел <a href="#spec">08 «Спецификация к реализации»</a> — на вопрос «что именно менять»: по методике перечислены разделы с новыми формулировками, по приложению — функции, места в коде и порядок действий.</p>
+    <div class="warn"><span class="tag">Главное отличие двух частей</span>Пункты <strong>Д1–Д4</strong> уже реализованы в приложении v3.7.6 — их отсутствие в методике означает, что документ и код <em>сейчас</em> расходятся. Это документационный долг, и он срочный: методика — основной аргумент защитимости оценки. <strong>Д5</strong> и <strong>Д6</strong> уже закрыты: в Д5 методика противоречила сама себе и формулировка исправлена в источнике, в Д6 отклонялся код — исправлено в v3.7.7. Пункты <strong>М1–М4</strong> и всё, что в части II, — это новая работа, которую можно планировать спокойно.</div>
+    <div class="ok"><span class="tag">Ссылки на разделы выверены по PDF v3.9</span>Все §-ссылки этого плана сверены с документом «FARM‑Score. Версия 3.9, май 2026». Структура: <strong>1</strong> Общие положения · <strong>2</strong> Архитектура (2.1 категории и веса, 2.3 отраслевые профили, 2.4 перечень показателей) · <strong>3</strong> Формулы (3.1–3.5) · <strong>4</strong> Нормализация (4.1 линейная и обратная, 4.2 кусочно‑линейная, 4.3 граничные условия, 4.4 перераспределение весов) · <strong>5</strong> Интегральный балл (5.1 формула и потолок, 5.2 Delta) · <strong>6</strong> Шкала интерпретации · <strong>7</strong> Рекомендации (7.1.1 граничные, 7.1.2 триггерные, 7.2 паттерны, 7.3 алгоритм и приоритеты) · <strong>8</strong> Пример расчёта (8.2 параметры нормализации) · <strong>9</strong> Калибровка · <strong>10</strong> Приложения (А.1–А.4 профили, Б маппинг МСФО, В карта источников данных).</div>
+    <div class="note"><span class="tag">Обозначения</span><strong>Д</strong> — расхождения кода и методики · <strong>М</strong> — содержательные изменения модели · <strong>Т</strong> — структура документа методики · <strong>ПР</strong> — предиктивный контур · <strong>Ф</strong> — прочие доработки приложения. Обозначения <strong>П1…П9</strong> зарезервированы за комбинированными паттернами методики и в кодах задач не используются.</div>
+
+    <h4>Сводная таблица</h4>
+    <table>
+        <thead><tr><th style="width:8%">Код</th><th style="width:44%">Задача</th><th style="width:24%">Где правим</th><th style="width:24%">Статус</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Д1</strong></td><td>Порог приоритета: §7.3 против §7.1.2</td><td>PDF §7.3</td><td class="st st-done">в коде с v3.7.3</td></tr>
+            <tr><td><strong>Д2</strong></td><td>Условие паттерна П3 «Бумажная прибыль»</td><td>PDF §7.2</td><td class="st st-done">в коде с v3.7.6</td></tr>
+            <tr><td><strong>Д3</strong></td><td>Достаточность данных за период</td><td>PDF, новый раздел + вкладка «Методика»</td><td class="st st-done">в коде с v3.7.0</td></tr>
+            <tr><td><strong>Д4</strong></td><td>Явный перечень показателей с зоной убытка</td><td>PDF §7.1.2 / таблица триггеров</td><td class="st st-done">в коде с v3.7.2</td></tr>
+            <tr><td><strong>Д5</strong></td><td>Потолок 39: формулировка исправлена, PDF обновлён</td><td>—</td><td class="st st-done">закрыт</td></tr>
+            <tr><td><strong>Д6</strong></td><td>Приоритет паттернов П6/П7/П8 приведён к §7.3</td><td>—</td><td class="st st-done">сделано в v3.7.7</td></tr>
+            <tr><td><strong>М1</strong></td><td>Пенальти за «бумажную прибыль» и потолок за эрозию капитала</td><td>PDF: новый раздел + §7.2 · код: ядро</td><td class="st st-new">конструкция готова</td></tr>
+            <tr><td><strong>М2</strong></td><td>ICR для компаний без выручки</td><td>PDF §3.2.2</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>М3</strong></td><td>Первый год деятельности</td><td>PDF §3.3.3</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>М4</strong></td><td>Калибровка порогов D/E под совокупные обязательства</td><td>PDF §8.2 + Приложение А</td><td class="st st-open">проверяется профилем</td></tr>
+            <tr><td><strong>Т1</strong></td><td>Универсальный профиль — отдельным приложением</td><td>PDF: новое А.0 рядом с А.1–А.4</td><td class="st st-new">таблица готова</td></tr>
+            <tr><td><strong>Т2</strong></td><td>Конвейер расчёта описать по шагам</td><td>PDF, раздел о расчёте балла</td><td class="st st-new">текст готов (М1)</td></tr>
+            <tr><td><strong>Т3</strong></td><td>Согласовать нумерацию разделов с вкладкой «Методика»</td><td>Вкладка «Методика»</td><td class="st st-new">схемы сверены</td></tr>
+            <tr><td><strong>Т4</strong></td><td>Коридоры нормы в интерфейсе согласовать с нормализацией</td><td>PDF + <code>INDICATOR_DEFS</code></td><td class="st st-new">правило выведено</td></tr>
+            <tr><td><strong>Т5</strong></td><td>Руководство по профилям — синхронизировать с М4</td><td>Profiles Guide §7.1 · §8</td><td class="st st-open">после М4 и Т1</td></tr>
+            <tr><td><strong>ПР1</strong></td><td>Траекторные триггеры</td><td>Приложение</td><td class="st st-new">предиктив</td></tr>
+            <tr><td><strong>ПР2</strong></td><td>«Периодов до границы нормы»</td><td>Приложение</td><td class="st st-new">предиктив</td></tr>
+            <tr><td><strong>ПР3</strong></td><td>Runway (запас прочности)</td><td>Приложение</td><td class="st st-new">предиктив</td></tr>
+            <tr><td><strong>ПР4</strong></td><td>Altman Z'' — разведочный блок</td><td>Приложение</td><td class="st st-new">предиктив</td></tr>
+            <tr><td><strong>ПР5</strong></td><td>Раздел «Модели вероятности дефолта»</td><td>Приложение</td><td class="st st-new">после ПР4</td></tr>
+            <tr><td><strong>Ф1</strong></td><td>Сохранение среза в JSON</td><td>Приложение</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>Ф2</strong></td><td>Метка первого года деятельности</td><td>Приложение</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>Ф3</strong></td><td>Расширение состава защищаемого ядра</td><td>Приложение</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>Ф4</strong></td><td>Канал обратной связи</td><td>Приложение</td><td class="st st-open">отложено в 4.0</td></tr>
+            <tr><td><strong>Ф5</strong></td><td>Видеоролики по разделам</td><td>Комплект документации</td><td class="st st-open">после части I</td></tr>
+            <tr><td><strong>Ф6</strong></td><td>Проверка на iOS / Safari</td><td>Приложение + index.html</td><td class="st st-open">нужна проверка на устройстве</td></tr>
+            <tr><td><strong>Ф7</strong></td><td>Второй источник данных — выгрузки 1С УХ</td><td>Приложение</td><td class="st st-open">не в очереди · оценка выполнимости</td></tr>
+            <tr><td><strong>Ф8</strong></td><td>Хвосты от смены подписи в подвале</td><td>Скриншоты · метаданные PDF</td><td class="st st-open">вместе с Ф5 и Т5</td></tr>
+        </tbody>
+    </table>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ I · 01</span>
+    <h2>Расхождения между кодом и методикой</h2>
+    <p>Все пункты — из тестирования на реальных выгрузках ГИР БО (шесть компаний, 39 оценок). В Д1–Д4 приложение поправлено, вкладка «Методика» внутри приложения синхронизирована, а <strong>PDF методики остался прежним</strong> — по вашему решению, чтобы не выпускать промежуточных редакций документа. Д5 — иного рода: там расходятся код и собственный текст методики, и править нужно оба.</p>
+
+    <h3><span class="id">Д1</span>Порог приоритета: §7.3 против §7.1.2</h3>
+    <p><strong>Расхождение внутри самой методики.</strong> §7.1.2 закрепляет зону убытка за показателями рентабельности: «Для показателей рентабельности (EBIT mg, ROS, ROE), допускающих отрицательные значения, введён третий порог — „зона убытка“ (N &lt; 0.15)». А §7.3 при определении общего приоритета говорит «<em>любой</em> показатель N &lt; 0.15 (зона убытка) → Критический», распространяя порог на все десять показателей.</p>
+    <p><strong>К чему это приводило.</strong> На 26 оценках распределение приоритетов было <strong>92 % «Критический», 0 % «Высокий», 0 % «Средний»</strong> — середина шкалы не встречалась ни разу. При десяти показателях достаточно одного, упавшего ниже 15 %, чтобы вся оценка стала критической. На экране это давало прямое противоречие:</p>
+    <pre>ЛП Транс 2020   балл 78.1 (B — хорошо)   Приоритет: Критический
+ЛП Транс 2023   балл 79.5 (B — хорошо)   Приоритет: Критический</pre>
+    <p><strong>Что сделано (v3.7.3, вариант A).</strong> «Любой показатель, у которого зона убытка определена» — то есть EBIT mg, ROS, ROE. Новых констант не введено, это устранение противоречия, а не новое правило. Набор показателей выводится из таблицы триггеров по признаку <code>zone: 'loss'</code>, поэтому правило приоритета и таблица триггеров физически не могут разъехаться.</p>
+    <p><strong>Результат:</strong> 24/0/0/2 → <strong>19/4/1/2</strong>. Баллы, грейды, число триггеров, паттернов и граничных условий не изменились ни в одной из 26 оценок — правка трогает только ярлык приоритета.</p>
+    <table>
+        <thead><tr><th style="width:40%">Оценка</th><th style="width:20%">Балл</th><th>Приоритет</th></tr></thead>
+        <tbody>
+            <tr><td>ЛП Транс 2020</td><td>78.1 (B)</td><td>Критический → <strong>Средний</strong></td></tr>
+            <tr><td>ЛП Транс 2021</td><td>64.1 (C)</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>ЛП Транс 2022</td><td>55.3 (C)</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>ЛП Транс 2023</td><td>79.5 (B)</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>УК Деметра‑Холдинг 2022</td><td>59.1 (C)</td><td>Критический → <strong>Высокий</strong></td></tr>
+        </tbody>
+    </table>
+    <div class="note"><span class="tag">Что внести в §7.3</span>Заменить «любой показатель N &lt; 0.15 (зона убытка)» на «показатель, для которого зона убытка определена § 7.1.2 (EBIT mg, ROS, ROE), с N &lt; 0.15». Тяжёлые случаи при этом не выпадают: граничные условия и паттерн П1 дают «Критический» независимо от этого условия.</div>
+
+    <h3><span class="id">Д2</span>Условие паттерна П3 «Бумажная прибыль»</h3>
+    <p><strong>Условие противоречит собственному диагнозу.</strong> §7.2 записывает условие П3 как <code>ROS ≥ 0.50 &amp;&amp; OCF/D &lt; 0.50 &amp;&amp; OCF/CX &lt; 0.50</code>, а в соседней ячейке той же таблицы диагноз сформулирован так: «Прибыль по ОФР <strong>положительная</strong>, но денежный поток слабый». Положительная — не «высокая» и не «на половине оптимума». Диагноз спрашивает про факт, а порог меряет расстояние до оптимума.</p>
+    <p><strong>Цена этого на реальном случае.</strong> Нормализация ROS в универсальном профиле линейная от −3 % до +12 %, значит порог N = 0.50 соответствует рентабельности продаж <strong>4.5 %</strong>. У ООО «Оникс» (ИНН 5410015151) ROS за 2024 — 7.3 % (N = 69 %), за 2025 — <strong>4.3 % (N = 48 %)</strong>. Паттерн отключился из‑за просадки маржи на две десятых процентного пункта. А сам разрыв, который паттерн и должен ловить, за тот же год вырос:</p>
+    <pre>прибыль минус денежный поток
+2024:  357 + 540  =   897 млн ₽
+2025:  422 + 1016 = 1 438 млн ₽   (+60 %)</pre>
+    <p>Предупреждение выключилось ровно тогда, когда проблема усилилась в полтора раза.</p>
+    <p><strong>Что сделано (v3.7.6).</strong> Условиям паттернов теперь передаются и фактические значения: <code>pattern.condition(norms, rawVals)</code>. У П3 гейт стал фактическим — <code>raw['ROS'] &gt; 0</code>. Во вкладке «Методика» формулировка заменена на «(при положительной прибыли)».</p>
+    <p><strong>Результат по «Ониксу»:</strong> «Бумажная прибыль» оказалась не эпизодом 2024 года, а непрерывным состоянием все шесть лет.</p>
+    <pre>2020  45.3 D  P1 + P3      2023  66.3 C  P3
+2021  55.5 C  P3           2024  61.3 C  P3
+2022  57.1 C  P3           2025  52.7 D  P3</pre>
+    <p>Проверено на 39 оценках: балл, грейд и приоритет не изменились ни в одной, изменился только состав паттернов — 6 случаев, во всех П3 добавился там, где прибыль положительна, а денежный поток слаб.</p>
+    <div class="note"><span class="tag">Что внести в §7.2</span>Условие П3 записать как «чистая прибыль положительна (стр. 2400 &gt; 0) И OCF/D &lt; 0.50 И OCF/CX &lt; 0.50». <strong>Важно не заменять порог на <code>norms['ROS'] &gt; 0.20</code></strong>, хотя арифметически при текущей нормализации это то же самое: такой порог зависит от параметров профиля и в профиле с другими min/opt сломается молча. Факт наличия прибыли от профиля не зависит.</div>
+    <div class="ok"><span class="tag">Проверено отдельно: П7 и П8 править не нужно</span>У П7 порог <code>OCF/D ≥ 0.50</code> означает «денежный поток покрывает хотя бы 17.5 % долга» — содержательная граница, и диагноз «кэш сохраняется» ей соответствует. У П8 то же с оборачиваемостью. Там условие меряет степень, и формулировка тоже про степень — противоречия нет.</div>
+
+    <h3><span class="id">Д3</span>Достаточность данных за период</h3>
+    <p><strong>Правила нет в методике вообще</strong> — проверено поиском по PDF v3.9: ни слова «достаточность», ни «валюта баланса», ни описания отказа от оценки в документе нет. Нет его и во вкладке «Методика» приложения (её §9 «Граничные условия и аномалии» перечисляет 14 условий, этого среди них нет). При этом в коде оно работает с v3.7.0 и является одним из самых значимых правил модели: оно решает, выполнять оценку или отказаться от неё.</p>
+    <p><strong>Зачем понадобилось.</strong> Баланс РСБУ содержит три сравнительные даты, а ОФР и ОДДС — только два периода. Значит <strong>самый ранний год у любой компании</strong> попадает в приложение через балансовые колонки, без единой строки ОФР и ОДДС. Старая версия считала по нему балл, и он состоял почти целиком из артефактов:</p>
+    <table>
+        <thead><tr><th style="width:46%">Ситуация (модель на реальном балансе)</th><th style="width:18%">Балл</th><th>Из них фактическими данными</th></tr></thead>
+        <tbody>
+            <tr><td>A. Все формы заполнены</td><td>68.18 C</td><td>100 %</td></tr>
+            <tr><td>B. ОФР и ОДДС в нулях</td><td>31.0 E</td><td><strong>0.6 из 31</strong> (только QR)</td></tr>
+            <tr><td>C. Форм ОФР и ОДДС нет вовсе</td><td>40.45 D</td><td>22 %</td></tr>
+        </tbody>
+    </table>
+    <p>Контрольный аргумент — вариант <strong>C даёт балл выше, чем B</strong>: экономическая реальность одна и та же (деятельности нет), но компания, у которой данных <em>меньше</em>, получает грейд <em>выше</em>. В этой зоне модель была не просто неточна, а неупорядочена.</p>
+    <p><strong>Что сделано (v3.7.0).</strong> Функция <code>farmDataIssue()</code> с двумя правилами:</p>
+    <ul>
+        <li><strong><code>no-assets</code></strong> — валюта баланса нулевая или не раскрыта (стр. 1600, затем 1100 + 1200, затем 1700);</li>
+        <li><strong><code>no-operations</code></strong> — все шесть признаков деятельности нулевые или не раскрыты: стр. <strong>2110</strong> (выручка), <strong>2300</strong> (прибыль до налогообложения), <strong>2400</strong> (чистая прибыль), <strong>4100 / 4200 / 4300</strong> (сальдо текущих, инвестиционных и финансовых операций).</li>
+    </ul>
+    <p>Шесть признаков, а не два, — чтобы управляющая компания с доходом от участия (стр. 2310) проходила проверку: дивиденды попадают в 2300 и 2400, поэтому холдинг оценивается независимо от того, как он классифицировал потоки в ОДДС.</p>
+    <div class="note"><span class="tag">Что внести в методику</span>Новый раздел — «Условия выполнимости оценки», логически перед §3. Два правила выше, обоснование через неупорядоченность (C &gt; B) и формулировка отказа для пользователя. Правило должно попасть и во вкладку «Методика» приложения — сейчас там его нет, и это единственное расхождение состава между вкладкой и кодом.</div>
+
+    <h3><span class="id">Д4</span>Явный перечень показателей с зоной убытка</h3>
+    <p>Здесь методика была права, а отклонялся код: в таблице триггеров зона <code>loss</code> была заведена ещё и у QR, хотя §7.1.2 закрепляет третий порог только за рентабельностью. Смысл подписи при этом ломался — «убыток» у коэффициента ликвидности означает не убыток, а неплатёжеспособность. Запись удалена в v3.7.2; на шести периодах сменилась только подпись бейджа («Убыток · N &lt; 15 %» → «Риск · N &lt; 30 %»), диагноз, действия и цвет прежние.</p>
+    <div class="note"><span class="tag">Что внести</span>Текст §7.1.2 менять не нужно. Стоит закрепить перечень явно в таблице триггеров — по каждому показателю указать, какие зоны у него определены, чтобы отклонение не могло повториться как «пропущенный порог». Итоговая раскладка: <strong>Внимание</strong> (N &lt; 50 %) — у всех десяти показателей с триггерами; <strong>Риск</strong> (N &lt; 30 %) — у восьми, кроме оборачиваемости активов и дебиторки; <strong>Убыток</strong> (N &lt; 15 %) — только у EBIT mg, ROS и ROE.</div>
+
+    <h3><span class="id">Д5</span>Потолок 39: расхождение уже устранено в источнике</h3>
+    <div class="ok"><span class="tag">Пункт закрыт: решён в источнике методики, код править не нужно</span>Методика собирается из скрипта <code>pdf/gen_v39.py</code>, и <strong>скрипт новее закоммиченного PDF</strong>. Пересборка показала единственное содержательное расхождение — ровно этот абзац. Формулировка уже исправлена, и <strong>противоположным образом тому, что я рекомендовал ниже</strong>: потолок сознательно оставлен на базовом балле, а прежнее обещание «не выше E» приведено в соответствие с механизмом.<br><br><strong>§4.3 теперь:</strong> «Базовый балл (до Delta‑корректировки) ограничивается потолком 39 — верхняя граница категории E. Категория выше E <em>по снимку на отчётную дату</em> недоступна.»<br><br><strong>§4.3.1 теперь:</strong> «…потолок в 39 баллов применяется к базовому баллу (FARM‑Score<sub>base</sub>) до Delta‑корректировки… <em>Итоговый балл после Delta‑корректировки может отклоняться в пределах |Delta| ≤ 5 (раздел 5.2): при выраженном улучшении динамики он способен попасть в нижнюю часть категории D. Это сознательное поведение динамического модуля</em> — оно отражает положительный тренд восстановления и не отменяет сам сигнал об отрицательном капитале (базовый балл остаётся ограниченным уровнем E).»<br><br>Значит «Деметра Трейдинг» 2023 с баллом 44.0 и грейдом D — это <strong>предусмотренное поведение, а не дефект</strong>. Код ему соответствует. Моя рекомендация перенести потолок за дельту <strong>отклоняется</strong>: автор методики выбрал сохранить механизм и объяснить его.<br><br><strong>Действий не осталось.</strong> Актуальная редакция PDF (сборка от 28.06.2026) заменила прежнюю (20.06.2026) в репозитории; её текст совпадает с пересборкой из <code>gen_v39.py</code> посимвольно. Д5 закрыт полностью.</div>
+    <div class="warn"><span class="tag">Остаточная неполнота, которую новая формулировка не покрывает</span>Новый текст объясняет один случай — когда дельта поднимает <em>сам</em> срезанный год. Но есть второй: если срезан <strong>предыдущий</strong> год, а текущий нет, дельта считается от искусственно низкой базы и завышает улучшение. Замер: «НЗТ» 2021 получает Δ = +5 (максимум) исключительно потому, что база 2020 года была срезана со 100 до 70 — никакого реального роста на 30 баллов не было. В §5.2 стоит оговорить и этот случай.</div>
+    <div class="warn" style="opacity:.75"><span class="tag">Ниже — прежняя редакция пункта, сохранена для истории решения</span>Изначально этот пункт был записан как «код не следует методике». Сверка с PDF показала обратное: <strong>код следует §5.1 буквально</strong>, а противоречат друг другу два раздела методики.Изначально этот пункт был записан как «код не следует методике». Сверка с документом показала обратное: <strong>код следует §5.1 буквально</strong>, а противоречат друг другу два раздела методики.<br><br><strong>§4.3:</strong> «стр. 1300 ≤ 0 (отрицат. собств. капитал) → … Итоговый балл ограничивается потолком 39 (верхняя граница категории E). <em>Компания не может получить категорию выше E при отрицательном капитале.</em>»<br><br><strong>§5.1:</strong> «Ограничение при отрицательном капитале: … Это правило действует после расчёта и применяется к базовому баллу <em>до Delta‑корректировки</em>.»<br><br>Механизм из §5.1 не даёт выполниться обещанию из §4.3: дельта прибавляется после потолка и выносит итог выше 39. То есть Д5 — четвёртая находка того же класса, что Д1, Д2 и Д4.<br><br><strong>Какое из двух утверждений править — сомнений не оставляет §4.3.1:</strong> «при стр. 1300 ≤ 0 итоговый FARM‑Score ограничивается потолком в 39 баллов … компания с отрицательным капиталом не может получить категорию выше E, <em>даже если остальные показатели в норме</em>». Обещание «не выше E» сформулировано в методике трижды — §4.3, §4.3.1 и §5.1, — и только механизм его исполнения задан неверно. Значит правится <strong>§5.1</strong>, а не §4.3.</div>
+    <p>На данных обещание §4.3 действительно нарушается:</p>
+    <pre>Деметра Трейдинг 2023   СК = −10 462 млн   балл 44.0   грейд D
+НЗТ 2023                СК = −28 724 млн   балл 39.7   грейд E</pre>
+    <p>Компания с отрицательным капиталом получает грейд <strong>D</strong>, хотя §4.3 обещает не выше E.</p>
+    <p><strong>Второе следствие того же порядка — искажённая дельта.</strong> Срезанная база попадает в сравнение следующего года как настоящая, и падение смягчается:</p>
+    <table>
+        <thead><tr><th style="width:34%">Период</th><th style="width:22%">база без потолка</th><th style="width:16%">срезана до</th><th>дельта следующего года</th></tr></thead>
+        <tbody>
+            <tr><td>Деметра Трейдинг 2023</td><td>44.26</td><td>39</td><td>2024: −3.27 вместо −4.85 (<strong>+1.58</strong>)</td></tr>
+            <tr><td>НЗТ 2023</td><td>39.56</td><td>39</td><td>2024: −1.01 вместо −1.17 (+0.16)</td></tr>
+        </tbody>
+    </table>
+    <div class="note"><span class="tag">Что делать</span><strong>Перенести потолок за дельту:</strong> <code>FARM = min(Base + Δ, 39)</code> вместо <code>min(Base, 39) + Δ</code>. Тогда правило удерживает балл, а база прошлого года перестаёт быть искусственно срезанной. Одновременно <strong>дописать в §5.2</strong>, что Delta сравнивает базовые баллы <em>до</em> применения потолков — сейчас методика об этом молчит, и поведение неочевидно. Цена: меняются 2 исторические оценки, из них 1 грейд.</div>
+    <div class="danger"><span class="tag">Следствие для М1 — потолок эрозии переезжает ДО дельты</span>Раз методика сознательно оставила потолок 39 на базовом балле, новый потолок за эрозию капитала должен встать <strong>там же</strong>, а не после дельты, как я предлагал. Логика одна: оба потолка — утверждения «по снимку на отчётную дату», и оба должны допускать, что дельта отразит восстановление. Иначе в методике появятся два разных правила для одной сущности.<br><br><strong>Правка формулы М1:</strong> шаг 6 становится <code>Base = min(Base, потолок)</code> сразу после шага 3, а итог — <code>FARM = clamp(Base + Δ − P, 0, 100)</code>. Замер этого варианта уже есть: грейдов меняется столько же (7), но добавляется одна искажённая дельта — «НЗТ» 2021 получает +5 из‑за срезанной базы 2020 года.</div>
+
+    <h3><span class="id">Д6</span>Приоритет паттерна П6 «Долговая спираль»</h3>
+    <div class="ok"><span class="tag">Сделано в v3.7.7</span>Приоритеты приведены к §7.3: <strong>П6, П7 и П8 получили <code>'high'</code></strong>. Замер на 32 оценках — балл, грейд, набор паттернов и число триггеров <strong>не изменились нигде</strong>; приоритет изменился в четырёх случаях, все «Критический» → «Высокий». Хеш ядра прежний (<code>COMBINED_PATTERNS</code> в защищаемый состав не входит), 11 вкладок без ошибок консоли.<br><br>Правка потянула за собой: §10.4 вкладки «Методика» («П1/П6» → «П1»), ТехДок (два упоминания плюс новый подраздел «Приоритеты паттернов: перечисление, а не смысл») и <strong>скриншот раздела 8 Руководства пользователя</strong> — он снят как раз на УК Деметра‑Холдинг 2025 и показывал «68.2 C» рядом с «Критический». Пересняты все три места: счётчик, строка причины и бейдж на карточке паттерна.<br><br>Выбран <strong>вариант A</strong> — код приведён к методике. §7.3 не менялся.</div>
+    <p><strong>Здесь отклоняется код, а методика однозначна.</strong> §7.3 задаёт приоритеты перечислением:</p>
+    <pre>Критический  Паттерн П1 активирован ИЛИ любой показатель N &lt; 0.15 (зона убытка)
+             ИЛИ активирована рекомендация по граничному условию (раздел 7.1.1)
+Высокий      Паттерн П2–П8 активирован ИЛИ N &lt; 0.30 у двух и более показателей
+Средний      N &lt; 0.30 у одного показателя ИЛИ индивидуальный триггер N &lt; 0.50
+Информационный   0.50 ≤ N &lt; 0.70</pre>
+    <p>П6 входит в диапазон «П2–П8», то есть по методике даёт <strong>Высокий</strong>. В коде у него стоит <code>priority: 'critical'</code>, и движок поднимает оценку до критической:</p>
+    <pre>приоритеты паттернов в коде:
+П1 critical   П6 critical   П2 high   П3 high   П4 high   П5 high   П7 medium   П8 medium</pre>
+    <p>Замер на портфеле: приоритет меняется в <strong>4 оценках из 32</strong>, и все — в сторону здравого смысла.</p>
+    <table>
+        <thead><tr><th style="width:34%">Оценка</th><th style="width:16%">Балл</th><th style="width:20%">Паттерны</th><th>Приоритет</th></tr></thead>
+        <tbody>
+            <tr><td>УК Деметра‑Холдинг 2025</td><td>68.2 <strong>C</strong></td><td>П6</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>УК Деметра‑Холдинг 2024</td><td>60.0 <strong>C</strong></td><td>П6 + П8</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>УК Деметра‑Холдинг 2023</td><td>34.5 <strong>E</strong></td><td>П6 + П3</td><td>Критический → <strong>Высокий</strong></td></tr>
+            <tr><td>ЛП Транс 2024</td><td>52.7 <strong>D</strong></td><td>П6</td><td>Критический → <strong>Высокий</strong></td></tr>
+        </tbody>
+    </table>
+    <div class="ok"><span class="tag">Это закрывает остаток противоречия из Д1</span>В Д1 мы убрали случаи «балл 78 (B) + Критический», сузив зону убытка до рентабельности. Оставался последний такой случай — <strong>УК Деметра‑Холдинг 2025: 68.2 C и «Критический»</strong> — и он был настолько неудобным, что при выборе компании для демонстрации я эту оценку забраковал. Причина оказалась не в пороге, а в приоритете П6, и методика с самого начала предписывала «Высокий».</div>
+    <div class="note"><span class="tag">Развилка — решать вам</span><strong>Вариант A (рекомендую): код → методике.</strong> Поставить П6 <code>priority: 'high'</code>. Довод по существу: П1 «Кассовый разрыв при высоком леверидже» фиксирует неспособность платить <em>сейчас</em> (QR, D/E и OCF/D одновременно ниже половины), а П6 «Долговая спираль» — риск в перспективе (высокий долг и слабое покрытие процентов). Это разные по остроте состояния, и методика их разделяет обоснованно.<br><br><strong>Вариант B: методика → коду.</strong> Переписать §7.3 как «Паттерн П1 <em>или</em> П6», признав долговую спираль критической. Тогда 4 оценки остаются как есть, но возвращается и противоречие «68.2 C при критическом приоритете».</div>
+    <div class="warn"><span class="tag">Попутно: П7 и П8 помечены «medium»</span>По §7.3 они входят в «П2–П8» и должны давать «Высокий». <strong>На итоговый приоритет это не влияет</strong> — в коде ветка «Высокий» срабатывает по условию «активен хотя бы один паттерн», поэтому поле <code>priority</code> у П7/П8 в расчёте приоритета не участвует. Но данные всё равно противоречат документу, и при правке П6 эти два значения стоит привести туда же, чтобы таблица приоритетов паттернов читалась однозначно.</div>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ I · 02</span>
+    <h2>Общий корень трёх находок</h2>
+    <p>Д1, Д2 и Д4 — не три независимые опечатки. У них один механизм: <strong>качественное условие выражено через нормализованную шкалу</strong>. Везде, где методика имеет в виду факт («убыток есть», «прибыль есть», «зона убытка определена»), она записывает порог в долях от оптимума — и он начинает срабатывать не там, где задумано.</p>
+    <p>Это опаснее обычной ошибки по двум причинам. Во‑первых, такой порог <strong>зависит от профиля</strong>: одно и то же условие <code>N ≥ 0.50</code> в универсальном профиле означает ROS 4.5 %, а в профиле с другими min/opt — совсем другую величину, и никто этого не заметит. Во‑вторых, ошибка <strong>тихая</strong>: паттерн просто не срабатывает, никакого сообщения не появляется, и обнаруживается это только при ручном разборе конкретного случая — как с «Ониксом», где мы искали, почему «Бумажная прибыль» пропала в 2025 году.</p>
+    <div class="warn"><span class="tag">Предлагаю сделать в v4.0</span><strong>Ревизию всех порогов раздела 7.</strong> По каждому условию ответить на один вопрос: «диагноз в соседней ячейке говорит про факт или про степень?». Если про факт — условие должно быть фактическим (значение строки отчётности, знак прибыли, наличие зоны). Если про степень — нормализованный порог уместен и его нужно оставить. Проверка П7 и П8 показала, что вторых тоже хватает, так что механически менять всё подряд нельзя.</div>
+    <p><strong>Д5 — находка другого класса, и она указывает на второй пробел.</strong> Там ошибка не в пороге, а в <em>порядке операций</em>: методика описывает потолок и дельту по отдельности, но нигде не говорит, в какой последовательности они применяются и что с чем сравнивается. Из‑за этого потолок не удерживает балл, а срезанная база искажает дельту следующего года. В v4.0 конвейер расчёта нужно описать в методике целиком и по шагам — как в разделе М1, — а не перечислением независимых правил.</p>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ I · 03</span>
+    <h2>Содержательные изменения модели</h2>
+    <p>В отличие от предыдущего раздела, здесь речь не о синхронизации документа с кодом, а о правках самой модели. Каждая меняет баллы, поэтому решение по ним — ваше, и принимать его лучше на портфеле, а не на отдельных случаях.</p>
+
+    <h3><span class="id m">М1</span>Пенальти и потолки: члены взаимодействия в аддитивной модели</h3>
+
+    <h4>Откуда задача</h4>
+    <p><strong>Категория «Денежный поток» устроена как выключатель, а не как шкала.</strong> Оба показателя, OCF/D и OCF/CX, обнуляются при отрицательном OCF по правилу §3.4, и категория даёт ровно ноль <strong>в 16 оценках из 32</strong>. Компания с OCF −1 млн и компания с OCF −1 016 млн получают одинаковые ноль баллов из 25 % веса.</p>
+    <p><strong>Поднимать вес категории — неправильный ответ.</strong> Механически балл «Оникса» действительно снижается (25 % → 52.7; 30 % → 49.2; 35 % → 45.7; 40 % → 42.2; 50 % → 35.1), но: профиль «Торговля / Ритейл», правильный по ОКВЭД 46.21, имеет самый низкий вес CF (20 %) и даёт <strong>62.5 (C)</strong> — то есть отраслевая настройка двигает балл в другую сторону; повышение веса усиливает чувствительность не к качеству потока, а к знаку одного числа; и главное — веса применяются ко всем компаниям, а правка линейки под один замер разрушает воспроизводимость.</p>
+    <div class="note"><span class="tag">Настоящая причина</span>FARM‑Score — <strong>аддитивная модель</strong>: Σ w·N. Она не умеет выражать сочетания. Прибыль высокая → плюс баллы, денежный поток плохой → минус баллы, в сумме «середнячок». Утверждение «прибыль высокая <em>потому что</em> она не превратилась в деньги» в сумму не помещается — это взаимодействие двух показателей. Комбинированные паттерны и есть готовые члены взаимодействия; сегодня они работают только на текст рекомендаций.</div>
+
+    <h4>Критерий: какому паттерну положен пенальти</h4>
+    <p>Пенальти оправдан только там, где паттерн показывает, что модель <strong>завышает</strong> оценку. Это возможно лишь когда какое‑то условие требует показатель <em>высоким</em>. Если все условия вида «N &lt; порог», модель уже вычла эти баллы по каждому показателю отдельно, и пенальти сверху наказывает один факт дважды, не добавляя информации.</p>
+    <table>
+        <thead><tr><th style="width:30%">Паттерн</th><th style="width:42%">Условие</th><th style="width:16%">«высокий» показатель</th><th>Пенальти</th></tr></thead>
+        <tbody>
+            <tr><td>П1 Кассовый разрыв</td><td><code>QR&lt;0.5 · D/E&lt;0.5 · OCF/D&lt;0.5</code></td><td>нет</td><td>—</td></tr>
+            <tr><td>П2 Операционная неэффективность</td><td><code>EBIT%&lt;0.5 · ROS&lt;0.5 · ATR&lt;0.5</code></td><td>нет</td><td>—</td></tr>
+            <tr><td>П4 Инвестиционная ловушка</td><td><code>OCF/CX&lt;0.5 · D/E&lt;0.5 · ATR&lt;0.5</code></td><td>нет</td><td>—</td></tr>
+            <tr><td>П5 Заморозка оборотного капитала</td><td><code>QR&lt;0.5 · RTR&lt;0.5 · OCF/D&lt;0.5</code></td><td>нет</td><td>—</td></tr>
+            <tr><td>П6 Долговая спираль</td><td><code>D/E&lt;0.5 · ICR&lt;0.5</code></td><td>нет</td><td>—</td></tr>
+            <tr><td><strong>П3 Бумажная прибыль</strong></td><td><code><strong>прибыль&gt;0</strong> · OCF/D&lt;0.5 · OCF/CX&lt;0.5</code></td><td><strong>рентабельность</strong></td><td class="st st-new"><strong>да</strong></td></tr>
+            <tr><td>П7 Циклическое падение маржи</td><td><code>EBIT%,ROS,ROE&lt;0.5 · <strong>OCF/D≥0.5</strong></code></td><td>OCF/D</td><td>нет</td></tr>
+            <tr><td>П8 Агрессивный рост за счёт качества</td><td><code><strong>ATR≥0.5</strong> · RTR&lt;0.5 · ROS&lt;0.5 · QR&lt;0.5</code></td><td>ATR</td><td>кандидат</td></tr>
+        </tbody>
+    </table>
+    <p><strong>П7 выпадает, хотя высокий показатель есть.</strong> Он зеркальный: высокий OCF/D там заслужен, и диагноз это прямо говорит — «кэш сохраняется». Модель ничего не завышает. Логичным был бы бонус, но от бонусов мы отказываемся: красный флаг информативен, его отсутствие — нет («дивиденды не выводились» не заслуга, а норма), а завышенный балл стоит денег, тогда как заниженный стоит перепроверки.</p>
+    <p><strong>П8 структурно совпадает с П3</strong> — начисленная выручка, которая не собирается, вместо начисленной прибыли, которая не конвертируется. Но срабатывает 1 раз из 32, калибровать не на чем. Отложен в 4.1.</p>
+    <div class="ok"><span class="tag">Правило для методики, а не решение по случаю</span>Право паттерна на пенальти определяется <strong>формой его условия</strong>. Все условия «N &lt; порог» — пенальти не полагается. Есть условие «≥ порога» или фактическое — проверить, завышает модель или занижает: завышает → пенальти, занижает → ничего. Любой будущий паттерн получает статус автоматически.</div>
+    <p class="small">Частота срабатывания на портфеле: П3 — 15×, П6 — 11×, П1 — 8×, П4 — 4×, П5/П7/П8 — по 1×, П2 — 0×.</p>
+
+    <h4>Пенальти П3 «Бумажная прибыль»</h4>
+    <p>Величина берётся из собственных весов модели, а не из подобранной константы: пенальти забирает ровно те баллы рентабельности, которые начислены за прибыль, не пришедшую деньгами.</p>
+    <pre>Pen = Вклад_рентабельности × (1 − k) × u × λ
+
+Вклад_рентабельности = Σ по {EBIT%, ROS, ROE} (N_i × w'_i × 100)
+k = clamp(стр.4100 / стр.2400, 0, 1)      коэффициент конверсии прибыли в кэш
+u = min(1, лет_подряд / 3)                множитель устойчивости
+λ = 0.5                                   доля изъятия</pre>
+    <p><strong>Обоснование λ = 0.5.</strong> Тот же отрицательный OCF уже обнулил категорию «Денежный поток» (25 % веса). Забирать все незаработанные баллы рентабельности — значит наказать один факт дважды в полную силу. Забираем половину, вторая уже отражена.</p>
+    <div class="note"><span class="tag">Почему не абсолютный ограничитель</span>Первоначально предполагался потолок «10 баллов на паттерн, 15 суммарно». От него отказались: абсолютная константа по‑разному ведёт себя в разных профилях (в универсальном рентабельность весит 25 %, в других иначе) — это ровно тот дефект скрытой зависимости от профиля, который чинился в Д2. Замер: <strong>λ = 0.5 без ограничителя даёт ту же различающую способность при вдвое меньшем движении балла</strong> (величина 1.5–10.1, медиана 5.0 против 3.1–10.0 с медианой 10.0; 14 срабатываний в обоих случаях). Суммарный ограничитель не нужен: пенальти один, суммировать нечего.</div>
+    <p><strong>Множитель устойчивости решает проблему мигания.</strong> «Оникс» — шесть лет подряд, u = 1. «ЛП Транс» 2022 — единичный год с конверсией 0.01 (прибыль 1 586 млн, OCF 12 млн) при здоровых соседних годах, u = ⅓, пенальти −3.5 вместо −10.5.</p>
+
+    <h4>Потолок П9 «Эрозия капитала»</h4>
+    <p><strong>Почему потолок, а не пенальти.</strong> По критерию выше эрозия пенальти не заслуживает: на конец года баланс уже показывает ущерб — капитал меньше, D/E хуже, автономия хуже. Модель меряет правильно. НЗТ на 31.12.2020 действительно был в отличной форме, и балл 100 как измерение верен. Неверен подразумеваемый прогноз. Это утверждение о поведении собственника, и его форма — потолок: «как бы хорошо ни выглядело измерение, выше X компания стоять не может», ровно как при отрицательном капитале.</p>
+    <div class="warn"><span class="tag">Проверенный канал завышения — и почему на нём нельзя строить пенальти</span>Изъятие снижает средний капитал, а он в знаменателе ROE: у НЗТ 2020 рентабельность завышена <strong>×1.77</strong>, у Русагротранса 2024 — ×1.43, у ЛП Транса 2025 — ×1.92. Завышение реальное, но у НЗТ 2020 ROE и с изъятием (114 %), и без него (64 %) выше оптимума — N = 1 в обоих случаях, на балл канал не влияет. База, которая иногда равна нулю, для пенальти не годится.</div>
+
+    <p><strong>Алгоритм.</strong> Собран из roll‑forward анализа с очисткой от бухгалтерского шума; расхождения с классическим FCFE Payout Ratio разобраны ниже.</p>
+    <pre>Шаг 1  Распределено = стр.2400 − Δстр.1370 − Δстр.1360
+Шаг 2  Заработано   = стр.4100 + стр.4214 + стр.4221        (стр.4221 хранится со знаком «−»)
+Шаг 3  Существенность:  Распределено &gt; 1 % × стр.1300 на начало года
+Шаг 4  Условие П9:  Распределено &gt; max(Заработано, 0)
+                    И автономия (1300/1600) снизилась г/г
+Шаг 5  Тяжесть — только в текст рекомендации:
+         Payout           = Распределено / Заработано
+         Кассовое покрытие = стр.4322 / Распределено
+         e                = (Распределено − max(Заработано,0)) / стр.1300 на начало года
+
+Потолок балла: 70 (верхняя граница B)</pre>
+    <p><strong>Ни одного подобранного числа в условии</strong> — три проверки знака и одна отсечка шума. Порог существенности в 1 % не калибрует тяжесть, он отделяет сигнал от округления roll‑forward: без него условие срабатывало на распределениях в десятки тысяч рублей. Потолок 70 — не подобранная величина, а граница шкалы: утверждение «компанию, из которой в этом году выведен капитал, нельзя назвать высокоустойчивой».</p>
+
+    <h4>Очистка от бухгалтерского шума</h4>
+    <p>Отклонение Δстр. 1370 от стр. 2400 бывает вызвано операциями, не связанными с выводом капитала. Три источника:</p>
+    <ul>
+        <li><strong>Отчисления в резервный капитал (Δстр. 1360).</strong> Прибыль переносится из 1370 в 1360, стр. 1300 не меняется — из компании ничего не ушло. Вычитается в Шаге 1.</li>
+        <li><strong>Переоценка внеоборотных активов (Δстр. 1340).</strong> Добавочный капитал при выбытии переоценённых активов списывается напрямую на нераспределённую прибыль.</li>
+        <li><strong>Ретроспективные корректировки (ПБУ 22/2010).</strong> Исправление существенных ошибок относится на счёт 84 в обход Ф2.</li>
+    </ul>
+    <div class="ok"><span class="tag">Что закрывается архитектурой</span>ПБУ 22/2010 у нас в основном закрыт <strong>приоритетом пересмотренных данных</strong>: стр. 1370 за предыдущий год берётся из самого свежего отчёта, где сравнительная колонка уже восстановлена. Обе величины roll‑forward приходят из одной редакции.</div>
+    <p class="small">Замер раскрытия на портфеле: стр. 1360 раскрыта в 17 периодах из 32, но Δ1360 практически везде нулевая — резервный капитал формируется один раз и стоит. Стр. 1340 раскрыта 1 раз и нулевая. То есть поправка обязательна теоретически, а на этой выборке не срабатывает ни разу.</p>
+
+    <h4>Почему «Заработано», а не FCFE</h4>
+    <p>Классический <code>FCFE = CFO − CapEx + Net Borrowing</code> для оценки стоимости корректен, но для выявления вывода капитала <strong>переворачивает знак: занятые деньги не заработаны</strong>. Прогнал обе версии — срабатываний поровну, по 5, четыре общих, расходятся ровно два случая:</p>
+    <table>
+        <thead><tr><th style="width:28%">Период</th><th>Распределено</th><th>Заработано</th><th>FCFE</th><th>наш</th><th>FCFE&nbsp;Payout</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Русагротранс 2024</strong></td><td>36 623</td><td>12 736</td><td><strong>70 571</strong></td><td class="st st-new">ДА</td><td>— (52 %)</td></tr>
+            <tr><td><strong>УК Деметра‑Холдинг 2025</strong></td><td>250</td><td>1 293</td><td><strong>241</strong></td><td>—</td><td class="st st-open">ДА (104 %)</td></tr>
+        </tbody>
+    </table>
+    <p><strong>Русагротранс 2024 — учебный dividend recapitalization.</strong> Чистое привлечение долга +43 734 млн, выплата собственникам 36 623 млн. FCFE вырастает до 70 571, коэффициент выходит 52 % — «здоровая модель». Что было дальше: 2025 год — убыток 20 266 млн, OCF −12 668, капитал 58 406 → 26 495 → 6 290 млн, балл 39 → 15. Компенсирующий триггер «Net Debt/EBITDA растёт одновременно с FCFE Payout &gt; 100 %» случай не спасает: payout здесь 52 %.</p>
+    <p><strong>УК Деметра‑Холдинг 2025 — зеркальная ошибка.</strong> Холдинг заработал OCF 1 602, получил дивидендов 148, потратил на капвложения 458, <em>погасил долга 906</em> и выплатил 250. FCFE падает до 241 из‑за погашения — срабатывание. Но гашение долга это то, что кредитор хочет видеть; штрафовать за делевередж неправильно.</p>
+    <p><strong>Нетто‑капекс (стр. 4221 − стр. 4211) не берём по той же причине:</strong> с зачётом поступлений от продажи внеоборотных активов «Заработано» у Русагротранса 2024 становится 38 221 против выплаты 36 623, и срабатывание исчезает. Продажа основных средств ради выплаты собственникам — сама по себе форма вывода, а не заработок.</p>
+    <div class="note"><span class="tag">Что берём в текст рекомендации</span>Коэффициент <strong>Payout</strong> в форме отношения читается лучше булева условия: «выплачено 287 % от заработанного». Градация: ≤ 70–80 % здоровая модель, &gt; 100 % критический уровень, отрицательное «Заработано» — высший риск. Плюс <strong>кассовое покрытие</strong> (стр. 4322 / Распределено): если оно много меньше единицы, распределение объявлено, но не выплачено — деньги внутри, а обязательство перед собственниками уже возникло.</div>
+    <div class="warn"><span class="tag">Ограничение по данным</span>Стр. 4321 (выкуп долей, выход участника) не раскрыта <strong>ни разу из 39 периодов</strong> — непригодна. Стр. 4322 раскрыта в 14 из 32 и у НЗТ 2022 занижает вывод <strong>в 38 раз</strong> (1.0 млрд против 37.9 млрд начисленных): как основная мера не годится, только как модификатор тяжести. Выделенной строки «задолженность перед учредителями» в балансе ГИР БО нет — 1520 и 1550 сборные, поэтому расхождение фиксируется, но адресат не подтверждается.</div>
+
+    <h4>Итоговая формула FARM‑Score v4.0</h4>
+    <pre>0.  farmDataIssue()                              → нет операций/активов → балла нет
+1.  N_i = normalize(значение_i) + граничные условия §4.3
+2.  w'_i = перераспределение весов §4.4          Σ w'_i = 1
+3.  Base = Σ (N_i × w'_i) × 100                  ← потолка здесь больше нет
+4.  Δ = clamp(0.3 × (Base_тек − Base_пред), −5, +5)
+5.  P = Вклад_рент × (1 − k) × u × λ             ← П3, единственный пенальти
+6.  ПОТОЛКИ (берётся наименьший из применимых):
+        39  при СК ≤ 0
+        70  при срабатывании П9
+    FARM = clamp( min(Base + Δ − P, потолок), 0, 100 )
+7.  Грейд по шкале §6 — без изменений</pre>
+    <div class="ok"><span class="tag">Порядок членов — не косметика</span>Пенальти вычитается <em>после</em> дельты, поэтому дельта сравнивает непенализованные базы: она меряет динамику фундамента, а пенальти относится к текущему году. Замер: <strong>ни одна дельта из 32 не изменилась</strong> от введения пенальти. Если внести пенальти в Base до дельты, он учтётся дважды — год появления синдрома получит −10 и сверху −3 дельтой, год исчезновения +10 и сверху +3; амплитуда мигания вырастет с 20 до 26 баллов.</div>
+
+    <h4>Замер на портфеле</h4>
+    <p>Шесть компаний, 32 оценки. Модель дельты предварительно сверена с приложением — воспроизводится точно на всех 32, расхождений нет. Изменилось 7 грейдов:</p>
+    <table>
+        <thead><tr><th style="width:30%">Период</th><th style="width:14%">было</th><th style="width:14%">станет</th><th>причина</th></tr></thead>
+        <tbody>
+            <tr><td>НЗТ 2020</td><td>100.0 <strong>A</strong></td><td>70.0 <strong>B</strong></td><td>потолок П9 (e = 48.5 %)</td></tr>
+            <tr><td>Деметра Трейдинг 2023</td><td>44.0 <strong>D</strong></td><td>39.0 <strong>E</strong></td><td>перенос потолка 39 за дельту (Д5)</td></tr>
+            <tr><td>Оникс 2021</td><td>55.5 <strong>C</strong></td><td>50.5 <strong>D</strong></td><td>пенальти П3</td></tr>
+            <tr><td>Оникс 2022</td><td>57.1 <strong>C</strong></td><td>48.8 <strong>D</strong></td><td>пенальти П3</td></tr>
+            <tr><td>Оникс 2024</td><td>61.3 <strong>C</strong></td><td>51.3 <strong>D</strong></td><td>пенальти П3</td></tr>
+            <tr><td>Русагротранс 2021</td><td>43.2 <strong>D</strong></td><td>40.0 <strong>E</strong></td><td>пенальти П3</td></tr>
+            <tr><td>ЛП Транс 2022</td><td>55.3 <strong>C</strong></td><td>51.8 <strong>D</strong></td><td>пенальти П3</td></tr>
+        </tbody>
+    </table>
+    <p>По «Ониксу» — с которого начался весь разбор — было D‑C‑C‑C‑C‑D, станет <strong>D‑D‑D‑C‑D‑D</strong>. Это и есть ответ на исходный вопрос, были ли правы рисковики.</p>
+
+    <div class="note"><span class="tag">Границы грейдов §6 не двигаем</span>Три довода. Шкала — договорённость с читателем: «C — это 55–69» уже в головах и в напечатанных документах. Сдвиг распределения вниз — цель правки, а не побочный эффект; подкрутить границы значит отменить изменение, сохранив его видимость. И распределение не поехало целиком: 25 оценок из 32 сохраняют грейд, двигаются ровно те, у кого синдром. <strong>Перед релизом померить на портфеле шире шести компаний:</strong> если пенальти срабатывает у 40 % нормальных компаний — он слишком широк, и это сигнал о пенальти, а не о шкале.</div>
+
+    <h4>Новые константы</h4>
+    <table>
+        <thead><tr><th style="width:16%">Константа</th><th style="width:14%">Значение</th><th>Обоснование</th></tr></thead>
+        <tbody>
+            <tr><td><code>λ</code></td><td>0.5</td><td>Половина незаработанных баллов; вторая половина уже отражена обнулением категории «Денежный поток»</td></tr>
+            <tr><td>горизонт <code>u</code></td><td>3 года</td><td>Отличает разовый случай от устойчивого состояния</td></tr>
+            <tr><td>существенность</td><td>1 % СК</td><td>Отсечка шума roll‑forward, не калибровка тяжести</td></tr>
+            <tr><td>потолок П9</td><td>70</td><td>Граница грейда B, а не подобранное число</td></tr>
+        </tbody>
+    </table>
+    <p class="small">Отложено в 4.1: вторая, более строгая ступень потолка для тяжёлых случаев (у ЛП Транса 2025 выведено 107 % капитала — «не выше B» для такого мало), пенальти П8, и подтверждение расхождения по Net Borrowing на выборке шире шести компаний.</p>
+
+    <h3><span class="id m">М2</span>ICR для компаний без выручки</h3>
+    <p>Методика v3.9 считает <strong>ICR = стр. 2200 / стр. 2330</strong>, где числитель — прибыль <em>от продаж</em>; §3.2.2 объясняет выбор согласованностью с EBIT margin и отсечением волатильных неоперационных статей. Для холдинга это даёт систематически ложный ноль.</p>
+    <p>У УК Деметра‑Холдинг стр. 2200 = −30 млн (одни управленческие расходы, выручки нет), значит по правилу «2200 ≤ 0 → ICR = 0» показатель обнуляется. При этом компания получает около 150 млн дивидендов и спокойно обслуживает 18 млн процентов — классический ICR ≈ <strong>6.7</strong>, отличное покрытие. Цена ошибки — <strong>около 10 баллов и грейд</strong>.</p>
+    <div class="note"><span class="tag">Предлагаемая правка §3.2.2</span>Узкая: <strong>если стр. 2110 = 0, числитель ICR = 2300 + |2330|</strong> (классический EBIT). Срабатывает только там, где стр. 2200 заведомо не отражает способность обслуживать долг, — у компании без выручки. Обычные компании не затрагиваются вообще. Риск: у холдинга в 2300 могут сидеть разовые доходы (продажа актива), тогда ICR завышается — это общая претензия к EBIT, не специфичная для правки.</div>
+    <div class="ok"><span class="tag">Параллельно</span>Профиль <strong>«Управляющая компания»</strong> имеет смысл собрать в любом случае — редактор профилей уже есть. EBIT margin, ROS, ATR и RTR у холдинга и так пропускаются автоматически (выручка = 0), веса перераспределяются по §4.4, и ROE получает 31.3 %, что для холдинга правильно. Осталось поднять веса ROE и D/E и опустить остальные.</div>
+
+    <h3><span class="id m">М3</span>Первый год деятельности</h3>
+    <p>§3.3.3 предписывает среднегодовой капитал, и это верно — но на первом году работы компании начальный остаток равен нулю, и знаменатель получается вдвое меньше реального. У УК Деметра‑Холдинг капитал вырос с 0 на 31.12.2021 до 50 819 на 31.12.2022, среднегодовой — 25 409.5:</p>
+    <pre>ROE   199.6 %  вместо  99.8 %
+ATR     1.817  вместо   0.909</pre>
+    <p>Арифметически всё верно, методике соответствует, но показатели завышены вдвое и в глаза это не бросается.</p>
+    <div class="note"><span class="tag">Что решить</span>Нужна ли оговорка в §3.3.3 (например, «за первый год деятельности показатели на среднегодовом капитале не сопоставимы с последующими периодами») и/или отдельное правило. Интерфейсная часть — пункт <strong>Ф2</strong> части II: метка периода в приложении. Минимальный вариант — только метка, без изменения расчёта: это честно и не требует новой константы.</div>
+
+    <h3><span class="id m">М4</span>Калибровка порогов D/E под совокупные обязательства</h3>
+    <p><strong>Граница откалибрована под другой числитель.</strong> В коде <code>totalDebt = стр. 1400 + стр. 1500</code> — это <strong>совокупные обязательства</strong>, включая кредиторскую задолженность поставщикам, а не процентный долг. Методика это подтверждает дважды: §3.2.1 и Приложение В «Сводная карта источников данных» задают <code>D/E = (стр. 1400 + стр. 1500) / стр. 1300</code>. При таком числителе требовать для «отлично» D/E ≤ 0.8 — значит требовать автономию 55.6 %: так нормируют банковский долг, а не все обязательства.</p>
+    <p>Удобнее судить в терминах автономии — она связана с D/E жёстко (<code>автономия = 1/(1+D/E)</code>), и в таком виде границу проще защищать в документе:</p>
+    <table>
+        <thead><tr><th style="width:26%">Профиль</th><th style="width:11%">opt</th><th style="width:11%">max</th><th>Норма при автономии</th><th>Ноль при автономии</th></tr></thead>
+        <tbody>
+            <tr><td>Универсальный</td><td>0.8</td><td>2.5</td><td>≥ 55.6 %</td><td>≤ 28.6 %</td></tr>
+            <tr><td>Капиталоёмкие отрасли</td><td>0.8</td><td>2.5</td><td>≥ 55.6 %</td><td>≤ 28.6 %</td></tr>
+            <tr><td>ЖД‑перевозки / Транспорт</td><td>0.7</td><td>2.0</td><td>≥ 58.8 %</td><td>≤ 33.3 %</td></tr>
+            <tr><td>Торговля / Ритейл</td><td>1.0</td><td>3.0</td><td>≥ 50.0 %</td><td>≤ 25.0 %</td></tr>
+            <tr><td>ИТ / Услуги</td><td>0.5</td><td>1.5</td><td>≥ 66.7 %</td><td>≤ 40.0 %</td></tr>
+        </tbody>
+    </table>
+    <div class="warn"><span class="tag">Не путать с коридором отображения</span>У D/E есть <strong>второй, независимый набор границ</strong> — <code>good: [0, 1.5]</code> в определении коэффициента. Он красит карточку на «Финансовом анализе» и <strong>на балл, паттерны и рекомендации не влияет вообще</strong>. На балл влияют только <code>opt</code> и <code>max</code> из профиля. Это разные сущности, и при правке методики их нужно описать раздельно, иначе расхождение «в карточке норма до 1.5, а в нормализации 0.8/2.5» будет выглядеть ошибкой.</div>
+
+    <h4>Альтернативу через процентный долг проверил — она не годится</h4>
+    <p>Логичной казалась другая правка: оставить границу, но считать D/E по заёмным средствам (стр. 1410 + 1510), как в классическом определении рычага. На данных это не работает:</p>
+    <ul>
+        <li><strong>Строки дают ноль там, где долг заведомо есть.</strong> УК Деметра‑Холдинг 2025: процентный D/E = 0.00 при совокупном 12.81. ЛП Транс 2023 и 2024 — тоже 0.00.</li>
+        <li><strong>Не раскрыты в 5 периодах из 27.</strong></li>
+        <li><strong>Долг сидит в «прочих обязательствах»</strong> — стр. 1450 раскрыта в 28 периодах из 32, и именно туда уходит внутригрупповое и лизинговое финансирование.</li>
+        <li><strong>Побочный эффект:</strong> тот же <code>totalDebt</code> стоит в знаменателе OCF/D, поэтому смена числителя задела бы и категорию «Денежный поток».</li>
+    </ul>
+    <div class="ok"><span class="tag">Вывод</span>Числитель правильный — на этой отчётности совокупные обязательства единственная надёжная мера нагрузки. Неверна калибровка границы под него. Значит править нужно <code>opt</code>/<code>max</code>, а формулу не трогать.</div>
+
+    <h4>Замеры: три варианта на портфеле</h4>
+    <table>
+        <thead><tr><th style="width:18%">opt / max</th><th style="width:26%">Норма / ноль по автономии</th><th>Балл</th><th>Грейд</th><th>Приоритет</th><th>Паттерны</th><th>Триггеры</th></tr></thead>
+        <tbody>
+            <tr><td>1.2 / 2.8</td><td>≥ 45.5 % / ≤ 26.3 %</td><td>6</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><td><strong>1.5 / 3.0</strong></td><td><strong>≥ 40 % / ≤ 25 %</strong></td><td><strong>8</strong></td><td><strong>3</strong></td><td><strong>1</strong></td><td><strong>1</strong></td><td><strong>2</strong></td></tr>
+            <tr><td>2.0 / 4.0</td><td>≥ 33.3 % / ≤ 20 %</td><td>12</td><td>4</td><td>3</td><td>2</td><td>5</td></tr>
+        </tbody>
+    </table>
+    <p class="small">Из 32 оценок. Проверено на локальной сборке v3.7.6 с принудительным сбросом кешей <code>_cacheFarmScore</code> / <code>_cacheFinancials</code> — без сброса правка порогов не проявляется и замер даёт ложный ноль изменений.</p>
+    <p><strong>Рекомендую 1.5 / 3.0.</strong> Автономия 40 % как оптимум и 25 % как ноль — benchmark, защитимый одной фразой, и он честно отражает, что в числителе все обязательства. Вариант 1.2 / 2.8 почти ничего не меняет: если посылка в том, что калибровка неверна, символическая поправка её не исправляет.</p>
+    <div class="danger"><span class="tag">Почему не 2.0 / 4.0</span><strong>ЛП Транс 2023 получает грейд A (79.5 → 87.5)</strong> при автономии 27.2 %. По шкале §6 «A» означает «высокая финансовая устойчивость» — для компании, где своего капитала четверть баланса, это утверждение придётся объяснять. Там же «Русагротранс» 2022 теряет три паттерна из четырёх (П1+П6+П3+П4 → П3) и приоритет падает с «Критического» до «Высокого» — диагностика беднеет сильнее, чем хотелось бы.</div>
+    <div class="note"><span class="tag">Побочный эффект через дельту</span>При 2.0 / 4.0 два балла не выросли, а <strong>снизились</strong>: «Русагротранс» 2024 с 39.0 до 37.2 и «ЛП Транс» 2021 с 64.1 до 63.0. База прошлого года поднялась сильнее текущей, и Delta‑коррекция ушла в минус. При любой правке порогов такие случаи появляются — это не ошибка, но в замерах их нужно ожидать.</div>
+
+    <h4>Что этот пункт не затрагивает</h4>
+    <p><strong>УК Деметра‑Холдинг — не затрагивается вообще</strong>, и это структурно, а не случайно: D/E у него 12.81–38.19 при автономии 2.6–7.2 %, то есть на порядок выше любой обсуждаемой границы. Нормализованная оценка равна нулю и при 2.5, и при 4, и при 10; вклад в балл — 0 из 12 % веса. Балл, грейд, приоритет, паттерны и триггеры идентичны во всех четырёх периодах. Для компаний такого типа D/E вообще не является рычагом настройки.</p>
+
+    <div class="warn"><span class="tag">Взаимодействие с М1 — считать вместе</span>М1 и М4 тянут «Оникс» в противоположные стороны. Пенальти за бумажную прибыль даёт по годам D‑D‑D‑C‑D‑D, а смягчение порога D/E поднимает 2025 год с 52.7 D до 57.0 C. По отдельности каждая правка выглядит обоснованной, вместе они на этой компании почти гасят друг друга. Поэтому совместный эффект нужно измерить до решения, а не после.</div>
+
+    <div class="ok"><span class="tag">Проверяется без правки кода</span>Редактор профилей умеет менять <strong>именно пороги нормализации</strong>, а не только веса: у каждого показателя кнопка «Пороги» с полями «Оптимум» (значение → 1 балл) и «Максимум» (значение → 0 баллов), шаг 0.10, кривая с точкой фактического значения компании из превью. Тип кривой закреплён за показателем («свойство метрики, не профиля») — менять можно калибровку, не форму. Превью балла пересчитывается живьём и показывает «Δ к исходному». Экспорт (<code>pfExport</code>) сериализует объект <code>indicators</code> целиком, поэтому пороги уезжают в JSON вместе с весами и профиль передаётся коллеге файлом.<br><br><strong>Отсюда рабочий порядок:</strong> сначала гипотеза проверяется кастомным профилем на своём портфеле — ноль правок, ноль риска; и только если подтвердилась, переносится в методику. Редактор профилей — это песочница для изменений методики, и использовать его стоит именно так.</div>
+    <div class="danger"><span class="tag">Но профилем вопрос не закрывается</span>Три причины. <strong>Первая:</strong> «Универсальный» — это то, что получает пользователь, не открывавший пороги; если он откалиброван под процентный долг, модель по умолчанию занижает устойчивость всем, и профиль лечит это только для того, кто про расхождение знает. <strong>Вторая:</strong> балл на чьём‑то кастомном профиле не сопоставим с баллом на другом — а воспроизводимость и есть основной аргумент защитимости. <strong>Третья:</strong> пять встроенных профилей останутся с прежней калибровкой, и расхождение просто переедет внутрь набора. Если правка нужна всем — её место в методике, а не в чьём‑то localStorage (откуда её вдобавок уносит очистка данных сайта; страховка — JSON‑экспорт).</div>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ I · 04</span>
+    <h2>Структура документа методики</h2>
+    <p>Пункты этой группы не меняют ни одного балла — они про то, как методика устроена как документ и как её правила отражены в интерфейсе. Вынесены отдельно, потому что по ним работает не аналитик и не разработчик, а тот, кто собирает редакцию PDF.</p>
+
+    <h3><span class="id t">Т1</span>Универсальный профиль — отдельным приложением</h3>
+    <p>Сверено по PDF: <strong>Приложение А содержит четыре профиля — А.1 «ЖД‑перевозки / Транспорт», А.2 «Торговля / Ритейл», А.3 «ИТ / Услуги», А.4 «Капиталоёмкие отрасли». Универсального среди них нет.</strong> Его параметры нормализации лежат в §8.2 внутри примера расчёта, а веса категорий — в §2.1 и в сводной таблице §2.3. Сводной таблицы параметров как приложения в документе нет. Между тем это <strong>профиль по умолчанию</strong>: именно на нём считается балл, если пользователь ничего не выбирал, и именно его параметры приходится цитировать, когда оценку нужно защитить. Их место — приложение, к которому можно сослаться одной строкой, а не абзац внутри примера.</p>
+    <p>Ниже полный набор, выгруженный из кода v3.7.6 — его можно перенести в приложение как есть.</p>
+    <table>
+        <thead><tr><th style="width:12%">Показатель</th><th style="width:20%">Категория</th><th style="width:10%">Вес</th><th style="width:16%">Тип</th><th>Параметры нормализации</th></tr></thead>
+        <tbody>
+            <tr><td><code>QR</code></td><td>Ликвидность</td><td>10 %</td><td>кусочно‑линейная</td><td>min 0.40 · порог 0.70 · opt 1.00</td></tr>
+            <tr><td><code>D/E</code></td><td>Фин. устойчивость</td><td>12 %</td><td>обратная</td><td>opt 0.80 · max 2.50 <em>(меняется в М4)</em></td></tr>
+            <tr><td><code>ICR</code></td><td>Фин. устойчивость</td><td>8 %</td><td>кусочно‑линейная</td><td>min 1.00 · порог 1.80 · opt 3.00</td></tr>
+            <tr><td><code>EBIT%</code></td><td>Рентабельность</td><td>10 %</td><td>линейная</td><td>min −5 % · opt 15 %</td></tr>
+            <tr><td><code>ROS</code></td><td>Рентабельность</td><td>8 %</td><td>линейная</td><td>min −3 % · opt 12 %</td></tr>
+            <tr><td><code>ROE</code></td><td>Рентабельность</td><td>7 %</td><td>линейная</td><td>min −5 % · opt 18 %</td></tr>
+            <tr><td><code>OCF/D</code></td><td>Денежный поток</td><td>13 %</td><td>линейная</td><td>min 0.05 · opt 0.30</td></tr>
+            <tr><td><code>OCF/CX</code></td><td>Денежный поток</td><td>12 %</td><td>линейная</td><td>min 0.50 · opt 1.50</td></tr>
+            <tr><td><code>ATR</code></td><td>Деловая активность</td><td>10 %</td><td>линейная</td><td>min 0.30 · opt 1.20</td></tr>
+            <tr><td><code>RTR</code></td><td>Деловая активность</td><td>10 %</td><td>линейная</td><td>min 2.00 · opt 6.00</td></tr>
+        </tbody>
+    </table>
+    <table>
+        <thead><tr><th style="width:34%">Категория</th><th style="width:22%">Вес категории</th><th>Сумма весов показателей внутри</th></tr></thead>
+        <tbody>
+            <tr><td>Ликвидность</td><td>10 %</td><td>10 % (QR)</td></tr>
+            <tr><td>Фин. устойчивость</td><td>20 %</td><td>12 + 8 = 20 %</td></tr>
+            <tr><td>Рентабельность</td><td>25 %</td><td>10 + 8 + 7 = 25 %</td></tr>
+            <tr><td>Денежный поток</td><td>25 %</td><td>13 + 12 = 25 %</td></tr>
+            <tr><td>Деловая активность</td><td>20 %</td><td>10 + 10 = 20 %</td></tr>
+            <tr><td><strong>Итого</strong></td><td><strong>100 %</strong></td><td><strong>100 %</strong></td></tr>
+        </tbody>
+    </table>
+    <div class="ok"><span class="tag">Полезный побочный эффект</span>Два контроля сходятся: сумма весов показателей = 100 % и сумма внутри каждой категории = весу категории. Это стоит вынести в приложение явной строкой — тогда любая будущая правка весов проверяется арифметикой, а не на глаз. И само приложение становится единственным местом, которое нужно обновить при <strong>М4</strong>: сейчас параметры D/E лежат в тексте, в примере и в коде, и рассинхронизировать их легко.</div>
+    <div class="note"><span class="tag">Источник для переноса</span>Во вкладке «Методика» внутри приложения такая таблица уже есть — подраздел «Параметры (универсальный профиль)» в разделе о нормализации. Её можно взять за основу приложения к PDF, сверив с выгрузкой выше.</div>
+
+    <h3><span class="id t">Т2</span>Конвейер расчёта описать по шагам</h3>
+    <p>Сейчас нормализация, перераспределение весов, потолки и дельта описаны порознь, а порядок их применения нигде не задан — из этого выросли <strong>Д5</strong> (потолок не удерживает балл) и необходимость отдельно оговаривать место пенальти в <strong>М1</strong>. Пошаговая формула из раздела М1 — готовый текст для этого пункта.</p>
+
+    <h3><span class="id t">Т3</span>Согласовать нумерацию разделов с вкладкой «Методика»</h3>
+    <p>Схемы сверены и действительно расходятся начиная с пятого раздела: в PDF <em>5 — Интегральный балл, 6 — Шкала, 7 — Рекомендации, 8 — Пример расчёта</em>, а во вкладке «Методика» <em>5 — Профили, 6 — Балл, 7 — Delta, 8 — Шкала, 9 — Граничные условия, 10 — Рекомендации</em>. Из‑за этого ссылка «см. §4.3» двусмысленна: в PDF это граничные условия, во вкладке — кусочно‑линейная нормализация. Править стоит вкладку под PDF: документ первичен, на него ссылаются вовне.</p>
+
+    <h3><span class="id t">Т4</span>Коридоры нормы в интерфейсе не согласованы с нормализацией</h3>
+    <p><strong>В приложении живут три независимых системы порогов для одного понятия «норма».</strong> Первая — параметры нормализации <code>opt</code>/<code>max</code>/<code>min</code>, они дают балл. Вторая — зоны движка рекомендаций: N &lt; 0.50 «внимание», N &lt; 0.30 «риск», N &lt; 0.15 «убыток». Третья — коридор <code>good</code> в определении коэффициента, он красит карточку на «Финансовом анализе», печатается пользователю как «Норма: X — Y» и задаёт ширину полоски. Третья система задана вручную и с первыми двумя не связана ничем.</p>
+    <p>Проверка: какой нормализованной оценке соответствует нижняя граница <strong>зелёного</strong> цвета карточки.</p>
+    <table>
+        <thead><tr><th style="width:14%">Показатель</th><th style="width:20%">Коридор сейчас</th><th style="width:22%">Зелёный начинается при</th><th>N на этой границе</th></tr></thead>
+        <tbody>
+            <tr><td><code>OCF/D</code></td><td>[0.1, 0.3]</td><td>≥ 0.10</td><td class="risk-high">0.20 — глубоко в «зоне риска»</td></tr>
+            <tr><td><code>ATR</code></td><td>[0.5, 1.5]</td><td>≥ 0.50</td><td class="risk-high">0.22 — «зона риска»</td></tr>
+            <tr><td><code>QR</code></td><td>[0.7, 1.0]</td><td>≥ 0.70</td><td class="risk-mid">0.30 — ровно порог «риска»</td></tr>
+            <tr><td><code>ROS</code></td><td>[0.03, 0.15]</td><td>≥ 3 %</td><td class="risk-mid">0.40</td></tr>
+            <tr><td><code>ICR</code></td><td>[2.0, 5.0]</td><td>≥ 2.00</td><td class="risk-mid">0.42</td></tr>
+            <tr><td><code>EBIT%</code> · <code>OCF/CX</code> · <code>RTR</code></td><td>—</td><td>—</td><td class="risk-low">0.50 — верно</td></tr>
+            <tr><td><code>ROE</code></td><td>[0.08, 0.2]</td><td>≥ 8 %</td><td>0.57 — наоборот, строже нужного</td></tr>
+            <tr><td><code>D/E</code></td><td>[0, 1.5]</td><td>≤ 1.50</td><td>0.59 — строже нужного</td></tr>
+        </tbody>
+    </table>
+    <div class="danger"><span class="tag">Что это даёт пользователю</span>Разброс от <strong>0.20 до 0.59</strong> — почти втрое. На практике это означает <strong>зелёную карточку при уже сработавшем триггере</strong>: на портфеле из шести компаний таких случаев <strong>15</strong>. Самый наглядный — OCF/D = 0.10 у «НЗТ» 2025 и «Русагротранса» 2023: карточка зелёная, а на вкладке «Рекомендации» тот же показатель помечен «Риск · N &lt; 30 %». Пользователь видит два противоположных утверждения об одном числе на соседних экранах.</div>
+
+    <h4>Правило, из которого коридор выводится без новых констант</h4>
+    <pre>good[0] = значение, при котором N = 0.50   (нижняя граница нормы = порог «внимания»)
+good[1] = opt                              (значение, при котором N = 1)
+
+для линейной нормализации   N = 0.50  ⇔  (min + opt) / 2
+для обратной (D/E)          N = 0.50  ⇔  (opt + max) / 2   → это и есть good[1]
+для кусочно-линейной        N = 0.50  ⇔  threshold + (0.2/0.7) × (opt − threshold)</pre>
+    <p>Тогда печатная подпись «Норма: X — Y» читается осмысленно — «от порога внимания до оптимума», — а зелёный цвет по построению совпадает с «триггер не сработал». Ни одной новой цифры вводить не нужно: коридор целиком выводится из параметров нормализации.</p>
+    <table>
+        <thead><tr><th style="width:14%">Показатель</th><th style="width:20%">Сейчас</th><th style="width:20%">Предлагается</th><th>Что меняется</th></tr></thead>
+        <tbody>
+            <tr><td><code>QR</code></td><td>[0.7, 1.0]</td><td>[0.80, 1.00]</td><td>зелёный с N 0.30 → 0.53</td></tr>
+            <tr><td><code>D/E</code></td><td>[0, 1.5]</td><td>[0, 1.65] <em>· см. М4</em></td><td>зелёный с N 0.59 → 0.50</td></tr>
+            <tr><td><code>ICR</code></td><td>[2.0, 5.0]</td><td>[2.10, 3.00]</td><td>верх приведён к оптимуму</td></tr>
+            <tr><td><code>EBIT%</code></td><td>[5 %, 20 %]</td><td>[5 %, 15 %]</td><td>только верх</td></tr>
+            <tr><td><code>ROS</code></td><td>[3 %, 15 %]</td><td>[4.5 %, 12 %]</td><td>зелёный с N 0.40 → 0.50</td></tr>
+            <tr><td><code>ROE</code></td><td>[8 %, 20 %]</td><td>[6.5 %, 18 %]</td><td>перестаёт быть строже нужного</td></tr>
+            <tr><td><code>OCF/D</code></td><td>[0.1, 0.3]</td><td>[0.175, 0.30]</td><td>зелёный с N 0.20 → 0.50</td></tr>
+            <tr><td><code>OCF/CX</code></td><td>[1.0, 2.0]</td><td>[1.00, 1.50]</td><td>только верх</td></tr>
+            <tr><td><code>ATR</code></td><td>[0.5, 1.5]</td><td>[0.75, 1.20]</td><td>зелёный с N 0.22 → 0.50</td></tr>
+            <tr><td><code>RTR</code></td><td>[4.0, 8.0]</td><td>[4.00, 6.00]</td><td>только верх</td></tr>
+        </tbody>
+    </table>
+    <p class="small">Замер на портфеле: из 303 проверенных ячеек цвет меняют <strong>41 (14 %)</strong>, из них 15 — те самые случаи «зелёно при сработавшем триггере». Чаще всего правка задевает ATR (10 случаев), ROS (8) и ICR (6). <strong>Балл не меняется нигде</strong> — коридор на расчёт не влияет.</p>
+
+    <div class="warn"><span class="tag">Три ограничения, которые надо знать</span><strong>Механизм заменить нельзя, можно только пересчитать числа.</strong> Коридор <code>good</code> используется не только для цвета: он печатается как «Норма: X — Y» на карточке и в «Отчёте», задаёт ширину полоски (<code>val / (good[1]×1.5)</code>) и применяется к собственным показателям из «Конструктора», у которых нормализации нет вовсе. Красить по N не получится — для пользовательских метрик N не существует.<br><br><strong>Граница «янтарный → красный» не выравнивается.</strong> В <code>getColor</code> она зашита множителем <code>good[0]×0.5</code>, поэтому у EBIT%, ROS и ROE красный начинается при N ≈ 0.35–0.38, а у остальных — при N = 0. Чтобы совпало с «риском» (N &lt; 0.30), нужна третья граница в определении показателя и правка <code>getColor</code> — это уже изменение кода, а не данных. Предлагаю вынести отдельным пунктом на 4.1.<br><br><strong>Форматирование процентов округляет до целого.</strong> ROS 4.5 % на карточке напечатается как «5 %», хотя цвет будет считаться по 0.045. Либо принять, либо дать формату процентов один знак после запятой.</div>
+
+    <div class="note" style="margin-bottom:0"><span class="tag">Зависимость от М4 и два показателя вне FARM</span>Коридор D/E считается как <code>(opt + max) / 2</code>, поэтому он <strong>зависит от того, какой вариант М4 будет принят</strong>: при нынешних 0.8/2.5 это 1.65, при 1.2/2.8 — 2.0, при рекомендованных 1.5/3.0 — <strong>2.25</strong>, при 2.0/4.0 — 3.0. Значит Т4 по D/E выполняется после М4, иначе править придётся дважды.<br><br><strong>CR (текущая ликвидность) и Автономия (СК/А) в FARM-Score не входят</strong> — нормализации у них нет, и согласовывать не с чем. Их коридоры — [1.5, 2.5] и [30 %, 70 %] — общепринятые экспертные, менять не нужно. Но в методику их стоит внести как экспертные с явной пометкой, что на балл они не влияют: сейчас пользователь видит два коэффициента, устроенных иначе, чем остальные десять, и об этом нигде не сказано.</div>
+
+    <h3><span class="id t">Т5</span>Руководство по настройке профилей — синхронизировать с М4</h3>
+    <p>К методике есть <strong>операционное дополнение</strong>: «FARM‑Score. Руководство по настройке отраслевых профилей», v1.0, 15 стр., июнь 2026. Оно описывает, как создавать и калибровать профили в разделе «Профили», и прямо ссылается на §2.3 методики (принцип версионности point‑in‑time).</p>
+    <div class="ok"><span class="tag">По сути документ актуален</span>На обложке стоит «Интерфейс: Fin Analyst v2.4.8», и это единственное, что устарело. Содержание сверено с v3.7.6 и совпадает: раскрытие «Пороги» с полями «Минимум / Порог / Оптимум / Максимум», закрепление типа нормализации за показателем формулировкой «свойство метрики, а не профиля», панель «КОНТРОЛЬ СУММ», поле «НА ОСНОВЕ», импорт/экспорт JSON. Переписывать документ не нужно — нужно поправить подпись версии и следствия из М4.</div>
+    <div class="warn"><span class="tag">Главная работа — §8 «Разобранные примеры»</span>Там четыре сценария (рост ключевой ставки, её снижение, всплеск инфляции, новая капиталоёмкая отрасль), и в каждом таблица «Параметр · Было · Стало · Зачем», построенная <strong>«от базы „Универсальный"»</strong>. М4 меняет именно эту базу, поэтому <strong>колонка «Было» для D/E во всех четырёх примерах станет неверной</strong> (0.8 / 2.5 → 1.5 / 3.0). Пересчитать нужно и «Стало»: примеры формулируют относительное ужесточение или ослабление, и от нового отсчёта они смещаются.</div>
+    <div class="danger"><span class="tag">Предусловие: документ сейчас не пересобирается из репозитория</span><code>pdf/gen_profiles_guide.py</code> вставляет две иллюстрации из каталога <code>assets/</code> рядом со скриптом — <code>profiles_main.png</code> (§7.1) и <code>profiles_thresholds.png</code> (§8). <strong>Каталога <code>pdf/assets/</code> в репозитории нет.</strong> Опубликованный PDF их содержит (386 402 байта, плейсхолдеров внутри нет), то есть картинки существовали на машине автора и в репозиторий не попали.<br><br><strong>Ловушка в том, что скрипт не падает.</strong> При отсутствии файла он подставляет абзац <code>[нет изображения: assets/…]</code> и спокойно досчитывает документ. Значит пересборка «для Т5» молча выпустит руководство <strong>без двух иллюстраций</strong>, и заметить это можно только по размеру файла (118 КБ против 386 КБ) или вчитываясь в те самые разделы.<br><br><strong>До начала Т5 нужно положить в репозиторий <code>pdf/assets/</code> с этими двумя файлами.</strong> Иначе пункт нельзя выполнить, не ухудшив документ.</div>
+
+    <p><strong>Посылка М4 в этом документе уже зафиксирована</strong> — и это довод в её пользу. §8.2 прямо предупреждает: «не переусердствуйте — дешёвый долг может маскировать высокий леверидж, а методика по умолчанию его не маскирует (<strong>D/E считается по совокупным обязательствам</strong>)». То есть числитель в руководстве назван верно; отстала только калибровка границы под него.</p>
+    <p><strong>Что ещё затрагивается:</strong></p>
+    <ul>
+        <li><strong>§7.1 «Смысл полей»</strong> — таблица значений «Минимум / Порог / Оптимум / Максимум» отдельно для прямых, piecewise и инверсного D/E. Если по <strong>Т4</strong> в методике появится описание коридора отображения, здесь нужна оговорка, что это <em>другая</em> сущность: иначе читатель приравняет «Оптимум» к «норме» на карточке «Финансового анализа».</li>
+        <li><strong>Ссылки на универсальный профиль</strong> — документ использует его как базу («от базы „Универсальный"») семь раз, но сослаться на сводную таблицу не может, её в методике нет. После <strong>Т1</strong> ссылка должна вести на новое Приложение А.0.</li>
+        <li><strong>§2 «Что можно и что нельзя менять»</strong> — контракт «в профиле настраиваются веса и пороги, в ядре зафиксированы формулы, типы нормализации и защитные правила». Если М1 добавит пенальти и потолок эрозии, их место — в колонке «зафиксировано в ядре», иначе контракт станет неполным.</li>
+    </ul>
+    <div class="note"><span class="tag">Порядок</span>Т5 выполняется <strong>последним из части I</strong>: он зависит от М4 (новая база), Т1 (новое приложение), Т4 (разграничение коридора) и М1 (состав ядра). Раньше их трогать бессмысленно — придётся переделывать.</div>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ II · 05</span>
+    <h2>Предиктивный контур</h2>
+    <p>Из четырёх видов аналитики проект сегодня закрывает три. <strong>Дескриптивная</strong> — полноценно: отчётность с приоритетом пересмотренных данных и провенансом ячейки, 12 коэффициентов со спарклайнами, балл с грейдом и вкладом каждого показателя, сравнение, Excel, печатный отчёт. <strong>Диагностическая</strong> — сильнейшая часть: «Карта метрик» раскладывает каждый коэффициент до строк РСБУ, есть «Мост изменений», торнадо и водопад, Delta‑коррекция отделяет уровень от динамики. <strong>Прескриптивная</strong> — в форме экспертной системы: восемь паттернов, поглощение показателей сработавшим паттерном, сортировка по реальному влиянию на балл.</p>
+    <p><strong>Предиктивной нет.</strong> Сценарий — это симуляция «что если»: последний столбец графика считается из драйверов, которые задал сам пользователь, и подписан честно — «Сценарий». Ответ приходит из допущений, а не из данных. Никакой экстраполяции, подобранной модели, интервала или вероятности в коде нет.</p>
+    <p>Ниже — четыре подхода по возрастанию стоимости, плюс пятый как следствие четвёртого. Важно: <strong>все входы уже парсятся</strong>, включая стр. 1370, которая заведена узлом в «Карте метрик». Нового парсинга не требуется нигде.</p>
+
+    <h3><span class="id p">ПР1</span>Траекторные триггеры</h3>
+    <p><strong>Лучшее соотношение пользы к затратам.</strong> Сегодня и FARM, и движок рекомендаций реагируют на <em>уровень</em>: показатель упал ниже порога — сработал триггер. Это по определению запаздывающий сигнал: к моменту срабатывания проблема уже случилась.</p>
+    <p>Опережающий сигнал берётся из ряда, который уже посчитан в <code>metricSeries</code>: показатель ещё в норме, но ухудшается третий год подряд, или ухудшение ускоряется — второй год падает быстрее первого. Ложится в существующую архитектуру как параллельный класс триггеров рядом с <code>TRIGGER_RECOMMENDATIONS</code>: те ключуются по <code>r.norm</code> (уровень), эти будут ключеваться по ряду. Сортировка, приоритеты и паттерны переиспользуются как есть.</p>
+    <p class="small">По сути это предиктивный слой без единой модели — достаточно начать смотреть на производную.</p>
+
+    <h3><span class="id p">ПР2</span>«Сколько периодов до границы нормы при текущем темпе»</h3>
+    <p>У каждого показателя уже есть коридор нормы (<code>def.good</code>) и ряд по годам. Средний темп изменения за последние периоды плюс расстояние до границы дают горизонт: «автономия падает на 8 п.п. в год, до нижней границы 30 % — около полутора лет».</p>
+    <p>Самый ценный частный случай — <strong>ICR</strong>: момент, когда покрытие процентов уйдёт ниже единицы, и есть точка, после которой операционная прибыль перестаёт обслуживать долг.</p>
+    <div class="warn"><span class="tag">Обязательное условие</span>Показывать только при устойчивом ухудшении и в пределах разумного горизонта, с подписью «<strong>при текущем темпе</strong>», а не «прогноз». Это арифметика продолжения тренда, и называть её нужно так.</div>
+
+    <h3><span class="id p">ПР3</span>Runway (запас прочности)</h3>
+    <p>Самое дешёвое из всего списка — одна строка арифметики из двух уже загруженных строк. Причём приложение сегодня <em>советует пользователю посчитать это самому</em>: в рекомендации по ROE написано «стр. 1300 / |стр. 2400| = количество периодов до обнуления СК». Готовая предиктивная величина, все данные есть, а расчёт переложен на пользователя.</p>
+    <p>Полезны обе версии: <strong>капитальная</strong> (СК / |убыток|) и <strong>денежная</strong> (стр. 1250 / |OCF| при отрицательном OCF) — вторая часто честнее, потому что деньги кончаются раньше капитала.</p>
+    <p><strong>Место — карточка показателя через <code>metricRegistry</code></strong>, а не отдельный раздел: там она бесплатно получает спарклайн, историю по годам, попадание в Excel и в «Отчёт». Особенность одна: показатель осмыслен только при убытке, так что в прибыльные годы это честный <code>null</code>, который после v3.7.1 корректно рисуется как пропуск ряда.</p>
+
+    <h3><span class="id p">ПР4</span>Altman Z'' — разведочный блок</h3>
+    <p>Одна формула, и это уже настоящий предиктив: не прогноз значения, а прогноз исхода. Для непубличных компаний:</p>
+    <pre>Z'' = 6.56·X1 + 3.26·X2 + 6.72·X3 + 1.05·X4
+
+X1 = (1200 − 1500) / 1600        X3 = EBIT / 1600   (results.EBIT — уже есть)
+X2 = 1370 / 1600                 X4 = 1300 / (1400 + 1500)</pre>
+    <p>Три зоны, один блок. <strong>Ценность именно как разведки боем</strong> перед полноценным разделом: если окажется, что Z'' почти всегда повторяет грейд FARM, отдельный раздел с тремя моделями не нужен и вы экономите релиз. Если разойдётся — сразу видно, на каких компаниях, и это аргумент строить раздел.</p>
+
+    <h3><span class="id p">ПР5</span>Раздел «Модели вероятности дефолта»</h3>
+    <p>Решение принимать <strong>по результатам ПР4</strong>. Если раздел делать, то отдельным — не на странице FARM‑Score. Три довода: у FARM‑Score своя методика с зафиксированным ядром, а Altman, Ольсон, Зайцева — чужие методики со своими коэффициентами и зонами, и читатель перестанет понимать, чей это балл; моделей будет не одна, и смысл как раз в их расхождении («Altman — серая зона, Зайцева — красная» само по себе информация), а такое сравнение это страница, а не виджет; каждой модели нужна интерпретация и оговорка о калибровке, которая в углу вкладки не поместится. В сайдбаре — сразу за FARM‑Score: один отвечает «насколько здорова», другой «насколько вероятен провал».</p>
+    <p><strong>Три технических решения, которые дешевле заложить сразу:</strong></p>
+    <ul>
+        <li><strong>Сценарий как потребитель, а не как дом.</strong> Пересчёт Z‑score под сценарием — настоящий стресс‑тест: «при падении выручки на 35 % компания уходит из серой зоны в красную». Ключ к тому, чтобы это досталось почти даром: новая функция расчёта должна принимать <code>lineOverrides</code> и в override‑режиме обходить кеш <strong>и на чтении, и на записи</strong> — той же дисциплиной, что <code>calcFinancials</code>. Если про запись забыть, вернётся ошибка v3.4.0: сценарные значения осядут под ключом факта и отравят кеш.</li>
+        <li><strong>Строка в <code>RB_BLOCK_DEFS</code></strong>, чтобы блок попадал в печатный «Отчёт».</li>
+        <li><strong>Не включать PD‑модели в защищаемое ядро FARM</strong> (механика — ТехДок §9.8). Оно защищает методику FARM; чужие модели либо получают свою константу, либо не защищаются вовсе — иначе каждый релиз PD потребует пересчёта эталона FARM.</li>
+    </ul>
+    <div class="warn"><span class="tag">Оговорка, которая должна стоять на видном месте</span>Все эти модели откалиброваны на чужих выборках: Altman Z'' — на развивающихся рынках, российские — на выборках девяностых и двухтысячных. Вероятность, которую они выдают, к сегодняшней российской компании применима с оговорками. Это <strong>оценка риска по внешней модели, а не вероятность банкротства этой компании</strong>, и написать это нужно на странице, а не в сноске.</div>
+
+    <div class="danger"><span class="tag">Чего делать не следует</span><strong>Продолжения спарклайна экстраполяцией.</strong> Соблазн очевидный: пунктирный отрезок вперёд, и «предиктив закрыт». Но на пяти‑семи годовых точках линейный тренд — это шум, а выглядеть он будет ровно как прогноз. Проект последовательно держит линию не показывать то, чего не измеряли: не подставили ноль вместо пропуска, не спрятали обрыв ряда, честно заменили «г/г» на реальный шаг. Нарисованная в будущее линия нарушит эту линию сильнее всего сделанного до сих пор.</div>
+
+    <div class="ok"><span class="tag">Если сводить в один релиз</span><strong>ПР1 + ПР2 + ПР3</strong> дают связный опережающий контур, целиком опираются на то, что уже посчитано, и не требуют ни новых данных, ни оговорок про чужую калибровку. <strong>ПР4</strong> туда же одним блоком как проверку гипотезы, а решение по <strong>ПР5</strong> принять уже по её результатам.</div>
+</section>
+
+<section>
+    <span class="sec-num">ЧАСТЬ II · 06</span>
+    <h2>Остальные доработки приложения</h2>
+
+    <h3><span class="id f">Ф1</span>Сохранение среза в JSON</h3>
+    <p>Оценка — реализуемо, средняя сложность. Приложение уже умеет экспорт/импорт JSON в трёх местах (профили, показатели Конструктора, настройки Отчёта) по одному паттерну; «срез» — это объединяющий супер‑экспорт поверх существующего. Всё состояние лежит в одном объекте <code>_stateData</code>, а расчёты детерминированы, поэтому в JSON достаточно сохранить <strong>входы, а не результаты</strong>: при импорте приложение пересчитает всё идентично.</p>
+    <p><strong>Что войдёт:</strong> данные компаний (info + Ф1/Ф2/Ф4 + пересмотренные периоды), активный профиль, выбранные годы, состав дашборда, база сравнения, собственные показатели и категории Конструктора, конфигурация Отчёта, метаданные (версия приложения, версия модели, дата, число компаний).</p>
+    <p><strong>Технические тонкости:</strong> <code>Set</code> не сериализуется JSON’ом — <code>data[form].periods</code> и <code>_revisedPeriods</code> требуют конвертации в массив и обратно; активный кастомный профиль и метрики нужно встраивать целиком, а не по ключу, иначе на другом ПК расчёт не воспроизведётся. Объём: 100 компаний ≈ 1–2 МБ.</p>
+    <div class="note"><span class="tag">Решение по «историчности» — вариант A</span>Хранить входы + версию приложения и модели, при импорте предупреждать, если версия среза не совпадает с текущей. Компактно и честно. Вариант B (дополнительно «замораживать» баллы на момент сохранения, чтобы сверять «тогда vs сейчас») аудиторски строже, но добавляет объём. <strong>Учитывая, что в v4.0 меняются пороги и, возможно, состав показателей, предупреждение о несовпадении версий становится не формальностью, а рабочим механизмом.</strong></div>
+    <p class="small">Объём работ: <code>snapshotExport()</code> ≈ 50–70 строк, <code>snapshotImport()</code> ≈ 70–100 строк, UI ≈ 30 строк. Одна самостоятельная фича среднего размера без переделки архитектуры.</p>
+
+    <h3><span class="id f">Ф2</span>Метка первого года деятельности</h3>
+    <p>Интерфейсная часть пункта М3. Период, у которого входящий остаток капитала равен нулю, помечается в UI — по механике как существующая метка «только баланс» у самого раннего периода. Расчёт не меняется, меняется только предупреждение, что ROE и ATR за этот год не сопоставимы с последующими.</p>
+
+    <h3><span class="id f">Ф3</span>Расширение состава защищаемого ядра</h3>
+    <p>Добавить <code>calcFinancials</code> к функциям, охваченным контролем целостности (механика — ТехДок §9.8). Сейчас ядро охватывает расчёт балла, но не расчёт коэффициентов, на которых балл строится. Правка требует пересчёта эталонного значения, поэтому её логично делать одним заходом с изменениями модели М1–М3, а не отдельно.</p>
+
+    <h3><span class="id f">Ф4</span>Канал обратной связи</h3>
+    <p>Отложено с ранних обсуждений: форма обратной связи (Testograf) со ссылкой из интерфейса. Единственный пункт плана, добавляющий внешний запрос, — это нужно отразить в «Справке по безопасности», где сейчас зафиксировано ровно три внешние зависимости.</p>
+
+    <h3><span class="id f">Ф5</span>Видеоролики по разделам</h3>
+    <p><strong>Решение:</strong> отдельный ролик на каждый раздел приложения, в дополнение к общему обзорному. Съёмка — <strong>после закрытия части I</strong>, чтобы не переснимать дважды.</p>
+    <p><strong>Почему не раньше.</strong> Ролики показывают конкретные экраны с конкретными числами, и часть плана эти экраны меняет: <strong>М1</strong> — балл и грейд (пенальти за бумажную прибыль, потолок за эрозию капитала), <strong>М4</strong> — пороги D/E, <strong>Т4</strong> — цвет карточек в «Финансовом анализе» (41 ячейка из 303 меняет цвет), <strong>ПР1–ПР3</strong> — добавляют новые блоки, которых в кадре сейчас нет вовсе. Ролик, снятый до этих правок, устареет по содержанию, а не только по номеру версии.</p>
+    <p><strong>Скриншоты остаются.</strong> Видео их не заменяет: печатное руководство и презентация без снимков экрана не существуют. Ф5 — дополнение к §8 руководства, а не замена.</p>
+    <div class="note"><span class="tag">Что уже готово к моменту съёмки</span>Инструментарий лежит в <code>video/</code> и не привязан к версии приложения:
+        <ul>
+            <li><code>build.sh</code> — офлайн-билд из любого <code>FinAnalyst_vX.Y.Z.html</code>. Подменяет два внешних подключения: SheetJS и JSZip кладёт рядом файлами из npm-реестра со сверкой по <code>integrity</code> самого приложения (<code>cdn.jsdelivr.net</code> закрыт политикой сети), Google Fonts зашивает в <code>&lt;style&gt;</code> как data-URI (удалённые шрифты не успевают подняться в headless-рендерере). Воспроизводится побайтово.</li>
+            <li><code>demo_walk.cjs</code> — обходит все одиннадцать разделов постранично с подписью внизу кадра. Набор разделов задаётся переменной <code>ONLY</code>, поэтому отдельные ролики — это тот же скрипт без правок. Для «Сценария» и «Конструктора» там уже прописан клик, без которого раздел стоит пустым.</li>
+            <li><code>encode.sh</code> — H.264 CRF 35 и VP9 CRF 48, подобранные по плотным таблицам «Методики»; постер задаётся секундой.</li>
+        </ul>
+        Выгрузки ГИР БО в репозиторий не кладутся: приложение между сессиями ничего не хранит (в <code>localStorage</code> только тема), поэтому данные подаются файлами при каждой записи. Компании — УК «Деметра‑Холдинг» и «Русагротранс», те же, что во всех снимках комплекта.</div>
+
+    <h3><span class="id f">Ф6</span>Проверка на iOS / Safari</h3>
+    <p><strong>Состояние:</strong> приложение <strong>никогда не запускалось на iOS</strong>. Вся проверка шла в Chromium; «мобильные» прогоны — это эмуляция вьюпорта с Android‑овским User‑Agent в том же Chromium, то есть движок остаётся Blink и к Safari отношения не имеет. WebKit под Linux тоже не заменит устройство: он покажет отсутствующие API и CSS, но не поведение проигрывателя, файлового диалога и адресной строки — а риск именно там.</p>
+    <p><strong>Порядок:</strong> сначала проверка на живом iPhone (есть у коллег), затем правки по факту. Список ниже — не задачи, а гипотезы из разбора кода: каждая может не подтвердиться.</p>
+
+    <div class="ok"><span class="tag">Что уже устроено так, что на Safari не сломается</span>
+        <ul>
+            <li><strong>Контроль целостности не зависит от защищённого контекста.</strong> <code>crypto.subtle</code> сознательно не используется — в коде свой SHA‑256 на чистом JS. Это существенно: Safari не считает <code>file://</code> защищённым контекстом, и на <code>crypto.subtle</code> проверка ядра просто не поднялась бы.</li>
+            <li><strong>Все 17 обращений к <code>localStorage</code> — внутри <code>try</code>.</strong> В приватном режиме Safari запись бросала исключение.</li>
+            <li><strong>Копирование в буфер</strong> закрыто проверкой <code>navigator.clipboard</code> и запасным путём через <code>execCommand</code>.</li>
+            <li><strong>Демо‑ролик на index.html</strong> отвечает требованиям iOS: MP4 первым источником, <code>playsinline</code>, без автозапуска, <code>play()</code> синхронно внутри обработчика клика.</li>
+        </ul>
+    </div>
+
+    <table>
+        <thead><tr><th style="width:22%">Место</th><th style="width:30%">Гипотеза</th><th>Если подтвердится</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><code>.sidebar</code>, стр. 136<br><span class="small">height: 100vh</span></td>
+                <td>В iOS Safari <code>100vh</code> — высота с убранными панелями. Фиксированный сайдбар выше видимой области, его низ уходит под панель браузера, а там переключатель темы и подпись.</td>
+                <td>Дописать <code>height: 100dvh</code> <em>после</em> существующего <code>100vh</code>: где <code>dvh</code> не поддерживается (ниже iOS 15.4), строка игнорируется. <code>body { min-height: 100vh }</code> в стр. 126 трогать не нужно — это <code>min-height</code>, содержимое не обрезается.</td>
+            </tr>
+            <tr>
+                <td>Загрузка файлов, стр. 2240 и 2272<br><span class="small">accept=".xlsx,.xls,.zip"</span></td>
+                <td>iOS сопоставляет <code>accept</code> с UTI и на списках из одних расширений умел гасить в «Файлах» годные документы.</td>
+                <td>Дописать MIME рядом с расширениями. Набор только расширяется — на Windows и Android не влияет.</td>
+            </tr>
+            <tr>
+                <td><code>.cmp-ab</code>, стр. 749<br><span class="small">color-mix(in srgb, …)</span></td>
+                <td>Ниже Safari 16.2 объявление <code>background</code> отбрасывается целиком, бейдж теряет подложку.</td>
+                <td>Косметика. Поставить перед <code>color-mix</code> обычный <code>background</code> как фолбэк.</td>
+            </tr>
+            <tr>
+                <td><code>@container</code>, стр. 675</td>
+                <td>Требует Safari 16+. <code>container-type: inline-size</code> объявлен (стр. 347), правило рабочее — но на iOS 15 строка управления не сложится в столбик.</td>
+                <td>Косметика. Дублировать условие через <code>@media</code>, если версии ниже 16 окажутся в обиходе.</td>
+            </tr>
+            <tr>
+                <td><code>text-wrap: pretty</code>, стр. 2011 и 2044</td>
+                <td>Safari 17.5+. Ниже — игнорируется, перенос строк обычный.</td>
+                <td>Ничего не делать.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note"><span class="tag">Что смотреть на устройстве</span>Проверка нужна на реальной отчётности, иначе половина экранов пуста.
+        <ol>
+            <li><strong>Загрузка.</strong> Открыть приложение, нажать «Загрузить отчёты» и выбрать выгрузки ГИР БО из «Файлов». Главное — <em>видны ли они вообще и выбираются ли по нескольку сразу</em>. Отдельно проверить zip‑архив.</li>
+            <li><strong>Сайдбар.</strong> Доступны ли самый нижний пункт меню, переключатель темы и подпись под ним — или они уходят под панель Safari. Проверить в обеих ориентациях и после прокрутки страницы (панель Safari меняет высоту).</li>
+            <li><strong>Числа.</strong> Сверить балл и грейд хотя бы для одной компании с тем, что даёт Chrome на том же файле. Расхождение означало бы разницу в разборе чисел или дат, а не верстку, — это был бы самый серьёзный из возможных дефектов.</li>
+            <li><strong>Контроль целостности.</strong> Не появилось ли предупреждение о расхождении с эталоном. Если появилось — значит своя реализация SHA‑256 или нормализация текста ведут себя иначе, и это тоже серьёзно.</li>
+            <li><strong>Печать.</strong> «Печать / PDF» в разделах «Финансовый анализ», «Отчёт» и «Методика»: не разъезжается ли постраничная разбивка.</li>
+            <li><strong>Конструктор и Сценарий.</strong> Выпадающие списки и переключатели — самые частые места расхождений Safari по формам.</li>
+            <li><strong>index.html.</strong> Обложка демо, кнопка воспроизведения, проигрывание MP4 и ссылки на скачивание.</li>
+        </ol>
+        Версию iOS зафиксировать: половина пунктов таблицы выше — это вопрос версии, а не Safari как такового.</div>
+
+    <h3><span class="id f">Ф7</span>Второй источник данных — выгрузки 1С УХ</h3>
+    <div class="warn"><span class="tag">Это не запланированная работа</span>Пункт записан как <strong>ответ на вопрос о выполнимости</strong>: можно ли загружать отчётность не из ГИР БО. Ответ — можно, объём известен, замеры сделаны. Но в очередь он не поставлен и приоритета не имеет: делать, если и когда возникнет спрос. Смысл записи — чтобы к тому моменту не выяснять всё заново.</div>
+
+    <div class="danger"><span class="tag">Область: альтернативный источник, а не надстройка над ГИР БО</span>1С — <strong>замена источника целиком для компании, а не досыпка свежего года поверх ГИР БО</strong>. Смысл в том, что 1С формируется раньше публикации в ГИР БО, поэтому соблазн очевиден: взять 2020–2025 из ГИР БО и добавить 2026 из 1С. <strong>Так делать нельзя</strong>, и это надо не договориться, а <strong>запретить кодом</strong>: <code>mergeFilesIntoState</code> сливает <strong>по ИНН</strong>, ему всё равно, откуда файл, — значит склейка произойдёт молча. Если для одного ИНН приехали файлы разных источников, импорт обязан остановиться и заставить выбрать.<br><br><strong>Глубина истории та же, что у ГИР БО.</strong> Один файл 1С даёт баланс за 2025/2024/2023 и ОФР с ОДДС за 2025/2024 — оцениваемых периодов два, 2023 остаётся «только баланс». Это ровно форма одного файла ГИР БО. Нужна длиннее история — грузится несколько выгрузок 1С, слияние по годам внутри одного источника уже работает.<br><br><strong>В «Базу расчёта» вынести и сам смысл источника:</strong> данные 1С доаудиторские и до сдачи отчётности ещё могут измениться. Это не придирка, а то, ради чего источник и нужен, — и то, что отличает оценку на нём от оценки на ГИР БО.</div>
+
+    <p><strong>Класс задачи — адаптерный, не методический.</strong> В выгрузке 1С УХ те же формы РСБУ (ОКУД 0710001) и те же коды строк, что в ГИР БО. Методика не участвует, Приложение Б («Маппинг МСФО») не нужно. Это важно отделять: <em>другой стандарт учёта</em> был бы вопросом части I, потому что параметры нормализации и пороги профилей калиброваны на семантике РСБУ. <em>Другая упаковка того же плана счетов</em> — работа только по разбору файла.</p>
+
+    <p><strong>Проверено на двух файлах</strong> (ООО «Русагротранс», ИНН 9718221490 — есть и в ГИР БО; ООО «Судоходная компания…», ИНН 9709008542 — только в 1С УХ), три основные формы в каждом. Сегодня v3.7.7 принимает такой файл и <strong>создаёт ноль компаний, без всякого сообщения</strong>. Прямой вызов <code>parseSingleWorkbook</code> возвращает <code>info</code> целиком пустым и распознаёт только ОФР и ОДДС — баланса нет.</p>
+
+    <table>
+        <thead><tr><th style="width:26%">Что мешает</th><th>Почему и что делать</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Реквизиты не читаются</strong><br><span class="small">→ файл отбрасывается молча</span></td>
+                <td>Листа «Сведения» нет: блок организации лежит на самом листе формы — ИНН стр. 6, «Организация:» стр. 5, «Единица измерения» стр. 29. <code>mergeFilesIntoState</code> делает <code>if (!inn) return;</code> — и компания не создаётся. Две ловушки: на листе <strong>два ИНН</strong> (организации в стр. 6 и аудитора в стр. 16), поэтому якорь должен быть на первом вхождении до блока аудитора; и <strong>наименование лежит строкой выше своего ярлыка</strong> (стр. 4 против стр. 5), так что логика «ключ и значение в одной строке» его не возьмёт.<br><br><strong>Отдельно: починить молчание.</strong> Нераспознанный файл обязан об этом сообщать — это нужно независимо от 1С, так же ведёт себя битая выгрузка ГИР БО.</td>
+            </tr>
+            <tr>
+                <td><strong>Баланс не распознаётся</strong></td>
+                <td>Определение формы сканирует <code>Math.min(15, rows.length)</code> строк на ключевое слово, а шапка 1С УХ отодвигает «Бухгалтерский баланс» на строку 23. ОФР и ОДДС в окно попадают (их заголовки в стр. 1), баланс — нет. Правка на одну строку, но заодно стоит уйти от позиционности: идентификатор формы есть в имени листа. <strong>Сравнивать по префиксу:</strong> Excel режет имена листов на 31 символе, из-за чего третий лист называется «Отчет о движении денежных средс».</td>
+            </tr>
+            <tr>
+                <td><strong>Масштаб: рубли вместо тысяч</strong><br><span class="small">самое опасное</span></td>
+                <td>Форма объявляет «тыс. руб.», а значения лежат в рублях — сверка с выгрузкой ГИР БО по Русагротрансу даёт <strong>ровно 1000.00</strong> по всем трём формам (коды 1110, 1150, 1300, 1500, 1600, 2110, 2200). При этом <code>info.unit</code> в приложении — <strong>только подпись</strong>: <code>appUnit()</code> возвращает строку для ярлыка и ничего не пересчитывает.<br><br>Отсюда режим отказа: <strong>FARM-Score вышел бы верным</strong> (он построен на безразмерных отношениях), <strong>а все абсолютные числа на экране и в печатном отчёте — в тысячу раз больше</strong>. Итоговый балл заверяет неверные данные. Хуже того, <code>mergeFilesIntoState</code> сливает по ИНН и году: загрузка обоих источников по одной компании даёт один объект со смешанным масштабом по годам.</td>
+            </tr>
+            <tr>
+                <td><strong>Неровные периоды</strong></td>
+                <td>В балансе три года (2025/2024/2023), в ОФР и ОДДС — два. Один файл даёт неровный набор лет; это стыкуется с существующим правилом «самый ранний период — только баланс», но проверить надо.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="warn"><span class="tag">Определять масштаб по файлу, а не по листу</span>Проверка по копейкам работает <strong>только в одну сторону</strong>: она подтверждает рубли, но не опровергает их. У Русагротранса дробную часть имеют 38 % значений баланса и 32 % ОФР, а в <strong>ОДДС — 0 %</strong>, при том что весь файл в рублях. У второй компании — 87 / 66 / 50 %.<br><br>Значит проверка по листам объявила бы ОДДС Русагротранса «тысячами» и пересчитала бы одну форму из трёх. Получилась бы компания с разным масштабом внутри одного года, и поехали бы именно межформенные коэффициенты — OCF/Обязательства и OCF/CAPEX. <strong>Основной тест — величина</strong> (актив как тысячи давал бы у второй компании 9.6 трлн руб. при выручке 1.7 трлн), <strong>копейки — только подтверждение</strong>. Сходимость 1600 = 1700 проверяет корректность разбора, а не масштаб: она выполняется при любой единице.</div>
+
+    <div class="ok"><span class="tag">Решение по масштабу принято</span>Приложение <strong>показывает обнаруженный масштаб и просит подтвердить</strong> при импорте («обнаружен масштаб: рубли, будет приведён к тыс. руб.»), с возможностью исправить. Автоматически и молча делить чужую отчётность на тысячу — недопустимо в инструменте, который продаётся защитимостью оценки, тем более на эвристике, которая оказалась тоньше, чем выглядела.</div>
+
+    <h4>Как именно приводится масштаб</h4>
+    <p>Да, делением на 1000 — но множитель не константа в коде, а подтверждённый факт. Три составляющие:</p>
+    <ol>
+        <li><strong>Объявленную единицу читать по ОКЕИ, а не по русскому тексту.</strong> В шапке каждой формы есть код: <strong>384 — тысяча рублей, 383 — рубль</strong>. Это устойчиво к разным сборкам 1С, в отличие от разбора строки «тыс. руб.». В проверенных файлах ОКЕИ = <strong>384 на всех шести листах</strong>, то есть код врёт ровно так же, как текст, — но <em>правильно настроенная</em> выгрузка после этого обрабатывается вообще без эвристик, и гадать приходится только в расходящемся случае.</li>
+        <li><strong>Определение — ОКЕИ против величины; при расхождении спросить.</strong> Показать оба прочтения с итоговой цифрой к каждому («актив 201.9 млрд ₽ или 201 880 млрд ₽?»). Одно из них абсурдно для любого, кто знает компанию, и это суждение человек делает за секунду, а алгоритм надёжно — нет. Именно это и покупается вариантом 1: множитель становится подтверждённым, а не угаданным.</li>
+        <li><strong>После деления округлять до целых тысяч.</strong> Тогда оба источника дают <em>идентичный</em> вход, и приёмочная проверка ниже превращается из «похоже» в «совпало». Без округления 358 244 734.53 / 1000 = 358 244.73453 против 358 245 в ГИР БО — баллы сошлись бы лишь до нескольких знаков, и пришлось бы оговаривать допуск.</li>
+    </ol>
+    <div class="ok"><span class="tag">Округление проверено — тождества не ломает</span><code>calcFinancials</code> читает каждый код напрямую (1200, 1210, 1300, 1400, 1500, 1600, 2110, 2200, 2300, 2330, 2400, 4100, 4221) и складывает их только в отношения. Единственная сумма — <code>totalDebt = 1400 + 1500</code>, и это сложение <em>двух отчётных строк</em>, а не восстановление итога из слагаемых. Ничто не выводит 1600 из компонентов и ничто не проверяет 1600 = 1700, поэтому построчное округление не может разрушить тождество. Погрешность: ±0.5 тыс. руб. на строку, ±1 тыс. на <code>totalDebt</code> — порядка 10<sup>−8</sup> относительной на этих величинах, ниже любого знака, который приложение показывает.<br><br>Множитель применяется ко <strong>всем</strong> значениям файла, включая ОДДС, — ровно поэтому он определяется по файлу, а не по листу.</div>
+
+    <h4>ОКВЭД в выгрузке отсутствует — подсказка профиля не сработает</h4>
+    <p>В файлах есть ОКПО, ОКОПФ, ОКФС, ОКУД и ОКЕИ, но <strong>ОКВЭД нет ни на одном листе</strong>. ИНН и наименование есть, отрасли нет.</p>
+    <div class="ok"><span class="tag">Отказывает безопасно — проверено</span><code>suggestProfileByOkved('')</code> первой же строкой делает <code>if (!okved) return null;</code>, а место вызова — <code>if (suggKey &amp;&amp; …)</code>. При пустом ОКВЭД подсказка просто не рисуется: ничего не падает и ничего не выбирается втихую. Это и не было автовыбором — в коде так и написано: «Подсказка профиля по ОКВЭД (ненавязчивая, не автовыбор)», то есть баннер с кнопкой «Применить» и крестиком.<br><br><strong>Профиль в приложении глобальный, а не атрибут компании</strong> — один <code>appState.farmProfile</code> со значением по умолчанию <code>'universal'</code>. Значит ОКВЭД и при ГИР БО не определял балл сам, он лишь предлагал переключить общую настройку. Компания из 1С получит Универсальный — ровно как компания из ГИР БО, чей ОКВЭД попал в «прочее» или чью подсказку закрыли крестиком. И активный профиль <strong>уже виден на экране</strong>: он стоит в строке под баллом («Профиль: Универсальный»), так что непонятного молчания нет.</div>
+    <p><strong>Что теряется по существу.</strong> С ГИР БО подсказка работала страховкой: она сообщала «это перевозчик, а вы смотрите на универсальном профиле». Без ОКВЭД страховки нет, и риск тихий — капиталоёмкая компания оценивается на универсальных весах. Веса расходятся заметно (фин. устойчивость 20/22/25/18/15 %, денежный поток 25/28/33/20/27 % по профилям из таблицы Т1), то есть профиль меняет балл — он просто не был автоматическим ни в одном из случаев.</p>
+    <p><strong>Решение:</strong> диалог подтверждения масштаба при импорте всё равно появляется — там же одно поле, двумя способами на выбор. <strong>Ввести ОКВЭД</strong> — предпочтительно: тогда <code>suggestProfileByOkved</code> работает без изменений, правило «отрасль → профиль» остаётся в одном месте и остаётся правилом методики, а ввести две цифры проще, чем знать, какой из пяти профилей подходит. Либо <strong>выбрать профиль напрямую</strong>, для того кто и так знает. Введённый ОКВЭД писать в <code>comp.info.okved</code> — дальше существующая подсказка работает для этой компании сама, без единой правки, и Ф1 подхватит его в JSON-срез.</p>
+    <div class="danger"><span class="tag">Чего делать нельзя, хотя идея очевидная</span>Подтягивать ОКВЭД по ИНН из внешнего источника. Это запрещено собственным свойством продукта: все расчёты в браузере, данные не покидают компьютер, в «Справке по безопасности» зафиксированы ровно <strong>три</strong> внешние зависимости. Запрос добавил бы четвёртую и отправил бы ИНН контрагента третьей стороне — то есть ровно то, чего инструмент обещает не делать. Записано здесь, чтобы предложение не всплыло при реализации.</div>
+
+    <h4>Устройство</h4>
+    <p>Шов уже на месте и приходится ровно туда, куда нужно. <code>parseSingleWorkbook(wb)</code> самодостаточна и возвращает готовый промежуточный контракт <code>{info:{name,inn,kpp,okved,unit}, forms:{[formId]:{periods,codeValues}}}</code>, который потребляет <code>mergeFilesIntoState</code>. Определение формы уже табличное — через <code>FORM_TEMPLATES[id].keyword</code>.</p>
+    <ol>
+        <li>Превратить шов в <strong>реестр адаптеров</strong>: <code>{id, name, detect(wb) → уверенность, parse(wb) → {info, forms, scale}}</code>. Текущий код переезжает адаптером <code>girbo</code> без изменения логики, рядом появляется <code>uh1c</code>.</li>
+        <li><strong>Автоопределение, без новой кнопки.</strong> 1С УХ опознаётся по именам листов и блоку «Форма по ОКУД» однозначно. Ручной выбор — только если ни один адаптер не сработал уверенно: пользователь часто не знает, какой у него формат, и заставлять его классифицировать файл значит перекладывать на него чужую задачу.</li>
+        <li>Приведение к <strong>тыс. руб. как внутреннему инварианту</strong>, на импорте. <code>info.unit</code> сегодня <strong>только подпись</strong> — <code>appUnit()</code> возвращает строку для ярлыка и ничего не пересчитывает. Сохранение этого свойства и делает правку локальной: иначе масштаб пришлось бы учитывать на каждом экране, в сравнении, в отчёте и в Конструкторе.</li>
+        <li><strong>Диалог импорта</strong> — одно место для двух подтверждений: масштаб (ОКЕИ против величины) и отрасль (ОКВЭД либо профиль напрямую). Оба вопроса возникают из одного файла, поэтому и спрашиваются разом.</li>
+        <li>В <code>mergeFilesIntoState</code> — <strong>запрет сливать в одну компанию файлы разных источников</strong> (главное требование по области выше) и запрет на разный масштаб внутри компании-года. Плюс запись источника в <code>info.source</code> и показ в полосе «База расчёта» и в отчёте: как только источников становится два, балл без указания источника перестаёт быть защитимым.</li>
+    </ol>
+    <p><strong>Ядро не затрагивается.</strong> Хешируется <code>[normalize, gradeForScore, farmDataIssue, calcFarmScoreBase, calcFarmScore]</code>; парсер в этот набор не входит, поэтому эталон целостности пересчитывать не нужно. И пункт независим от всей части I: М1, М4, Т4 и ПР1–ПР3 трогают расчёт, профили и отображение, но не разбор файлов.</p>
+
+    <div class="ok"><span class="tag">Приёмочная проверка</span>Русагротранс (ИНН 9718221490) есть <strong>в обоих источниках</strong>. Загрузить 1С УХ и ГИР БО по одной и той же компании и сверить балл, грейд, дельту и все десять показателей за 2025 и 2024. Совпадение доказывает, что адаптер не искажает модель. Вторая компания проверяет ветку, где сверять не с чем.</div>
+
+    <div class="note"><span class="tag">Чего не хватает для реализации</span>Два файла и одна конфигурация 1С УХ. Другие сборки могут раскладывать шапку иначе, поэтому <code>detect</code> должен <strong>отказывать громко, а не разбирать приблизительно</strong>. Для работы понадобятся ещё выгрузки:
+        <ul>
+            <li>файл из <strong>другой версии 1С</strong> — проверить, что шапка не «прибита» к строкам 4–29 и что ОКЕИ там тоже находится;</li>
+            <li><strong>выгрузка за 2026 год</strong> — это же и есть мотивирующий случай: подтвердить, что свежий год приходит раньше ГИР БО и разбирается;</li>
+            <li>год с <strong>неполным набором форм</strong> — проверить, что перераспределение весов §4.4 срабатывает, а не выдаёт молча неполный балл;</li>
+            <li>выгрузка, где ОКЕИ действительно <strong>383</strong> (рубли) или где данные действительно в тысячах — проверить ветку, в которой объявленная единица и величина согласуются и спрашивать не надо.</li>
+        </ul>
+    </div>
+
+    <h3><span class="id f">Ф8</span>Хвосты от смены подписи в подвале</h3>
+    <p>Подпись изменена с «Powered by Gadalov BI | AI‑Augmented Solutions» на <strong>«Developed by Gadalov BI · Built with AI»</strong> в обоих подвалах, которые её несли — сайдбар приложения и <code>index.html</code>, — и демо‑ролик переснят. Но подпись попала и в материалы, которые пересобираются не одной правкой текста. Это остатки, не работа сама по себе.</p>
+
+    <table>
+        <thead><tr><th style="width:30%">Где осталась старая подпись</th><th>Что с этим делать</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>8 скриншотов из 22</strong><br><span class="small">снимок №1 руководства и все 7 слайдов презентации</span></td>
+                <td>Это единственные снимки, в кадр которых попал сайдбар: остальные 14 снимков руководства — захваты только области контента, их правка не касается. Проверено распаковкой всех встроенных изображений.<br><br><strong>Пересъёмку делать вместе с Ф5 и v4.0, а не сейчас:</strong> М1 и М4 меняют балл и грейд, Т4 — цвета карточек, то есть ровно те экраны. Отдельная пересъёмка под смену подписи — это та же работа дважды.<br><br>Отдельно учесть: на снимке руководства подпись стоит вплотную к выноске «4», поэтому пересъёмка там требует заново расставить выноски, а не только снять кадр.</td>
+            </tr>
+            <tr>
+                <td><strong>Метаданные PDF</strong><br><span class="small">pdf/gen_profiles_guide.py, поле author</span></td>
+                <td><code>author="Gadalov BI — AI-Augmented Solutions"</code> — не подвал, но ретируемый подбренд. Правка на одну строку, однако вступает в силу только с пересборкой PDF, а руководство по профилям <strong>сейчас не пересобирается полностью</strong> (см. предусловие в Т5: нет <code>pdf/assets/</code>). Поэтому делать одним заходом с Т5. В <code>gen_v39.py</code> поле другое — «GYBI — Gadalov Yuriy Business Intelligence», — старого подбренда не содержит и правки не требует.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note"><span class="tag">Два решения на будущее, оба отложены сознательно</span><strong>Логотип.</strong> Блок из брендбука включает иконку 12×12 перед текстом, и в самом сниппете помечено, что она опциональна. Не добавлена: оба подвала — плотные однострочные подписи. Если решим добавлять — делать сразу в обоих, чтобы они не расходились.<br><br><strong>Версия приложения.</strong> Оставлена <strong>v3.7.7</strong>: правка косметическая, поведение и хеш ядра не изменились, а повышение переименовало бы файл и разошлось бы с номером версии, который виден на тех же 8 скриншотах. Если номер решат поднять — это отдельный механический проход по приложению (3 места + комментарий), <code>index.html</code> (2 ссылки, плашка, бейдж), ТехДоку, руководству и презентации.</div>
+</section>
+
+<section>
+    <span class="sec-num">07</span>
+    <h2>Порядок и зависимости</h2>
+    <p>Пункты не равнозначны по срочности, и часть из них связана между собой.</p>
+    <table>
+        <thead><tr><th style="width:16%">Очередь</th><th style="width:26%">Пункты</th><th>Почему так</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Сразу</strong></td>
+                <td>Д1 · Д2 · Д3 · Д4 · Т1 · Т2 · Т3</td>
+                <td>Код и документ расходятся <em>сейчас</em>. Правка текстовая, не меняет ни одного балла — приложение уже работает по новым правилам. Д3 дополнительно требует правки вкладки «Методика» в приложении. Т1 и Т2 сюда же: таблица параметров и пошаговый конвейер уже выписаны, остаётся перенести. <strong>Т1 логично сделать до М4</strong> — иначе правка порогов D/E разъедется по трём местам сразу.</td>
+            </tr>
+            <tr>
+                <td><strong>2. Вместе</strong></td>
+                <td>Д5 + М1</td>
+                <td>Оба трогают конвейер расчёта и оба переносят потолки за дельту. Делать их порознь — значит дважды править одно место ядра и дважды пересчитывать эталон целостности. Конструкция М1 готова: формулы, константы и замеры в разделе выше, отдельного исследования не требуется.</td>
+            </tr>
+            <tr>
+                <td><strong>3. Решение</strong></td>
+                <td>М2 · М3 · М4 · Т4 · Т5</td>
+                <td>Меняют баллы у отдельных типов компаний (холдинги, первый год) либо у всех сразу (М4 — калибровка порогов). Нужны замеры на портфеле шире шести компаний. <strong>М4 проверяется профилем без правки кода</strong>, поэтому его можно начать сразу. Т4 выполняется <strong>после</strong> М4: коридор D/E выводится из принятых порогов. Т5 — последним: он зависит и от М4, и от Т1, и от Т4, и от М1.</td>
+            </tr>
+            <tr>
+                <td><strong>4. Разведка</strong></td>
+                <td>ПР4 · Ф6</td>
+                <td>Одна формула, всё уже парсится. Её результат определяет, нужен ли ПР5 вообще. Дешевле сделать до того, как планировать раздел. <strong>Ф6 — из той же логики:</strong> проверка на iPhone стоит один вечер и определяет, есть ли работа вообще; из пяти гипотез подтвердиться может ни одна. Делать можно в любой момент — от методики не зависит, но <strong>до Ф5</strong>, иначе правки верстки заставят переснимать ролики.</td>
+            </tr>
+            <tr>
+                <td><strong>5. Релиз</strong></td>
+                <td>ПР1 · ПР2 · ПР3 · Ф1 · Ф2</td>
+                <td>Связный предиктивный контур плюс две функциональные доработки. Ф2 идёт вместе с М3, ПР3 (runway) переиспользует корректную отрисовку пропусков ряда из v3.7.1.</td>
+            </tr>
+            <tr>
+                <td><strong>6. По итогам</strong></td>
+                <td>ПР5 · Ф3 · Ф4 · Ф5 · Ф8</td>
+                <td>ПР5 — только если ПР4 покажет расхождение с грейдом FARM. Ф3 требует пересчёта эталона целостности, поэтому делается одним заходом с Д5 + М1. Ф4 самостоятелен. <strong>Ф5 — последним из всего плана:</strong> ролики снимают готовые экраны, поэтому они идут после М1, М4, Т4 и ПР1–ПР3, иначе съёмку придётся повторять. <strong>Ф8 идёт прицепом:</strong> пересъёмка 8 скриншотов — та же работа, что и Ф5, а метаданные PDF правятся вместе с Т5.</td>
+            </tr>
+            <tr>
+                <td><strong>Без очереди</strong></td>
+                <td>Ф7</td>
+                <td>Не запланированная работа, а зафиксированная оценка выполнимости: объём известен, замеры сделаны. Делается по спросу. От части I не зависит вовсе — трогает только разбор файлов, — поэтому может встать в любое место, не создавая двойной работы.</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="note"><span class="tag">Что придётся обновить следом за методикой</span>Любая правка из части I тянет за собой вкладку «Методика» внутри приложения — она дублирует правила и уже один раз чуть не разъехалась с движком (таблица 10.4 при правке приоритета). После выхода FARM‑Score v4.0 обновления потребуют: приложение (вкладка «Методика» + номер версии модели), ТехДок, Руководство пользователя, Презентация, index.html. «Справка по безопасности» — только при выполнении Ф4. <strong>Демо-ролик на index.html — переснять:</strong> в кадре балл, грейд и цвета карточек, которые М1, М4 и Т4 меняют; это же и есть момент для Ф5. <strong>Тогда же пересъёмка 8 скриншотов</strong> — снимок №1 руководства и все 7 слайдов презентации: на них те же меняющиеся экраны плюс старая подпись в подвале (Ф8). <strong>И до Т5 положить в репозиторий <code>pdf/assets/</code></strong>, иначе пересборка руководства по профилям молча выпустит его без двух иллюстраций.<br><br><strong>Заодно перевести дату во всех документах комплекта на месяц выпуска v4.0.</strong> Сейчас там «Август 2026» — и это верно: содержательных правок с тех пор в них не вносилось, версии v3.7.x меняли номер, но не существо. С выходом v4.0 существо изменится, и дата должна это отразить. Титул плана развития живёт по своему календарю (Сентябрь 2026) — он фиксирует работу над планом, а не релиз.</div>
+</section>
+
+<section id="spec">
+    <span class="sec-num">08</span>
+    <h2>Спецификация к реализации</h2>
+    <p>Два перечня: что переписать в методике и что поменять в приложении. Аналитическое обоснование каждого пункта — в разделах выше, здесь только адреса и содержание правок.</p>
+
+    <h3>А · Методика FARM‑Score v4.0</h3>
+    <table>
+        <thead><tr><th style="width:7%">Код</th><th style="width:19%">Раздел</th><th style="width:37%">Как сейчас</th><th>Как должно стать</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Д1</strong></td><td>§7.3</td><td>«Любой показатель N &lt; 0.15 (зона убытка) → Критический»</td><td>«Показатель, для которого зона убытка определена §7.1.2 (EBIT mg, ROS, ROE), с N &lt; 0.15»</td></tr>
+            <tr><td><strong>Д2</strong></td><td>§7.2, строка П3</td><td>Условие <code>ROS ≥ 0.50</code>, диагноз «прибыль положительная»</td><td>«Чистая прибыль положительна (стр. 2400 &gt; 0) И OCF/D &lt; 0.50 И OCF/CX &lt; 0.50». <strong>Не</strong> заменять на <code>norms['ROS'] &gt; 0.20</code> — зависит от профиля</td></tr>
+            <tr><td><strong>Д3</strong></td><td>новый раздел перед §3</td><td>Правила нет вообще</td><td>«Условия выполнимости оценки»: <code>no-assets</code> (стр. 1600, затем 1100 + 1200, затем 1700 — нулевые или не раскрыты) и <code>no-operations</code> (стр. 2110, 2300, 2400, 4100, 4200, 4300 — все нулевые или не раскрыты). Обоснование через неупорядоченность: вариант «форм нет» давал балл выше варианта «формы в нулях»</td></tr>
+            <tr><td><strong>Д4</strong></td><td>§7.1.2, таблица триггеров</td><td>Перечень показателей с зонами не закреплён явно</td><td>По каждому показателю указать определённые зоны: <em>Внимание</em> (N &lt; 50 %) — все десять; <em>Риск</em> (N &lt; 30 %) — восемь, кроме ATR и RTR; <em>Убыток</em> (N &lt; 15 %) — только EBIT mg, ROS, ROE</td></tr>
+            <tr><td><strong>Д5</strong></td><td>§4.3 ↔ §5.1 · §5.2</td><td>§4.3: «Компания не может получить категорию выше E при отрицательном капитале». §5.1: потолок «применяется к базовому баллу до Delta-корректировки». Второе не даёт выполниться первому</td><td>Поправить <strong>§5.1</strong>: потолок применяется к итоговому баллу <em>после</em> Delta-корректировки. В <strong>§5.2</strong> дописать, что Delta сравнивает базовые баллы <em>до</em> потолков</td></tr>
+            <tr><td><strong>М1</strong></td><td>новый раздел «Пенальти и потолки»</td><td>Механизма нет</td><td>Критерий права на пенальти; формула <code>Pen = Вклад_рент × (1 − k) × u × λ</code>; константы λ = 0.5, горизонт 3 года; паттерн П9 с алгоритмом roll‑forward и очисткой; потолок 70. Полный текст — раздел М1</td></tr>
+            <tr><td><strong>М1</strong></td><td>§7.2, новая строка</td><td>Восемь паттернов</td><td>Девятый: <strong>П9 «Эрозия капитала»</strong> — условие, диагноз «капитал выведен собственникам сверх заработанного» (формулировка нейтральная: падение стр. 1370 может быть и выделением), действия, показатели Payout и кассового покрытия</td></tr>
+            <tr><td><strong>М2</strong></td><td>§3.2.2</td><td>ICR = стр. 2200 / стр. 2330</td><td>Добавить: «если стр. 2110 = 0, числитель = стр. 2300 + |стр. 2330|»</td></tr>
+            <tr><td><strong>М3</strong></td><td>§3.3.3</td><td>Среднегодовой капитал без оговорок</td><td>Оговорка о несопоставимости первого года деятельности (нулевой входящий остаток вдвое занижает знаменатель)</td></tr>
+            <tr><td><strong>М4</strong></td><td>§8.2 · Приложение А.1–А.4</td><td>D/E: <code>opt</code> 0.8 / <code>max</code> 2.5 в универсальном профиле, при числителе «совокупные обязательства»</td><td><code>opt</code> 1.5 / <code>max</code> 3.0 (автономия 40 % / 25 %), согласованно пересчитать все пять профилей. Отдельно указать, что числитель — стр. 1400 + 1500, и что коридор отображения <code>good</code> к нормализации отношения не имеет</td></tr>
+            <tr><td><strong>Т1</strong></td><td>новое Приложение А.0</td><td>Приложение А содержит <strong>только четыре</strong> профиля: А.1 ЖД, А.2 Торговля, А.3 ИТ/Услуги, А.4 Капиталоёмкие. Универсального среди них нет — его параметры лежат в §8.2 внутри примера расчёта, веса категорий в §2.1 и §2.3</td><td>Приложение «Параметры универсального профиля»: по каждому из 10 показателей категория, вес, тип и параметры нормализации; веса категорий; две контрольные суммы. Готовая таблица — в разделе 04</td></tr>
+            <tr><td><strong>Т2</strong></td><td>раздел о расчёте балла</td><td>Нормализация, веса, потолки и дельта описаны порознь, порядок применения не задан</td><td>Пошаговый конвейер 0–7 из раздела М1, с явной оговоркой: потолки применяются после дельты, дельта сравнивает базы до потолков</td></tr>
+            <tr><td><strong>Т3</strong></td><td>сквозная нумерация</td><td>PDF: 4 Нормализация · 5 Балл · 6 Шкала · 7 Рекомендации · 8 Пример. Вкладка: 4 Нормализация · 5 Профили · 6 Балл · 7 Delta · 8 Шкала · 9 Граничные · 10 Рекомендации</td><td><strong>Править вкладку под PDF</strong>, а не наоборот: PDF — первичный документ, на него ссылаются вовне. Сдвиг на 2–3 номера начиная с раздела 5</td></tr>
+            <tr><td><strong>Т4</strong></td><td>новый подраздел о коридорах нормы</td><td>Коридоры нормы в документе не описаны; в приложении заданы вручную и с нормализацией не связаны</td><td>Правило вывода: <code>good[0]</code> = значение при N = 0.50, <code>good[1]</code> = <code>opt</code>. Таблица коридоров по десяти показателям. Отдельно — CR и Автономия как экспертные, не влияющие на балл</td></tr>
+            <tr><td><strong>Т5</strong></td><td>Profiles Guide: обложка · §2 · §7.1 · §8</td><td>Документ актуален по сути, но подписан «Fin Analyst v2.4.8», а примеры §8 построены от базы «Универсальный» с прежними порогами D/E</td><td>Подпись версии → v3.7.7. Пересчитать колонки «Было»/«Стало» для D/E в четырёх примерах §8 под новую базу. В §7.1 — оговорка, что коридор отображения (Т4) это не «Оптимум». В §2 — внести пенальти и потолок эрозии (М1) в «зафиксировано в ядре». Ссылку на универсальный профиль вести на Приложение А.0 (Т1)</td></tr>
+
+
+
+        </tbody>
+    </table>
+    <div class="ok"><span class="tag">Результат сверки с PDF v3.9</span>Все §-ссылки плана выверены по документу. <strong>Параметры сошлись полностью:</strong> четыре отраслевых профиля Приложения А (40 наборов «мин / порог / опт / макс / вес») — <strong>ноль расхождений с кодом</strong>; веса категорий по всем пяти профилям (§2.3) — сошлись; параметры универсального профиля (§8.2) — сошлись до последнего знака; шкала грейдов (§6) и правило «грейд по нижней границе» — совпадают с <code>FARM_SCALE</code>. Цитаты, на которых стоят Д1, Д2, Д4, Д5 и Д6, сверены дословно.<br><br>Исправлено в этом плане по итогам сверки: шкала интерпретации — <strong>§6</strong>, а не §8 (§8 — «Пример расчёта»); Delta‑корректировка — <strong>§5.2</strong>, потолок — <strong>§5.1</strong>, а не «§7»; обратная нормализация D/E описана в <strong>§4.1</strong> вместе с линейной, отдельного раздела у неё нет.</div>
+    <div class="warn"><span class="tag">Порядок работы с методикой</span>Д1–Д4 текстовые и не меняют ни одного балла — их можно вносить сразу. Д5 и М1 меняют результат, поэтому вносятся вместе и после того, как замеры повторены на портфеле шире шести компаний. Каждая правка методики обязана сопровождаться правкой <strong>вкладки «Методика» в приложении</strong>: она дублирует те же правила и однажды уже чуть не разошлась с движком.</div>
+
+    <h3>Б · Приложение FIN ANALYST</h3>
+    <table>
+        <thead><tr><th style="width:7%">Код</th><th style="width:24%">Место в коде</th><th>Что сделать</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Д3</strong></td><td>вкладка «Методика», §9 «Граничные условия и аномалии»</td><td>Добавить правило достаточности данных — сейчас в таблице 14 условий и этого среди них нет. Единственное расхождение состава между вкладкой и кодом</td></tr>
+            <tr><td><strong>Д5</strong></td><td><code>calcFarmScore()</code>, блок потолка</td><td>Убрать <code>baseScore = Math.min(baseScore, 39)</code> из расчёта базы; применять потолок к итогу: <code>finalScore = clamp(min(base + delta, cap), 0, 100)</code>. Следствие: <code>calcFarmScoreBase()</code> начинает возвращать несрезанную базу — это и есть исправление искажённой дельты</td></tr>
+            <tr><td><strong>Д6</strong></td><td><code>COMBINED_PATTERNS</code>, поле <code>priority</code></td><td>П6 «Долговая спираль»: <code>critical</code> → <code>high</code> (по §7.3 критический даёт только П1). Заодно П7 и П8: <code>medium</code> → <code>high</code> — на итоговый приоритет не влияет, но приводит данные в соответствие документу. Правка данных, не логики: балл не меняется, эталон целостности не пересчитывается</td></tr>
+
+            <tr><td><strong>М1</strong></td><td><code>COMBINED_PATTERNS</code></td><td><strong>Разделить таблицу.</strong> <code>condition</code> и <code>severity</code> → в защищаемое ядро (они двигают балл); <code>name</code>, диагноз, действия, иконка → остаются снаружи, чтобы тексты правились свободно. Что влияет на число — защищено, что на формулировку — нет</td></tr>
+            <tr><td><strong>М1</strong></td><td><code>calcFarmScore()</code>, между шагами 4 и 5</td><td>Оценка паттернов переезжает сюда — сейчас она в <code>buildRecommendations()</code>, которая сама вызывает <code>calcFarmScore()</code>. Нужны только <code>norms</code> и <code>rawVals</code>, оба уже посчитаны к этому моменту</td></tr>
+            <tr><td><strong>М1</strong></td><td>новая функция ядра</td><td><code>farmPenalty(results, raw, comp, year)</code> → <code>{value, patternId, k, u}</code>. Возвращает и составляющие, а не только число — они нужны для разбора балла</td></tr>
+            <tr><td><strong>М1</strong></td><td>новая функция ядра</td><td><code>capitalErosion(comp, year, prevYear)</code> → <code>{fires, distributed, earned, e, payout, cashCover}</code>. Читает стр. 2400, 1370, 1360, 1300, 1600, 4100, 4214, 4221, 4322 за текущий и предыдущий периоды</td></tr>
+            <tr><td><strong>М1</strong></td><td>рендер вкладки «FARM‑Score»</td><td>Пенальти и потолок — <strong>отдельными строками разбора</strong>: «Пенальти −8.2 · П3 «Бумажная прибыль» · конверсия −2.41» со ссылкой на паттерн. Сегодня каждый пункт балла раскладывается до строк РСБУ, и это главный актив инструмента — новый член обязан остаться объяснимым</td></tr>
+            <tr><td><strong>М1</strong></td><td><code>buildRecommendations()</code></td><td>Добавить П9 в перечень паттернов с диагнозом и действиями; в карточку вывести Payout и кассовое покрытие. Правило «паттерн поглощает свои показатели» на П9 не распространяется — у него нет показателей из десятки</td></tr>
+            <tr><td><strong>М1</strong></td><td>«Сценарий», <code>lineOverrides</code></td><td>Пенальти и эрозия должны пересчитываться под сценарий, а в override‑режиме обходить кеш <strong>и на чтении, и на записи</strong>. Если забыть про запись — вернётся ошибка v3.4.0: сценарные значения осядут под ключом факта</td></tr>
+            <tr><td><strong>М1</strong></td><td>эталон целостности</td><td>Пересчитать после изменения состава ядра. Механика — ТехДок §9.8</td></tr>
+            <tr><td><strong>М1</strong></td><td>вкладка «Методика», §10.3 и §10.4</td><td>Добавить П9 в таблицу паттернов; описать пенальти и потолки в разделе о расчёте балла</td></tr>
+            <tr><td><strong>М2</strong></td><td><code>calcFinancials()</code>, расчёт ICR</td><td>Ветка «стр. 2110 = 0 → числитель = 2300 + |2330|». Плюс собрать профиль «Управляющая компания» в редакторе профилей</td></tr>
+            <tr><td><strong>М3 / Ф2</strong></td><td>рендер периодов</td><td>Метка «первый год деятельности» при нулевом входящем остатке капитала — по механике как существующая метка «только баланс». Расчёт не меняется</td></tr>
+            <tr><td><strong>М4</strong></td><td><code>FARM_PROFILES</code>, все пять профилей</td><td>Заменить <code>opt</code>/<code>max</code> у <code>'D/E'</code>. Формулу <code>totalDebt</code> и тип <code>inverse</code> не трогать. Правка данных, не логики: <strong>состав ядра не меняется, эталон целостности пересчитывать не нужно</strong> — в отличие от Д5 и М1</td></tr>
+            <tr><td><strong>М4</strong></td><td>вкладка «Методика», п. 4 и таблица параметров</td><td>Обновить «Параметры (универсальный профиль)» и, если в таблице профилей показаны пороги, — их тоже. Плюс пояснить разницу между коридором отображения и параметрами нормализации</td></tr>
+            <tr><td><strong>М4</strong></td><td>определение коэффициента D/E</td><td>Решить, приводить ли <code>good: [0, 1.5]</code> в соответствие с новыми порогами. Сейчас карточка краснеет при D/E &gt; 1.5, а нормализация обнуляет только при 2.5 — расхождение не влияет на балл, но видно пользователю</td></tr>
+            <tr><td><strong>Т4</strong></td><td><code>INDICATOR_DEFS</code>, поле <code>good</code></td><td>Заменить коридоры у десяти показателей FARM по таблице раздела 04. Правка данных, не логики: балл не меняется, эталон целостности не пересчитывается. CR и <code>EQ_TA</code> не трогать</td></tr>
+            <tr><td><strong>Т4</strong></td><td><code>getColor()</code> — <em>отложено на 4.1</em></td><td>Граница «янтарный → красный» зашита как <code>good[0]×0.5</code> и не выравнивается по зонам. Для согласования с «риском» (N &lt; 0.30) нужна третья граница в определении показателя — это правка логики, отдельным пунктом</td></tr>
+            <tr><td><strong>Т4</strong></td><td>формат процентов</td><td>Решить: округление до целого печатает ROS 4.5 % как «5 %». Либо принять, либо дать один знак после запятой</td></tr>
+
+        </tbody>
+    </table>
+
+    <h3>В · Что проверить перед выпуском</h3>
+    <p>Все замеры этого документа получены на локальной сборке в headless‑браузере, на реальных выгрузках ГИР БО шести компаний (32 оценки с баллом, 39 периодов всего). Повторить после правок:</p>
+    <ol>
+        <li><strong>Дельта воспроизводится.</strong> Контроль: <code>Δ = clamp(0.3 × (Base_тек − BaseNull_пред), −5, +5)</code> должен совпадать с приложением на всех 32 оценках. До правок совпадает точно — это опорная проверка, что модель конвейера верна.</li>
+        <li><strong>Д1–Д4 не меняют баллы</strong> — они уже в коде, правится только текст.</li>
+        <li><strong>Д6 меняет ровно 4 приоритета</strong> — Деметра-Холдинг 2023/2024/2025 и ЛП Транс 2024, все «Критический» → «Высокий». Балл, грейд, паттерны и триггеры не меняются нигде.</li>
+        <li><strong>Д5 меняет ровно 2 оценки</strong> (Деметра Трейдинг 2023, НЗТ 2023) и 3 дельты.</li>
+        <li><strong>М1 даёт 7 изменённых грейдов</strong> из 32 — список в разделе М1. Пенальти срабатывает 14 раз, величина 1.5–10.1, медиана 5.0. П9 срабатывает 5 раз, меняет 1 оценку.</li>
+        <li><strong>М4 даёт 8 изменённых баллов и 3 грейда</strong> при 1.5 / 3.0 — список в разделе М4. «УК Деметра‑Холдинг» не затрагивается ни в одном периоде: если он вдруг сдвинулся, значит правка задела что‑то ещё.</li>
+        <li><strong>Совместный эффект М1 + М4</strong> — обязательно замерить одним прогоном. На «Ониксе» правки гасят друг друга, и раздельные замеры дадут ложную картину.</li>
+        <li><strong>Сброс кешей при замерах порогов.</strong> <code>_cacheFarmScore</code> и <code>_cacheFinancials</code> объявлены через <code>const</code>, поэтому недоступны как <code>window._cacheFarmScore</code> — обращаться нужно к самим идентификаторам. Без сброса правка порогов не проявляется, и замер покажет ложный ноль изменений. Контроль: «Оникс» 2022 при D/E 2.27 должен менять N с 0.138 на другое значение.</li>
+        <li><strong>Т4 не меняет ни одного балла.</strong> Меняются только цвета: 41 ячейка из 303 на портфеле. Если сдвинулся балл — правка задела не то поле.</li>
+        <li><strong>Профильная независимость.</strong> Прогнать пенальти во всех пяти профилях: величина обязана двигаться вместе с весом категории «Рентабельность», а не оставаться постоянной. Если где‑то получится фиксированное число — значит в код просочилась абсолютная константа.</li>
+        <li><strong>Сценарий.</strong> Задать драйверы, вернуть «Сброс», убедиться, что балл вернулся к исходному до сотых — проверка, что override‑режим не отравил кеш.</li>
+        <li><strong>Целостность.</strong> Плашка о нарушении не появляется, 11 вкладок без ошибок консоли.</li>
+    </ol>
+    <div class="note"><span class="tag">Комплект документов методики</span>Кроме самой методики («FARM‑Score. Версия 3.9, май 2026», 28 стр.) к ней относятся два приложения‑руководства: <strong>«Настройка отраслевых профилей» v1.0</strong> (15 стр., июнь 2026 — операционное дополнение, см. Т5) и <strong>«Руководство для начинающих»</strong> (27 стр. — пояснительное, без нормативной силы). Все три помечены «КОНФИДЕНЦИАЛЬНО». При правке методики Т5 напоминает, что второй документ тоже придётся обновить.</div>
+    <div class="ok"><span class="tag">Данные для повторного замера</span>Шесть компаний: Деметра Трейдинг (2310175205), УК Деметра‑Холдинг (9703074796), Русагротранс (7701418952), ЛП Транс (9718221490), Новороссийский зерновой терминал (2315996886), Оникс (5410015151). Именно на них получены все цифры выше, и на них же должны воспроизводиться контрольные значения.</div>
+    <div class="ok"><span class="tag">Что уже сделано и переносить не нужно</span>Соответствие кода методике v3.9 проверено сплошь: формулы §3.1–§3.5, потолок 39 при отрицательном капитале, минимумы нормализации, исключение CAPEX из строк 4222/4223, ICR на стр. 2200, приоритет граничных условий §3.2.2, правило «числитель и знаменатель &lt; 0» (реализовано частными случаями, дыр нет). Расхождения по RTR (§3.5.2) и по двухшаговому перераспределению весов (§4.4) устранены в v3.7.0 — там правился код, методика была права.</div>
+
+    <h3>Г · Как воспроизвести замеры</h3>
+    <p>Все числа этого плана получены прогоном приложения в безголовом браузере на реальных выгрузках. Ниже то, что нужно знать, чтобы собрать стенд заново — включая несколько неочевидных мест, на которых легко получить молча неверный результат.</p>
+
+    <h4>Сборка PDF методики</h4>
+    <p>Методика и руководство по профилям <strong>собираются из Python</strong>, а не правятся в PDF. Скрипты — в <code>pdf/</code> репозитория:</p>
+    <pre>pip install reportlab
+apt-get install -y fonts-dejavu fonts-dejavu-extra   # нужны наклонные начертания
+python3 pdf/gen_v39.py FARM_Score_v3.9.pdf
+python3 pdf/gen_profiles_guide.py FARM_Score_Profiles_Guide_v1.0.pdf</pre>
+    <p>Правки разделов методики делаются в функциях <code>build_s1()</code>…<code>build_s10()</code>, оглавление — в списке <code>TOC</code>. <strong>Руководству по профилям нужен каталог <code>pdf/assets/</code></strong> с двумя скриншотами (<code>profiles_main.png</code>, <code>profiles_thresholds.png</code>); без них рисунки заменяются заглушками и документ выходит 118 КБ вместо 386 КБ. Эти файлы в репозитории отсутствуют.</p>
+    <div class="warn"><span class="tag">Проверяйте расхождение скрипта и PDF</span>Однажды они уже разошлись: <code>gen_v39.py</code> оказался новее закоммиченного PDF на один абзац (см. Д5). Перед правкой сравнивайте — пересоберите документ и сверьте извлечённый текст с текущим PDF, иначе правка ляжет поверх неизвестного состояния.</div>
+
+    <h4>Сборка для замеров</h4>
+    <ul>
+        <li>Взять текущий <code>FinAnalyst_vX.Y.Z.html</code>, вырезать теги подключения CDN и положить рядом вендорные <code>xlsx.full.min.js</code> и <code>jszip.min.js</code> — иначе в офлайн‑окружении парсер не поднимется.</li>
+        <li>Для снимков и видео дополнительно заменить ссылку на Google Fonts локальным CSS: <strong>в безголовом браузере шрифты с fonts.googleapis.com не загружаются</strong>, и без подмены весь визуал уйдёт в системный фолбэк. Сами woff2 (Manrope, JetBrains Mono) забираются с fonts.googleapis.com / fonts.gstatic.com обычным запросом.</li>
+        <li>Playwright лежит в <code>/opt/node22/lib/node_modules/playwright</code>.</li>
+    </ul>
+
+    <h4>Шесть мест, где легко ошибиться</h4>
+    <table>
+        <thead><tr><th style="width:24%">Что</th><th>Как правильно</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Сброс кешей</strong></td><td><code>_cacheFarmScore</code>, <code>_cacheFinancials</code>, <code>_cacheRenderedHtml</code> объявлены через <code>const</code>, поэтому <code>window._cacheFarmScore</code> — <code>undefined</code>. Обращаться нужно к самому идентификатору. <strong>Без сброса правка порогов или весов не проявляется, и замер даёт ложный ноль изменений.</strong> Контроль: «Оникс» 2022 при D/E 2.27 обязан менять N с 0.138</td></tr>
+            <tr><td><strong>Навигация по вкладкам</strong></td><td><code>document.querySelector('[data-menu="compare"]').click()</code>. Поиск по тексту ненадёжен: в кнопке FARM‑Score текст равен <code>"FARM-Score\n v3.9"</code>, и точное сравнение со строкой не проходит. Значения <code>data-menu</code>: reporting, analysis, metricmap, valuation, recommendations, compare, scenario, report, constructor, profiles, methodology</td></tr>
+            <tr><td><strong>Чтение строк отчётности</strong></td><td><code>comp.data['Баланс'|'ОФР'|'ОДДС'].values[код][год]</code> — ключи форм русские, а не f1/f2/f4. Годы — <strong>строки</strong>, не числа; список даёт <code>getAllYears(comp)</code>, предыдущий оцениваемый период — <code>farmPrevYear(comp, year)</code></td></tr>
+            <tr><td><strong>База без потолка</strong></td><td><code>Σ (r.norm × r.adjWeight) × 100</code> по <code>s.results</code>. Поле <code>s.baseScore</code> уже срезано потолком 39 при отрицательном капитале — для замеров Д5 это разные величины</td></tr>
+            <tr><td><strong>Воспроизведение дельты</strong></td><td><code>Δ = clamp(0.3 × (Base(y) − BaseNull(py)), −5, +5)</code>, где <code>BaseNull(py) = calcFarmScore(c, py, null).baseScore</code> — база прошлого года считается <em>без</em> своего предыдущего периода, поэтому среднегодовые величины в ней другие. Опорная проверка модели: должна совпасть с приложением на всех оценках без исключений</td></tr>
+            <tr><td><strong>Кадры из видео</strong></td><td>Прочитать пиксели записанного webm в безголовом браузере нельзя: <code>canvas</code> оказывается tainted при <code>file://</code>, а скриншот элемента <code>&lt;video&gt;</code> даёт чёрный кадр. Содержимое записи проверять отдельным прогоном тех же шагов со скриншотами</td></tr>
+        </tbody>
+    </table>
+    <div class="note"><span class="tag">Порядок прогона</span>Загрузка: <code>setInputFiles('#file-upload', files)</code>, затем дождаться <code>Object.keys(appState.companies).length &gt;= N</code> — парсинг асинхронный. Далее по каждой компании и году: <code>calcFarmScore(c, y, farmPrevYear(c, y))</code> и <code>buildRecommendations(c, y, farmPrevYear(c, y))</code>. Для замера «до/после» правки профиля — снять срез, поправить <code>FARM_PROFILES</code>, <strong>сбросить кеши</strong>, снять второй срез и сверить по ключу «компания + год».</div>
+
+</section>
+
+<hr>
+<p class="small">Внутренний рабочий документ: сводка решений, находок и замеров по состоянию на текущий релиз. Не является редакцией методики — служит исходником для FARM‑Score v4.0 и техническим заданием на доработку приложения (раздел 07). Все числовые результаты получены на локальной сборке v3.7.6 и выгрузках ГИР БО шести компаний. · FIN ANALYST v3.7.7 · FARM‑Score v3.9</p>
+
+</div>
+
+</body>
+</html>

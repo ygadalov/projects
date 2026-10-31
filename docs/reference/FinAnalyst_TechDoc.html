@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIN ANALYST — Техническая документация (v3.7.7)</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<style>
+    :root{
+        --ink:#0f172a; --body:#1e293b; --muted:#64748b; --faint:#94a3b8;
+        --line:#e2e8f0; --line2:#f1f5f9; --bg:#ffffff; --soft:#f8fafc;
+        --primary:#2563eb; --primary-light:#eff6ff;
+        --accent:#7c3aed; --green:#059669; --amber:#d97706; --red:#dc2626;
+        --code-bg:#0f172a; --code-ink:#e2e8f0;
+        --maxw:880px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{
+        font-family:'Manrope',system-ui,sans-serif; color:var(--body);
+        background:var(--soft); line-height:1.62; font-size:15px;
+        -webkit-font-smoothing:antialiased;
+    }
+    .page{
+        max-width:var(--maxw); margin:0 auto; background:var(--bg);
+        padding:64px 72px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+    }
+
+    /* ---- typography ---- */
+    h1,h2,h3,h4{color:var(--ink); font-weight:800; line-height:1.25; letter-spacing:-0.01em;}
+    h2{font-size:26px; margin:0 0 4px; padding-top:8px;}
+    h3{font-size:19px; margin:34px 0 12px; padding-bottom:8px; border-bottom:2px solid var(--line);}
+    h4{font-size:15.5px; font-weight:700; margin:24px 0 8px; color:var(--body);}
+    p{margin:0 0 13px;}
+    ul,ol{margin:0 0 14px; padding-left:22px;}
+    li{margin:5px 0;}
+    a{color:var(--primary); text-decoration:none;}
+    strong{font-weight:700; color:var(--ink);}
+    code{font-family:'JetBrains Mono',monospace; font-size:.88em; background:var(--primary-light);
+        color:#1e40af; padding:1px 6px; border-radius:5px; font-weight:500;}
+    .lead{font-size:16.5px; color:var(--muted); line-height:1.6;}
+
+    /* ---- section meta ---- */
+    .sec-num{font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700;
+        color:var(--primary); letter-spacing:.06em; display:block; margin-bottom:2px;}
+    section{margin-bottom:8px; padding-top:20px;}
+    section + section{border-top:1px solid var(--line2);}
+
+    /* ---- code block ---- */
+    pre{background:var(--code-bg); color:var(--code-ink); border-radius:10px;
+        padding:16px 18px; overflow-x:auto; font-family:'JetBrains Mono',monospace;
+        font-size:12.5px; line-height:1.55; margin:14px 0; tab-size:2;}
+    pre .cm{color:#7c8aa0;} pre .kw{color:#c792ea;} pre .fn{color:#82aaff;}
+    pre .st{color:#c3e88d;} pre .nm{color:#f78c6c;} pre .pl{color:#89ddff;}
+
+    /* ---- callouts ---- */
+    .note{border-left:4px solid var(--primary); background:var(--primary-light);
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .warn{border-left:4px solid var(--amber); background:#fffbeb;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .danger{border-left:4px solid var(--red); background:#fef2f2;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .ok{border-left:4px solid var(--green); background:#f0fdf4;
+        padding:12px 16px; border-radius:0 8px 8px 0; margin:14px 0; font-size:14px;}
+    .note .tag,.warn .tag,.danger .tag,.ok .tag{font-weight:800; font-size:11px;
+        text-transform:uppercase; letter-spacing:.05em; display:block; margin-bottom:3px;}
+    .note .tag{color:var(--primary);} .warn .tag{color:var(--amber);}
+    .danger .tag{color:var(--red);} .ok .tag{color:var(--green);}
+
+    /* ---- tables ---- */
+    table{width:100%; border-collapse:collapse; margin:16px 0; font-size:13.5px;}
+    th{background:var(--soft); text-align:left; font-weight:700; color:var(--ink);
+        padding:9px 12px; border:1px solid var(--line); font-size:12.5px;}
+    td{padding:8px 12px; border:1px solid var(--line); vertical-align:top;}
+    td:last-child{overflow-wrap:anywhere;}
+    td code{font-size:.85em;}
+    tr:nth-child(even) td{background:#fcfdfe;}
+    .t-mono td:first-child{font-family:'JetBrains Mono',monospace; font-weight:500; color:#1e40af; white-space:nowrap;}
+    /* Широкие таблицы прокручиваются внутри обёртки — не вылазят за рабочую область (мобильный) */
+    .tbl-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%;}
+    .tbl-scroll > table{margin:0;}
+
+    /* ---- cover ---- */
+    .cover{min-height:86vh; display:flex; flex-direction:column; justify-content:center;
+        padding:64px 72px;}
+    .cover .brand{display:flex; align-items:flex-start; gap:12px; margin-bottom:40px;}
+    .cover .mark{width:27px; height:27px; flex-shrink:0; display:block; margin-top:4px;}
+    .cover .wm{display:inline-flex; flex-direction:column; align-items:stretch;}
+    .cover .wm .nm{font-size:22px; font-weight:800; letter-spacing:.03em; text-transform:uppercase; line-height:1;
+        white-space:nowrap; padding-right:3px;
+        background:linear-gradient(135deg,#3b82f6,#7c3aed); -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:transparent;}
+    .cover .wm small{display:block; font-size:7.5px; font-weight:600; letter-spacing:.02em; text-transform:uppercase;
+        color:var(--faint); margin-top:5px; line-height:1; white-space:nowrap;}
+    .cover h1{font-size:46px; line-height:1.1; margin:0 0 18px; letter-spacing:-0.025em;}
+    .cover h1 em{font-style:normal; color:var(--primary);}
+    .cover .sub{font-size:18px; color:var(--muted); max-width:580px; line-height:1.5;}
+    .cover .meta{margin-top:48px; display:flex; flex-wrap:wrap; gap:28px;}
+    .cover .meta div{font-size:13px;}
+    .cover .meta .k{color:var(--faint); font-weight:700; text-transform:uppercase;
+        font-size:10.5px; letter-spacing:.08em; margin-bottom:3px;}
+    .cover .meta .val{color:var(--body); font-weight:600; font-size:14px;}
+
+    /* ---- TOC ---- */
+    .toc{columns:2; column-gap:40px;}
+    .toc ol{list-style:none; padding:0; margin:0;}
+    .toc li{margin:3px 0; font-size:13.5px; break-inside:avoid;}
+    .toc a{display:flex; justify-content:space-between; gap:8px; color:var(--body); padding:3px 0;}
+    .toc a:hover{color:var(--primary);}
+    .toc .n{font-family:'JetBrains Mono',monospace; color:var(--primary); font-weight:700;
+        font-size:12px; min-width:26px;}
+    .toc .t{flex:1;}
+    .toc .grp{font-weight:800; color:var(--ink); font-size:12px; text-transform:uppercase;
+        letter-spacing:.05em; margin:14px 0 4px; break-inside:avoid;}
+
+    /* ---- diagrams ---- */
+    .diagram{background:var(--soft); border:1px solid var(--line); border-radius:12px;
+        padding:24px; margin:18px 0; overflow-x:auto;}
+    .diagram svg{display:block; margin:0 auto; max-width:100%;}
+    .dcap{font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; font-style:italic;}
+
+    .pill{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px;
+        font-weight:700; padding:2px 8px; border-radius:6px; background:var(--primary-light);
+        color:#1e40af; margin-right:4px;}
+    .kv{font-size:13.5px; margin:3px 0;}
+    .kv b{font-family:'JetBrains Mono',monospace; color:#1e40af; font-weight:600;}
+    hr{border:none; border-top:1px solid var(--line); margin:28px 0;}
+    .small{font-size:12.5px; color:var(--muted);}
+
+    /* ---- мобильный экран: колонки/заголовки не вылазят за рабочую область ---- */
+    @media screen and (max-width:700px){
+        code{overflow-wrap:anywhere;}
+        .page,.cover{padding:32px 20px;}
+        .cover{min-height:auto;}
+        .cover h1{font-size:32px; overflow-wrap:break-word;}
+        .cover .sub{font-size:16px;}
+        h2{font-size:22px;}
+        h3{font-size:17px;}
+        .toc .grp{letter-spacing:.02em; overflow-wrap:anywhere;}
+    }
+
+    /* ---- print ---- */
+    @media print{
+        @page{margin:16mm 14mm; size:A4 portrait;}
+        body{background:#fff; font-size:10.5pt; line-height:1.5;}
+        .page,.cover{box-shadow:none; max-width:none; margin:0; padding:0;}
+        .cover{min-height:auto; padding:30mm 0 0;}
+        .page-break{page-break-before:always;}
+        section{page-break-inside:auto;}
+        h2,h3,h4{page-break-after:avoid;}
+        pre,table,.diagram,.note,.warn,.danger,.ok{page-break-inside:avoid;}
+        .tbl-scroll{overflow:visible !important;}
+        pre{font-size:8.5pt; border:1px solid #cbd5e1;}
+        a{color:var(--ink);}
+        .toc a:hover{color:var(--body);}
+        .no-print{display:none !important;}
+    }
+    .toolbar{position:fixed; top:16px; right:16px; z-index:50; display:flex; gap:8px;}
+    .toolbar button{font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+        border:1px solid var(--line); background:#fff; color:var(--body); padding:9px 16px;
+        border-radius:9px; box-shadow:0 2px 8px rgba(0,0,0,.08);}
+    .toolbar button:hover{border-color:var(--primary); color:var(--primary);}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+    <button onclick="window.print()">🖨 Печать / PDF</button>
+</div>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+    <div class="brand">
+        <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="17 17 86 86" fill="none"><defs><linearGradient id="faMark" x1="17" y1="103" x2="103" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient></defs><path d="M17.00 103.00 L17.00 80.48 Q17.00 70.15 27.33 70.15 L33.71 70.15 L33.71 103.00 Z" fill="url(#faMark)"></path><path d="M40.10 103.00 L40.10 68.05 Q40.10 57.73 50.42 57.73 L56.81 57.73 L56.81 103.00 Z" fill="url(#faMark)"></path><path d="M63.19 103.00 L63.19 50.93 Q63.19 40.60 73.52 40.60 L79.90 40.60 L79.90 103.00 Z" fill="url(#faMark)"></path><path d="M86.29 103.00 L86.29 27.33 Q86.29 17.00 96.62 17.00 L103.00 17.00 L103.00 103.00 Z" fill="url(#faMark)"></path></svg>
+        <div class="wm"><span class="nm">FIN ANALYST</span><small>FINANCIAL ASSESSMENT &amp; RISK MODEL</small></div>
+    </div>
+    <h1>Техническая<br>документация <em>кода</em></h1>
+    <div class="sub">Полное руководство по архитектуре, движкам и сопровождению одностраничного веб‑приложения финансового анализа FARM‑Score.</div>
+    <div class="meta">
+        <div><div class="k">Версия приложения</div><div class="val">v3.7.7</div></div>
+        <div><div class="k">Модель оценки</div><div class="val">FARM‑Score v3.9</div></div>
+        <div><div class="k">Формат</div><div class="val">Single‑file HTML · Vanilla JS</div></div>
+        <div><div class="k">Объём кода</div><div class="val">≈ 10 224 строк</div></div>
+        <div><div class="k">Дата</div><div class="val">Август 2026</div></div>
+    </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="page page-break">
+    <h2>Содержание</h2>
+    <p class="small">Документ построен от общего к частному: архитектура → потоки данных → движки → подсистемы → практические рецепты доработок.</p>
+    <div class="toc">
+        <div class="grp">Часть I · Обзор</div>
+        <ol>
+            <li><a href="#s1"><span class="n">1</span><span class="t">Назначение и стек</span></a></li>
+            <li><a href="#s2"><span class="n">2</span><span class="t">Архитектура и принципы</span></a></li>
+            <li><a href="#s3"><span class="n">3</span><span class="t">Карта файла по строкам</span></a></li>
+        </ol>
+        <div class="grp">Часть II · Данные</div>
+        <ol>
+            <li><a href="#s4"><span class="n">4</span><span class="t">Поток данных</span></a></li>
+            <li><a href="#s5"><span class="n">5</span><span class="t">Модель данных</span></a></li>
+            <li><a href="#s6"><span class="n">6</span><span class="t">Парсер отчётности</span></a></li>
+            <li><a href="#s7"><span class="n">7</span><span class="t">Реактивный стейт</span></a></li>
+        </ol>
+        <div class="grp">Часть III · Движки</div>
+        <ol>
+            <li><a href="#s8"><span class="n">8</span><span class="t">Расчёт коэффициентов</span></a></li>
+            <li><a href="#s9"><span class="n">9</span><span class="t">Движок FARM‑Score</span></a></li>
+            <li><a href="#s10"><span class="n">10</span><span class="t">Движок рекомендаций</span></a></li>
+        </ol>
+        <div class="grp">Часть IV · Подсистемы</div>
+        <ol>
+            <li><a href="#s11"><span class="n">11</span><span class="t">Профили (builtin + кастом)</span></a></li>
+            <li><a href="#s12"><span class="n">12</span><span class="t">Сценарный what‑if</span></a></li>
+            <li><a href="#s13"><span class="n">13</span><span class="t">Кеширование и инвалидация</span></a></li>
+            <li><a href="#s14"><span class="n">14</span><span class="t">Печать / PDF</span></a></li>
+            <li><a href="#s15"><span class="n">15</span><span class="t">Рендер вкладок и события</span></a></li>
+        </ol>
+        <div class="grp">Часть V · Вкладки‑подсистемы</div>
+        <ol>
+            <li><a href="#s-constr"><span class="n">16</span><span class="t">Конструктор показателей</span></a></li>
+            <li><a href="#s-mmap"><span class="n">17</span><span class="t">Карта метрик</span></a></li>
+            <li><a href="#s-cmp"><span class="n">18</span><span class="t">Сравнение</span></a></li>
+            <li><a href="#s-dash"><span class="n">19</span><span class="t">Дашборд «Финансовый анализ»</span></a></li>
+            <li><a href="#s-report"><span class="n">20</span><span class="t">Отчёт (конструктор отчёта)</span></a></li>
+            <li><a href="#s-theme"><span class="n">21</span><span class="t">Темизация и подсказки</span></a></li>
+        </ol>
+        <div class="grp">Часть VI · Сопровождение</div>
+        <ol>
+            <li><a href="#s16"><span class="n">22</span><span class="t">Справочник функций</span></a></li>
+            <li><a href="#s17"><span class="n">23</span><span class="t">Рецепты доработок</span></a></li>
+            <li><a href="#s18"><span class="n">24</span><span class="t">Ограничения и риски</span></a></li>
+            <li><a href="#s19"><span class="n">25</span><span class="t">Тестирование</span></a></li>
+            <li><a href="#s20"><span class="n">26</span><span class="t">Глоссарий</span></a></li>
+        </ol>
+    </div>
+</div>
+
+<!-- ============ PART I ============ -->
+<div class="page page-break">
+
+<section id="s1">
+    <span class="sec-num">РАЗДЕЛ 1</span>
+    <h2>Назначение и технологический стек</h2>
+    <p class="lead">FIN ANALYST — браузерный инструмент финансового анализа российской бухгалтерской отчётности (ГИР БО). Пользователь загружает выгрузки .xlsx/.zip с bo.nalog.gov.ru, приложение парсит формы, рассчитывает коэффициенты, интегральный балл FARM‑Score, формирует рекомендации и сценарные прогнозы.</p>
+
+    <h4>Ключевая характеристика: один автономный файл</h4>
+    <p>Всё приложение — это <strong>единственный HTML‑файл</strong> (<code>FinAnalyst_v3.7.7.html</code>, ≈10 224 строк): разметка, стили и логика в одном документе. Нет сборки, нет npm, нет транспиляции. Файл открывается двойным кликом в любом современном браузере и работает полностью на стороне клиента — данные никуда не отправляются.</p>
+
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Зависимость</th><th>Версия</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>SheetJS (xlsx)</td><td>0.18.5</td><td>Чтение .xlsx/.xls в браузере</td></tr>
+            <tr><td>JSZip</td><td>3.10.1</td><td>Распаковка .zip‑архивов выгрузок</td></tr>
+            <tr><td>Google Fonts</td><td>—</td><td>Manrope + JetBrains Mono</td></tr>
+        </tbody>
+    </table></div>
+    <p>Зависимости подключаются с CDN (jsDelivr) с проверкой целостности <code>integrity</code> (SRI). <strong>jsPDF не используется</strong> — печать и PDF теперь делаются через нативный <code>window.print()</code>.</p>
+
+    <div class="note"><span class="tag">Почему single-file</span>
+        Требование заказчика: переносимость и работа без установки. Любой пользователь получает один файл, открывает в Chrome/Edge и сразу работает. Цена — отказ от модульности и сборки.</div>
+
+    <h4>Точные данные о среде</h4>
+    <ul>
+        <li><strong>Локаль:</strong> русская (<code>ru-RU</code>) — форматирование чисел, заголовки, тексты.</li>
+        <li><strong>Целевые браузеры:</strong> Chrome и Edge (Chromium). Печать рассчитана на их движок.</li>
+        <li><strong>Тема оформления:</strong> светлая / тёмная, переключается тумблером. Все цвета заданы CSS‑переменными на <code>:root</code> и переопределяются под <code>@media (prefers-color-scheme: dark)</code> / атрибут <code>data-theme</code> на <code>&lt;html&gt;</code>. Выбор пользователя хранится в <code>fa_theme</code>; при его отсутствии тема берётся из системного <code>prefers-color-scheme</code>.</li>
+        <li><strong>Хранение:</strong> данные компаний — в памяти (не персистятся между сессиями). В <code>localStorage</code> сохраняются: профили FARM (<code>finanalyst_custom_profiles_v1</code>), пользовательские показатели и категории «Конструктора» (<code>fa_custom_metrics_v1</code>, <code>fa_custom_cats_v1</code>), состав дашборда «Финансовый анализ» (<code>fa_dashboard_v1</code>), выбранная тема (<code>fa_theme</code>) и состояния сворачивания панелей (<code>fa_cm_mylib_open</code>, <code>fa_pf_saved_open</code>).</li>
+        <li><strong>Эталон методики:</strong> документ <code>FARM_Score_v3.9.pdf</code> — нормативное описание модели. Код реализует именно его.</li>
+    </ul>
+</section>
+
+<section id="s2" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 2</span>
+    <h2>Архитектура и принципы</h2>
+    <p>Приложение построено как набор <strong>чистых функций расчёта</strong> поверх <strong>реактивного состояния</strong>, с рендером вкладок через генерацию HTML‑строк. Поток управления однонаправленный: мутация состояния → планировщик рендера → перерисовка активной вкладки.</p>
+
+    <div class="diagram">
+        <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif">
+            <rect x="20" y="20" width="720" height="56" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="380" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">СЛОЙ ПРЕДСТАВЛЕНИЯ (UI)</text>
+            <text x="380" y="63" text-anchor="middle" font-size="10.5" fill="#475569">renderReporting · renderAnalysis · renderFarmScore · renderRecommendations · renderCompare · renderScenario · renderConstructor · renderMetricMap · renderReport · renderProfilesTab</text>
+
+            <rect x="20" y="92" width="720" height="56" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+            <text x="380" y="116" text-anchor="middle" font-size="14" font-weight="700" fill="#6d28d9">СЛОЙ СОСТОЯНИЯ</text>
+            <text x="380" y="135" text-anchor="middle" font-size="11" fill="#475569">appState (Proxy) · batchState · scheduleRender · кеши (financials / farmScore / renderedHtml)</text>
+
+            <rect x="20" y="164" width="720" height="56" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <text x="380" y="188" text-anchor="middle" font-size="14" font-weight="700" fill="#047857">СЛОЙ ДОМЕННОЙ ЛОГИКИ (чистые функции)</text>
+            <text x="380" y="207" text-anchor="middle" font-size="11" fill="#475569">calcFinancials · normalize · calcFarmScore · gradeForScore · buildRecommendations · decompose</text>
+
+            <rect x="20" y="236" width="720" height="48" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+            <text x="380" y="257" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">СЛОЙ ДАННЫХ</text>
+            <text x="380" y="275" text-anchor="middle" font-size="11" fill="#475569">processFiles · expandToWorkbookFiles · parseSingleWorkbook · mergeFilesIntoState</text>
+
+            <line x1="380" y1="284" x2="380" y2="296" stroke="#94a3b8" stroke-width="1.5"/>
+        </svg>
+        <div class="dcap">Рис. 2.1 — Четыре слоя. Стрелка управления идёт сверху вниз при загрузке данных и снизу вверх при рендере. Доменный слой не знает про DOM.</div>
+    </div>
+
+    <h4>Пять принципов, которые нужно соблюдать при правках</h4>
+    <ol>
+        <li><strong>Доменные функции — чистые.</strong> <code>calcFinancials</code>, <code>calcFarmScore</code>, <code>normalize</code>, <code>gradeForScore</code> не трогают DOM и не читают глобальный UI‑стейт (кроме <code>appState.farmProfile</code> как параметра по умолчанию). Поэтому их переиспользуют Сценарий и превью Профилей.</li>
+        <li><strong>Единый источник истины — <code>appState</code>.</strong> Любое изменение проходит через Proxy, который планирует ре‑рендер. Не держите «параллельное» состояние в переменных модулей.</li>
+        <li><strong>События — через делегирование.</strong> UI рендерится строками в <code>innerHTML</code>, поэтому слушатели на конкретных узлах не выживают. Используйте <code>data-action="…"</code> + общий делегатор (§15).</li>
+        <li><strong>Кеши инвалидируются явно.</strong> Изменили данные/профиль — вызовите соответствующий <code>clear()</code> (§13). Иначе вкладка покажет устаревший расчёт.</li>
+        <li><strong>Версионируйте каждый релиз.</strong> Любая правка → новый файл <code>FinAnalyst_vX.Y.Z.html</code> + обновление строки версии в 4 местах (заголовок, футер сайдбара, empty‑state, колонтитул печати).</li>
+    </ol>
+
+    <div class="warn"><span class="tag">Компромиссы архитектуры</span>
+        Single‑file + строковый рендер — простота ценой: (1) нет компонентной изоляции — следите за глобальными именами; (2) частичных ре‑рендеров нет, перерисовывается вся вкладка (кеш HTML это смягчает); (3) XSS‑поверхность в строках HTML закрывается <code>escapeHtml</code> для всех пользовательских данных.</div>
+</section>
+
+<section id="s3" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 3</span>
+    <h2>Карта файла по строкам</h2>
+    <p>Ориентиры по <code>FinAnalyst_v3.7.7.html</code> (≈10 224 строк). Номера приблизительные — при правках смещаются, поэтому ищите по якорям‑комментариям <code>// ═══ … ═══</code> и сигнатурам функций. Блоки перечислены в порядке следования в файле.</p>
+
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Строки</th><th>Блок</th><th>Содержимое</th></tr></thead>
+        <tbody>
+            <tr><td>1–27</td><td>head / CDN</td><td>Мета, фавикон (SVG), подключение xlsx, JSZip, шрифтов с SRI</td></tr>
+            <tr><td>28–~2121</td><td>&lt;style&gt;</td><td>Все стили. Секции <code>/* ═══ … ═══ */</code>: SIDEBAR, TABS, FARM, RECOMMENDATIONS, SCENARIO, COMPARE, PROFILES, КАРТА МЕТРИК (<code>#page-metricmap</code>), КОНСТРУКТОР, ОТЧЁТ, METHODOLOGY, @media print. Тёмная тема — переопределения токенов под <code>@media (prefers-color-scheme:dark)</code> и <code>:root[data-theme="dark"]</code></td></tr>
+            <tr><td>~2123–2410</td><td>Разметка‑каркас</td><td>Сайдбар (бренд, футер), топбар, контейнеры вкладок <code>#page-*</code> (reporting/analysis/valuation/recommendations/compare/scenario/constructor/metricmap/report/methodology/profiles), org‑card, модалки</td></tr>
+            <tr><td>~2419–2753</td><td>Парсер</td><td>FORM_TEMPLATES, parseSingleWorkbook, распаковка zip</td></tr>
+            <tr><td>~2754–2920</td><td>Константы модели</td><td>FARM_PROFILES, FARM_SCALE, gradeForScore</td></tr>
+            <tr><td>~3028–3238</td><td>Состояние + утилиты</td><td>appState (Proxy), batchState/scheduleRender, extractYear, escapeHtml, fmt*</td></tr>
+            <tr><td>~3239–3831</td><td>Загрузка + диспетчер</td><td>processFiles, invalidateCaches, updateCompanyDropdown, переключение/диспетчер рендера вкладок (handleMenuClick)</td></tr>
+            <tr><td>~3832–4087</td><td>Отчётность · кеши · коэффициенты</td><td>renderReporting; <code>_cacheFinancials</code>/<code>_cacheFarmScore</code>/<code>_cacheRenderedHtml</code>; <code>_calcFinancialsImpl</code>, <code>calcFinancials</code> (принимает <code>lineOverrides</code>)</td></tr>
+            <tr><td>~4088–4147</td><td>buildBarChart</td><td>SVG бар‑чарт (динамика FARM; переиспользуется в FARM‑Score и Сценарии)</td></tr>
+            <tr><td>~4148–4645</td><td>Реестр + Карта метрик (движок)</td><td><code>INDICATOR_DEFS</code>, metricRegistry, metricSeries, <code>decompose</code> (факторное разложение), <code>window.mmFactorDrivers</code>/<code>mmHasRoot</code></td></tr>
+            <tr><td>~4646–4828</td><td>Карта метрик (рендер)</td><td><code>renderMetricMap</code> — дерево драйверов, торнадо/водопад факторов</td></tr>
+            <tr><td>~4829–4956</td><td>Конструктор (панель/формула)</td><td>renderConstructor, парсер формулы, форматы (коэффициент/процент/<strong>значение</strong>)</td></tr>
+            <tr><td>~4957–6081</td><td>Отчёт (конструктор отчёта)</td><td><code>reportState</code>, <code>RB_BLOCK_DEFS</code>, rbRenderPreview, блоки (FARM‑вердикт/Рекомендации/Динамика/Показатели/Факторы/Сравнение/<strong>Сценарий</strong>), палитра, экспорт/импорт настроек</td></tr>
+            <tr><td>~6082–6386</td><td>Конструктор (карточки)</td><td><code>cmRenderCard</code>, <code>mcParts</code> (общая «начинка» карточки), cm‑хелперы, «Мои показатели»</td></tr>
+            <tr><td>~6387–6470</td><td>Дашборд «Финансовый анализ»</td><td><code>renderAnalysis</code> — настраиваемые карточки (<code>activeIds</code>), спарклайны</td></tr>
+            <tr><td>~6471–6655</td><td>Движок FARM‑Score</td><td>normalize, <code>calcFarmScore(comp, year, prevYear, profileOverride, lineOverrides)</code>, calcFarmScoreBase</td></tr>
+            <tr><td>~6656–7052</td><td>Рендер FARM</td><td>renderFarmScore, buildFarmScaleBar, гейдж, карточки категорий</td></tr>
+            <tr><td>~7053–7479</td><td>Рекомендации</td><td>buildRecommendations (граничные → паттерны → триггеры), renderRecommendations, фильтры</td></tr>
+            <tr><td>~7480–7811</td><td>Печать + Сравнение</td><td>printActiveTab, <code>COMPARE_COLORS</code>, renderCompare (карточки, таблица, легенда у радара)</td></tr>
+            <tr><td>~7812–8169</td><td>Радар сравнения</td><td>buildRadarCompare — режимы «Категории» / «Показатели»</td></tr>
+            <tr><td>~8170–8343</td><td>Профили</td><td>renderProfilesTab, редактор, экспорт/импорт JSON</td></tr>
+            <tr><td>~8344–8922</td><td>Сценарий</td><td>SC_* константы, драйверы, причинные связи, OCF, <code>SC_PRESETS</code>, renderScenario, scUpdate, <code>scRenderTrend</code>/<code>scTrendState</code> (график динамики с прогнозом)</td></tr>
+            <tr><td>~8923–9321</td><td>Методика</td><td>renderMethodology — статический справочный контент</td></tr>
+            <tr><td>~9322–9855</td><td>Инициализация</td><td>boot/DOMContentLoaded, единая система подсказок (<code>.tt</code> / <code>TT_SEL</code>), делегаторы событий (<code>data-action</code>), hash‑навигация, экспортируемый тест‑API</td></tr>
+        </tbody>
+    </table></div>
+
+    <div class="note"><span class="tag">Навигация по коду</span>
+        Быстрый способ найти блок — поиск по якорю. Например <code>// ═══ FARM-Score</code> или сигнатуре <code>function renderScenario</code>. Секции стилей и логики единообразно обёрнуты рамками из <code>═</code>.</div>
+</section>
+
+</div>
+
+<!-- ============ PART II ============ -->
+<div class="page page-break">
+
+<section id="s4">
+    <span class="sec-num">РАЗДЕЛ 4</span>
+    <h2>Поток данных: загрузка → парсинг → стейт → рендер</h2>
+    <p>Полный жизненный цикл от выбора файла пользователем до отрисованного дашборда.</p>
+
+    <div class="diagram">
+        <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" font-family="Manrope,sans-serif">
+            <defs><marker id="a4" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#64748b"/></marker></defs>
+            <g font-size="11.5" fill="#1e293b">
+            <rect x="250" y="14" width="260" height="40" rx="8" fill="#fff7ed" stroke="#fdba74"/>
+            <text x="380" y="33" text-anchor="middle" font-weight="700">Пользователь выбирает файлы</text>
+            <text x="380" y="48" text-anchor="middle" font-size="10" fill="#64748b">drag&amp;drop или input · .xlsx / .xls / .zip</text>
+
+            <rect x="250" y="74" width="260" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="380" y="92" text-anchor="middle" font-weight="700">processFiles(files)</text>
+            <text x="380" y="107" text-anchor="middle" font-size="10" fill="#64748b">guard: проверка наличия XLSX</text>
+
+            <rect x="250" y="138" width="260" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="380" y="156" text-anchor="middle" font-weight="700">expandToWorkbookFiles</text>
+            <text x="380" y="171" text-anchor="middle" font-size="10" fill="#64748b">.zip → JSZip → массив .xlsx‑буферов</text>
+
+            <rect x="250" y="202" width="260" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd"/>
+            <text x="380" y="220" text-anchor="middle" font-weight="700">parseSingleWorkbook (на каждую книгу)</text>
+            <text x="380" y="235" text-anchor="middle" font-size="10" fill="#64748b">FORM_TEMPLATES · extractYear · коды строк</text>
+
+            <rect x="250" y="266" width="260" height="44" rx="8" fill="#ecfdf5" stroke="#6ee7b7"/>
+            <text x="380" y="284" text-anchor="middle" font-weight="700">mergeFilesIntoState</text>
+            <text x="380" y="299" text-anchor="middle" font-size="10" fill="#64748b">в appState.companies[ИНН].data[форма][год]</text>
+
+            <rect x="250" y="330" width="260" height="40" rx="8" fill="#f5f3ff" stroke="#c4b5fd"/>
+            <text x="380" y="349" text-anchor="middle" font-weight="700">invalidateCaches + renderDashboard</text>
+            <text x="380" y="363" text-anchor="middle" font-size="10" fill="#64748b">очистка кешей → перерисовка активной вкладки</text>
+            </g>
+            <line x1="380" y1="54" x2="380" y2="72" stroke="#64748b" stroke-width="1.4" marker-end="url(#a4)"/>
+            <line x1="380" y1="118" x2="380" y2="136" stroke="#64748b" stroke-width="1.4" marker-end="url(#a4)"/>
+            <line x1="380" y1="182" x2="380" y2="200" stroke="#64748b" stroke-width="1.4" marker-end="url(#a4)"/>
+            <line x1="380" y1="246" x2="380" y2="264" stroke="#64748b" stroke-width="1.4" marker-end="url(#a4)"/>
+            <line x1="380" y1="310" x2="380" y2="328" stroke="#64748b" stroke-width="1.4" marker-end="url(#a4)"/>
+        </svg>
+        <div class="dcap">Рис. 4.1 — Конвейер загрузки. Каждый шаг — отдельная функция; границы удобны для отладки (можно логировать промежуточные результаты).</div>
+    </div>
+
+    <div class="note"><span class="tag">Приоритет пересмотренных данных</span>
+        Один и тот же период может прийти из разных отчётов: как основная форма своего года и как <strong>сравнительная колонка</strong> более позднего отчёта (значения там бывают пересмотрены). <code>mergeFilesIntoState</code> для каждого файла определяет отчётный год (максимальный период) и при совпадении ячейки берёт значение из <strong>более позднего</strong> отчёта — результат <strong>не зависит от порядка загрузки</strong> файлов (раньше действовало «первый записал — тот и прав», что давало разный балл при разном порядке выбора файлов, особенно на мобильном). Периоды, где значения из разных отчётов различались, копятся в <code>company._revisedPeriods</code> (для метки ⚠ и сноски в «Отчётности»); провенанс ячейки — в <code>data[форма].srcYear</code>.</div>
+
+    <div class="danger"><span class="tag">Пустое значение не занимает ячейку</span>
+        Наивная реализация записывает прочерк («—», <code>null</code>) в ячейку наравне с числом и проставляет <code>srcYear</code>. Тогда, если первым обработан отчёт, где период раскрыт не полностью, более ранний отчёт с реальным числом отбраковывается по правилу «берём из более позднего» — и результат начинает зависеть от порядка файлов. Типичный случай: отчёт за 2023 г. содержит ОФР только за 2023 и 2022, а за 2021 там прочерк. Теперь <code>null</code> <strong>не проставляет</strong> <code>srcYear</code> и не перекрывает уже записанное число: <code>if (v === null) { if (!(year in tgt.values[code])) tgt.values[code][year] = null; return; }</code>. Проверяется тестом «загрузка в прямом и обратном порядке даёт побайтово одинаковый результат».</div>
+
+    <h4>Жизненный цикл рендера</h4>
+    <p>После загрузки (и при любой смене состояния) работает реактивный цикл:</p>
+    <ol>
+        <li>Код меняет поле <code>appState</code> (например <code>appState.activeMenu = 'scenario'</code>).</li>
+        <li>Сеттер Proxy ставит флаг «грязно» и вызывает <code>scheduleRender()</code> (через microtask/таймер — пакетирование).</li>
+        <li>Планировщик один раз вызывает <code>renderDashboard()</code> — диспетчер.</li>
+        <li>Диспетчер по <code>appState.activeMenu</code> вызывает нужный <code>render*</code> активной вкладки.</li>
+        <li>Рендерер собирает HTML‑строку (используя кеши расчётов) и пишет в <code>innerHTML</code> контейнера вкладки.</li>
+    </ol>
+    <div class="note"><span class="tag">batchState</span>
+        Чтобы несколько мутаций подряд не вызвали несколько перерисовок, оберните их в <code>batchState(() =&gt; { … })</code> — рендер произойдёт один раз после выхода из колбэка.</div>
+</section>
+
+<section id="s5" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 5</span>
+    <h2>Модель данных</h2>
+    <p>Всё состояние держится в <code>appState</code>. Загруженные компании — в <code>appState.companies</code>, ключ — ИНН.</p>
+
+    <h4>Структура компании</h4>
+    <pre><span class="cm">// appState.companies — объект, ключ = ИНН (строка)</span>
+appState.companies[<span class="st">"7707083893"</span>] = {
+  info: {
+    name:   <span class="st">"ПАО Сбербанк"</span>,   <span class="cm">// наименование</span>
+    inn:    <span class="st">"7707083893"</span>,
+    kpp:    <span class="st">"773601001"</span>,
+    okved:  <span class="st">"64.19"</span>,          <span class="cm">// ОКВЭД 2</span>
+    okvedName: <span class="st">"Денежное посредничество"</span>,
+    unit:   <span class="nm">1000</span>             <span class="cm">// единица измерения отчётности (тыс. руб.)</span>
+  },
+  data: {
+    <span class="st">"Баланс"</span>: {            <span class="cm">// форма Ф1</span>
+      <span class="st">"2024"</span>: { <span class="st">"1100"</span>: 5000, <span class="st">"1200"</span>: 3200, ... },  <span class="cm">// код строки → значение</span>
+      <span class="st">"2023"</span>: { ... }
+    },
+    <span class="st">"ОФР"</span>:    { <span class="st">"2024"</span>: { <span class="st">"2110"</span>: ..., <span class="st">"2400"</span>: ... } },  <span class="cm">// Ф2</span>
+    <span class="st">"ОДДС"</span>:   { <span class="st">"2024"</span>: { <span class="st">"4100"</span>: ..., <span class="st">"4111"</span>: ... } }   <span class="cm">// Ф4</span>
+  }
+}</pre>
+
+    <h4>Поля appState</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Поле</th><th>Тип</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>companies</td><td>object</td><td>Все загруженные компании по ИНН</td></tr>
+            <tr><td>currentInn</td><td>string|null</td><td>Активная компания (для одиночных вкладок)</td></tr>
+            <tr><td>selectedYears</td><td>number[]</td><td>Выбранные периоды (year‑chips), сорт. по убыванию</td></tr>
+            <tr><td>activeMenu</td><td>string</td><td>Текущая вкладка: reporting / analysis / valuation / recommendations / compare / scenario / <strong>constructor</strong> / <strong>metricmap</strong> / <strong>report</strong> / methodology / profiles</td></tr>
+            <tr><td>activeFormId</td><td>string|null</td><td>Активная форма во вкладке «Отчётность» (Баланс / ОФР / ОДДС …)</td></tr>
+            <tr><td>farmProfile</td><td>string</td><td>Ключ активного профиля FARM (universal/trade/…/custom_*)</td></tr>
+            <tr><td>compareInns</td><td>string[]</td><td>ИНН компаний, выбранных для сравнения</td></tr>
+            <tr><td>compareBaseInn</td><td>string|null</td><td>Базовая (целевая) компания в «Сравнении»</td></tr>
+            <tr><td>activeIds</td><td>string[]|null</td><td>Состав карточек дашборда «Финансовый анализ». <code>null</code> → все встроенные до гидрации из <code>fa_dashboard_v1</code></td></tr>
+            <tr><td>userMetrics</td><td>object[]</td><td>Пользовательские показатели из «Конструктора» (только для отображения; в FARM‑Score не участвуют)</td></tr>
+        </tbody>
+    </table></div>
+    <div class="note"><span class="tag">Отдельные объекты состояния</span>
+        Помимо <code>appState</code>, вкладки со своим сложным UI держат собственные объекты состояния: <code>reportState</code> (конструктор «Отчёта»), <code>SC</code> (сценарный what‑if), плюс модуль «Карта метрик» — см. соответствующие разделы. Тема оформления хранится вне <code>appState</code> — в атрибуте <code>data-theme</code> и ключе <code>fa_theme</code>.</div>
+
+    <div class="note"><span class="tag">Форма → коды строк</span>
+        Внутри формы данные хранятся как «код строки бухотчётности → число». Например, в Балансе <code>1300</code> — капитал, <code>1500</code> — краткосрочные обязательства. Эти коды — основа всех формул (§8).</div>
+</section>
+
+<section id="s6" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 6</span>
+    <h2>Парсер отчётности</h2>
+    <p>Парсер превращает книгу Excel в структуру <code>data[форма][год][код]</code>. Он устойчив к разным выгрузкам ГИР БО.</p>
+
+    <h4>Как определяется форма</h4>
+    <p>Каждый лист сопоставляется с шаблоном <code>FORM_TEMPLATES</code> по набору маркерных кодов строк. Если на листе встречаются коды баланса (1100/1200/1600…) — это «Баланс»; коды 2110/2400 — «ОФР»; 4100/4110 — «ОДДС».</p>
+
+    <h4>Как определяется год — функция extractYear</h4>
+    <p>Год извлекается из заголовков по приоритету (важно: разные выгрузки пишут дату по‑разному):</p>
+    <ol>
+        <li><strong>«на 31 декабря YYYY»</strong> — маркер отчётной даты баланса.</li>
+        <li><strong>«на 31.12.YYYY»</strong> — числовая форма даты.</li>
+        <li><strong>«за YYYY [год]»</strong> — формулировка ОФР/ОДДС.</li>
+        <li><strong>Фолбэк:</strong> первое правдоподобное 4‑значное число, <em>исключая годы из ссылок на приказы</em> (например «утв. приказом от 02.07.2010 № 66н» — 2010 отбрасывается, потому что справа «№…н», а слева маркеры «приказ/ред./утверждена»).</li>
+    </ol>
+
+    <div class="warn"><span class="tag">Риск парсинга</span>
+        Если выгрузка имеет совсем нестандартные заголовки, год может определиться неверно. Признак — на вкладке «Отчётность» появляется неправильный или лишний столбец‑год. Лечение — расширить паттерны в <code>extractYear</code> (§23, рецепт 4). После загрузки всегда проверяйте годы на вкладке «Отчётность».</div>
+
+    <h4>Распаковка zip</h4>
+    <p><code>expandToWorkbookFiles</code> проверяет каждый файл: если это <code>.zip</code>, он распаковывается через JSZip, и вложенные <code>.xlsx</code> добавляются в очередь парсинга. Отсутствие JSZip обрабатывается явным сообщением.</p>
+</section>
+
+<section id="s7" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 7</span>
+    <h2>Реактивный стейт</h2>
+    <p>Состояние — обычный объект, обёрнутый в <code>Proxy</code>. Сеттер перехватывает запись и планирует ре‑рендер.</p>
+
+    <pre><span class="cm">// Упрощённая схема (реальный код ≈ строка 3012)</span>
+<span class="kw">const</span> _stateData = { companies:{}, currentInn:<span class="kw">null</span>, selectedYears:[], activeMenu:<span class="st">'reporting'</span>,
+                    activeFormId:<span class="kw">null</span>, farmProfile:<span class="st">'universal'</span>, compareInns:[], compareBaseInn:<span class="kw">null</span>,
+                    activeIds:<span class="kw">null</span>, userMetrics:[] };
+
+<span class="kw">const</span> appState = <span class="kw">new</span> <span class="fn">Proxy</span>(_stateData, {
+  set(target, prop, value) {
+    target[prop] = value;
+    <span class="fn">scheduleRender</span>();      <span class="cm">// планирует один перерисовочный проход</span>
+    <span class="kw">return</span> <span class="kw">true</span>;
+  }
+});
+
+<span class="kw">function</span> <span class="fn">batchState</span>(fn) {   <span class="cm">// несколько мутаций — один рендер</span>
+  _batchDepth++; <span class="fn">fn</span>(); _batchDepth--;
+  <span class="kw">if</span> (_batchDepth===0 &amp;&amp; _batchDirty) <span class="fn">renderDashboard</span>();
+}</pre>
+
+    <div class="danger"><span class="tag">Подводный камень</span>
+        Proxy перехватывает только <strong>верхнеуровневые</strong> присваивания. Мутация <em>вложенного</em> объекта (<code>appState.companies[inn].data… = …</code>) НЕ вызовет авто‑рендер. После таких изменений вызывайте рендер/инвалидацию кешей вручную. Именно поэтому загрузка данных в конце явно зовёт <code>invalidateCaches()</code> и <code>renderDashboard()</code>.</div>
+
+    <h4>Прямой доступ к данным</h4>
+    <p>Внутренний объект доступен как <code>_stateData</code> — используется там, где запись НЕ должна планировать рендер (например в обработчике удаления профиля сбрасывается <code>_stateData.farmProfile='universal'</code> без лишней перерисовки).</p>
+</section>
+
+</div>
+
+<!-- ============ PART III ============ -->
+<div class="page page-break">
+
+<section id="s8">
+    <span class="sec-num">РАЗДЕЛ 8</span>
+    <h2>Расчёт коэффициентов — calcFinancials</h2>
+    <p>Функция <code>calcFinancials(comp, year, prevYear, lineOverrides)</code> — основа всех числовых показателей. Возвращает объект <code>raw</code> со всеми коэффициентами и промежуточными суммами за <code>year</code>.</p>
+
+    <h4>Сигнатура</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Параметр</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>comp</td><td>Объект компании из appState.companies</td></tr>
+            <tr><td>year</td><td>Отчётный год (строка/число)</td></tr>
+            <tr><td>prevYear</td><td>Предыдущий год — для показателей, считающихся от средних (ROE, оборачиваемость)</td></tr>
+            <tr><td>lineOverrides</td><td>Переопределения строк отчётности для Сценария «что‑если». null в обычном режиме.</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Чтение строк</h4>
+    <p>Внутри есть хелпер вида <code>gv(form, code)</code> — «get value»: возвращает значение строки <code>code</code> формы <code>form</code> за нужный год, <strong>с учётом</strong> <code>lineOverrides</code> (если код переопределён сценарием — берётся подменённое значение). Это ключ к честному what‑if: один и тот же расчёт работает и на фактических, и на сценарных данных.</p>
+
+    <h4>Группы показателей</h4>
+    <div class="tbl-scroll"><table>
+        <thead><tr><th>Группа</th><th>Показатели</th><th>Из чего</th></tr></thead>
+        <tbody>
+            <tr><td>Ликвидность</td><td>Текущая (CR), Быстрая (QR)</td><td>Оборотные активы / краткосрочные обязательства</td></tr>
+            <tr><td>Устойчивость</td><td>D/E, ICR, автономия</td><td>Капитал, долг, проценты (Ф1+Ф2)</td></tr>
+            <tr><td>Рентабельность</td><td>EBIT%, ROS, ROE</td><td>Прибыль/выручка/капитал (Ф2, средний капитал)</td></tr>
+            <tr><td>Денежный поток</td><td>OCF/D, OCF/CX</td><td>Операционный поток / долг и капвложения (Ф4)</td></tr>
+            <tr><td>Деловая активность</td><td>ATR, RTR</td><td>Выручка / активы и дебиторку (средние)</td></tr>
+        </tbody>
+    </table></div>
+
+    <div class="note"><span class="tag">Средние значения</span>
+        Показатели ROE, ATR, RTR считаются от <em>средних</em> балансовых величин: <code>(значение_year + значение_prevYear) / 2</code>. Если <code>prevYear</code> не передан или нет данных — берётся значение на отчётную дату. Это отражено в коде полем вроде <code>raw.AvgEquity</code>.</div>
+
+    <div class="warn"><span class="tag">Пустой предыдущий период — среднее не берётся</span>
+        Если у предыдущего года <strong>нулевая или нераскрытая валюта баланса</strong> (<code>farmDataIssue(comp, prevYear) === 'no-assets'</code>), усреднение с нулём вдвое занижает базу и во столько же завышает отдачу. Пример из практики: капитал вырос с 0 на 31.12.2021 до 50 819 на 31.12.2022 — среднегодовой выходил 25 409.5, а ROE 199.6% вместо 99.8%. Поэтому в таком случае берётся остаток <strong>на конец</strong> текущего периода:
+        <pre><span class="kw">const</span> prevEmpty = !!prevYear &amp;&amp; <span class="fn">farmDataIssue</span>(comp, prevYear, <span class="kw">null</span>) === <span class="st">'no-assets'</span>;
+<span class="kw">const</span> avg = (form, code) =&gt; {
+  <span class="kw">const</span> cur = <span class="fn">v</span>(form, code), prev = prevEmpty ? <span class="kw">null</span> : <span class="fn">vp</span>(form, code);
+  <span class="kw">return</span> (cur !== <span class="kw">null</span> &amp;&amp; prev !== <span class="kw">null</span>) ? (cur + prev) / 2 : cur;
+};</pre>
+        Правило живёт в <code>calcFinancials</code>, поэтому действует одинаково для FARM‑Score, «Финансового анализа» и пользовательских показателей «Конструктора» со средним. Период с реальным (ненулевым) балансом, но без ОФР и ОДДС (<code>'no-operations'</code>) в усреднении <strong>участвует</strong> — его остатки полезны и точны.</div>
+
+    <h4>Откуда берётся prevYear — farmPrevYear</h4>
+    <p>Напрашивающееся решение — брать предыдущий год из <strong>отмеченных чипов периодов</strong> (<code>years[1] || null</code>). Так делать нельзя: балл за один и тот же год начинает зависеть от того, какие ещё периоды отмечены. Снятие галочки переключает ROE/ATR/RTR со среднегодовых на конечные и обнуляет Delta, а показатели «Конструктора» со средним у первого выбранного периода перестают считаться вовсе. Штатная кнопка «Посл. 3» воспроизводит это в один клик.</p>
+    <pre><span class="cm">// Фильтр периодов управляет тем, ЧТО показано, а не тем, КАК считается балл.</span>
+<span class="kw">function</span> <span class="fn">farmPrevYear</span>(comp, year) {
+  <span class="kw">if</span> (!comp || year == <span class="kw">null</span>) <span class="kw">return</span> <span class="kw">null</span>;
+  <span class="kw">const</span> cur = <span class="fn">Number</span>(year); <span class="kw">if</span> (!<span class="fn">isFinite</span>(cur)) <span class="kw">return</span> <span class="kw">null</span>;
+  <span class="kw">let</span> best = <span class="kw">null</span>;
+  <span class="kw">for</span> (<span class="kw">const</span> y <span class="kw">of</span> <span class="fn">getAllYears</span>(comp)) { <span class="kw">const</span> n = <span class="fn">Number</span>(y); <span class="kw">if</span> (n &lt; cur &amp;&amp; (best === <span class="kw">null</span> || n &gt; <span class="fn">Number</span>(best))) best = y; }
+  <span class="kw">return</span> best;   <span class="cm">// возвращаем в исходном виде — годы хранятся СТРОКАМИ</span>
+}</pre>
+    <div class="danger"><span class="tag">Год — строка, не число</span>
+        <code>getAllYears()</code> возвращает <strong>строки</strong>, и <code>appState.selectedYears</code> тоже заполняется строками. Сравнение обязано идти через <code>Number()</code>, а возвращать нужно исходное значение. При смешении типов <code>cmYears()</code> молча возвращает пустой список, и вкладка «Конструктор» остаётся без периодов — симптом выглядит как «пропали все показатели», а причина в типе.</div>
+    <p>На <code>farmPrevYear</code> переведены двенадцать мест: плашка компании, ряды «Финансового анализа», вкладка FARM‑Score, график динамики, таблица по периодам, обе ветки экспорта в Excel, «Рекомендации», «Сравнение» (карточки и ряд), блок динамики в «Отчёте», движок средних «Конструктора». «Карта метрик», «Сценарий» и «Отчёт» так работали и раньше — они берут годы через <code>getAllYears</code>.</p>
+
+    <div class="warn"><span class="tag">null — это нормально</span>
+        Если у показателя нет знаменателя (например нет краткосрочных обязательств → QR неопределён), <code>calcFinancials</code> возвращает <code>null</code> для этого показателя. Дальше движок FARM решает, что с этим делать (граничные правила — §9). Никогда не подставляйте 0 вместо null — это исказит балл.</div>
+</section>
+
+<section id="s9" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 9</span>
+    <h2>Движок FARM-Score</h2>
+    <p>Это сердце приложения. Балл собирается в три приёма: <strong>нормализация</strong> каждого показателя в 0..1 → <strong>взвешенная сумма</strong> → <strong>Delta‑коррекция</strong> и <strong>грейд</strong>.</p>
+
+    <h4>9.1 Нормализация — normalize(value, indicator)</h4>
+    <p>Переводит сырое значение показателя в балл 0..1 по типу кривой, заданному в профиле:</p>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Тип</th><th>Логика</th><th>Параметры</th></tr></thead>
+        <tbody>
+            <tr><td>linear</td><td>Растёт от min до opt; «выше — лучше»</td><td>min, opt</td></tr>
+            <tr><td>inverse</td><td>Падает от opt до max; «ниже — лучше» (напр. D/E)</td><td>opt, max</td></tr>
+            <tr><td>piecewise</td><td>Кусочная: 0 до min, 0.3 в threshold, 1 в opt</td><td>min, threshold, opt</td></tr>
+        </tbody>
+    </table></div>
+    <p>Тип нормализации — <strong>свойство показателя</strong> (метрики), а не профиля. Профиль меняет только пороги (min/opt/threshold/max) и веса. Результат всегда зажимается в <code>[0, 1]</code>.</p>
+
+    <h4>9.2 Достаточность данных — farmDataIssue</h4>
+    <p>Перед расчётом проверяется, есть ли за период что оценивать. Граничные правила методики написаны для <strong>действующей</strong> компании, где нулевой знаменатель означает «нет нагрузки». На пустом периоде те же правила дают ложно высокий балл: показатели, которые не по чему считать, приносят максимум баллов.</p>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Код</th><th>Условие</th></tr></thead>
+        <tbody>
+            <tr><td>'no-assets'</td><td>Валюта баланса нулевая или не раскрыта: стр. 1600, при отсутствии — 1100 + 1200, при отсутствии — 1700</td></tr>
+            <tr><td>'no-operations'</td><td>Нет ни одного признака деятельности: стр. 2110, 2300, 2400, 4100, 4200, 4300 одновременно нулевые или не раскрыты</td></tr>
+        </tbody>
+    </table></div>
+    <p>При срабатывании <code>calcFarmScore</code> возвращает <strong><code>null</code></strong> — «оценка не выполняется». Слой отрисовки берёт причину той же функцией и подставляет текст через <code>farmDataIssueText()</code>: единый источник правды, логика не дублируется.</p>
+    <div class="warn"><span class="tag">Зачем шесть признаков, а не выручка</span>
+        Управляющая компания может не иметь выручки вовсе, а зарабатывать на дивидендах — они идут в стр. 2310 и далее в 2300 и 2400, минуя 2110. Проверка только по выручке и сальдо текущих операций заблокировала бы работающий холдинг. Шесть строк покрывают и финансовый результат, и все три блока ОДДС.</div>
+    <div class="note"><span class="tag">Практика: самый ранний период всегда балансовый</span>
+        Отчёт за год Y содержит баланс на <strong>три</strong> даты (Y, Y−1, Y−2), а ОФР и ОДДС — за <strong>два</strong> периода (Y, Y−1). Поэтому самая ранняя строка в списке периодов всегда балансовая и отсекается по <code>'no-operations'</code>. На объём анализа это не влияет: один отчёт даёт <strong>два</strong> оцениваемых периода, N отчётов подряд — <strong>N+1</strong>. Проверено на пяти компаниях из пяти.</div>
+    <div class="danger"><span class="tag">Контракт изменился — calcFarmScore может вернуть null</span>
+        Любой новый вызов обязан это проверять. Готовы к <code>null</code>: вкладка FARM‑Score (заглушка с причиной), график динамики (период не попадает в ряд), таблица по периодам (строка «отчётность за период не заполнена»), обе ветки экспорта в Excel, блок «FARM‑вердикт» в «Отчёте», превью профиля, «Сценарий», «Рекомендации», плашка компании. <code>calcFarmScoreBase</code> отдаёт <code>null</code> дальше, из‑за чего Delta следующего года становится 0 — это правильно, фиктивной базы больше нет.</div>
+
+    <h4>9.3 Взвешенная сумма и перераспределение весов (методика §4.4)</h4>
+    <p>Балл = Σ(нормализованное × скорректированный вес) × 100. Перераспределение — <strong>двухшаговое</strong>, а не плоское:</p>
+    <pre><span class="cm">// шаг 1 — вес исключённого показателя делится ВНУТРИ его категории:</span>
+W'j = Wj × (Wкат / (Wкат − Wискл))        <span class="cm">// категория сохраняет исходный вес</span>
+
+<span class="cm">// шаг 2 — если категория выпала целиком, её вес делится между остальными:</span>
+W'кат = Wкат / (1 − Wкат_искл)
+
+<span class="cm">// контроль §4.4: Σ весов рассчитываемых показателей = 100%</span></pre>
+    <div class="danger"><span class="tag">Грабли — не упрощайте до плоской нормировки</span>
+        Соблазнительно написать <code>r.adjWeight = r.weight / totalWeight</code> — плоскую нормировку по всем уцелевшим показателям, без учёта категорий. Расхождение с методикой большое. Пример из методики (нулевая выручка, выпадают EBIT mg, ROS, ATR, RTR): по §4.4 единственный оставшийся ROE забирает всю «Рентабельность» и весит <strong>31.25%</strong>, по плоской схеме — <strong>11.29%</strong>. На реальных данных разница доходила до 12 баллов со сменой грейда. Веса категорий берутся <strong>суммой весов их показателей</strong>, а не из <code>profile.categories</code>, — так формула корректна и на пользовательских профилях; финальная нормировка гарантирует Σ = 1 в любом случае.</div>
+
+    <h4>9.4 Граничные правила</h4>
+    <p>Применяются к показателям, прошедшим проверку достаточности:</p>
+    <div class="tbl-scroll"><table>
+        <thead><tr><th>Ситуация</th><th>Правило</th></tr></thead>
+        <tbody>
+            <tr><td>Нет процентных расходов</td><td>ICR → 1 (полный балл: долг бесплатный = хорошо)</td></tr>
+            <tr><td>Нет краткосрочных обязательств</td><td>QR → 1</td></tr>
+            <tr><td>Нет капвложений (CAPEX)</td><td>OCF/CX → 1</td></tr>
+            <tr><td>Средняя дебиторка = 0</td><td>RTR → 1 (методика §3.5.2 и §4.3). Условие проверяется по <code>raw.AvgDZ === 0</code>, а не по <code>rawVal === null</code>: строка 1230, не раскрытая вовсе, — это «нет данных», показатель пропускается и его вес перераспределяется</td></tr>
+            <tr><td>Отрицательный капитал</td><td>D/E → 0, ROE → 0</td></tr>
+            <tr><td>Отрицательный капитал (итог)</td><td>Балл ограничен сверху значением 39 (потолок грейда E)</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>9.5 Delta-коррекция</h4>
+    <p>Финальный балл слегка корректируется на динамику год‑к‑году:</p>
+    <pre>delta = 0.3 × (baseScore_текущий − baseScore_прошлый)
+delta ∈ [−5, +5]            <span class="cm">// зажимается</span>
+finalScore = clamp(baseScore + delta, 0, 100)</pre>
+    <div class="note"><span class="tag">Предыдущий год для Delta — из данных</span>
+        <code>prevYear</code> для Delta берётся через <code>farmPrevYear(comp, year)</code>, то есть из загруженных данных, а не из отмеченных периодов (см. §8). Методика §5.2 говорит «при отсутствии <strong>данных</strong> за t−1 Delta = 0» — снятая галочка отсутствием данных не является. Если предыдущий период не проходит проверку достаточности, <code>calcFarmScoreBase</code> вернёт <code>null</code> и Delta честно станет 0.</div>
+    <div class="danger"><span class="tag">Грабли — Delta считается той же методикой</span>
+        Прошлогодний балл для Delta ОБЯЗАН считаться <strong>той же методикой</strong>, что и текущий (с граничными правилами). Для этого <code>calcFarmScoreBase</code> делегирует в <code>calcFarmScore(comp, prevYear, null, …)</code> и берёт его <code>baseScore</code>. Раньше тут был упрощённый расчёт без граничных правил — Delta сравнивала «яблоки с апельсинами» и могла дать неверный знак. Не возвращайте упрощённую версию.</div>
+
+    <h4>9.6 Грейд — gradeForScore(score)</h4>
+    <p>Балл → буква A–F по шкале <code>FARM_SCALE</code> (A=85..100, B=70..84, C=55..69, D=40..54, E=25..39, F=0..24).</p>
+    <div class="danger"><span class="tag">Грабли — не пишите матчинг грейда заново</span>
+        Границы шкалы целочисленные с зазорами, а балл дробный. Матчить нужно <strong>только по нижней границе</strong>: <code>FARM_SCALE.find(s =&gt; score &gt;= s.min)</code> (шкала отсортирована по убыванию min). Прежний код <code>score &gt;= s.min &amp;&amp; score &lt;= s.max</code> не находил значения в «щели» (например 84.6) и падал в фолбэк F. Всегда используйте <code>gradeForScore()</code>, не пишите матчинг заново.</div>
+
+    <h4>9.7 Что возвращает calcFarmScore</h4>
+    <pre>{
+  results: [ {key, value, norm, weight, adjWeight, contribution}, ... ],
+  baseScore,    <span class="cm">// до Delta</span>
+  delta,        <span class="cm">// коррекция</span>
+  finalScore,   <span class="cm">// итог 0..100</span>
+  grade,        <span class="cm">// объект из FARM_SCALE {grade,label,color,min,max}</span>
+  totalWeight   <span class="cm">// Σ ИСХОДНЫХ весов рассчитанных показателей (справочно)</span>
+}
+
+<span class="cm">// либо null — если период не проходит проверку достаточности (§9.2)</span></pre>
+    <div class="note"><span class="tag">Параметры profileOverride и lineOverrides</span>
+        Полная сигнатура — <code>calcFarmScore(comp, year, prevYear, profileOverride, lineOverrides)</code>. <strong>4‑й аргумент</strong> <code>profileOverride</code> считает балл по ПРОИЗВОЛЬНОМУ профилю, не трогая <code>appState.farmProfile</code> (превью редактора Профилей — балл совпадает с вкладкой FARM). <strong>5‑й аргумент</strong> <code>lineOverrides</code> прокидывает сценарные переопределения строк в <code>calcFinancials</code> — на нём работают вкладка «Сценарий» и блок «Сценарий» в «Отчёте». Оба override‑режима идут <strong>мимо кеша</strong> — и на чтение, и на запись (см. раздел «Кеширование и инвалидация»).</div>
+    <h4>9.8 Контроль целостности ядра</h4>
+    <div class="danger"><span class="tag">Только для внутреннего обращения</span>
+        Механизм описан здесь, потому что документ внутренний. В публичных материалах (руководство, презентация, справка по безопасности) он <strong>намеренно не раскрывается</strong>.</div>
+    <p>В хвостовом скрипте файла лежит эталонный SHA‑256 исходного текста ядра. При расхождении внизу экрана показывается предупреждение — защита от подмены методики «под чужим именем».</p>
+    <pre><span class="kw">var</span> EXPECTED_CORE_HASH = <span class="st">'…64 hex…'</span>;   <span class="cm">// '__PLACEHOLDER__' — проверка выключена</span>
+
+<span class="cm">// хешируется канонизированный исходник пяти функций:</span>
+[normalize, gradeForScore, farmDataIssue, calcFarmScoreBase, calcFarmScore]</pre>
+    <h4>Канонизация исходника</h4>
+    <p>Раньше хеш считался от «сырого» <code>f.toString()</code> и ломался от любой правки комментария или отступа. Теперь <code>canonCore()</code> вырезает комментарии и сжимает пробелы вне строковых литералов — <strong>хеш зависит только от логики</strong>. Пересчёт нужен лишь при реальном изменении алгоритма, а не при смене номера версии в комментарии.</p>
+    <div class="warn"><span class="tag">Ограничение канонизатора</span>
+        Не используйте регулярные литералы и последовательности <code>//</code> или <code>/*</code> внутри строк ядра — посимвольный разбор на такие случаи не рассчитан.</div>
+    <h4>Порядок пересчёта эталона при релизе</h4>
+    <ol>
+        <li>Изменили любую из пяти функций ядра — сохранили файл, открыли в браузере. Красное предупреждение внизу — <strong>ожидаемо</strong>.</li>
+        <li>Кликнули по строке в предупреждении: готовая строка <code>var EXPECTED_CORE_HASH = '…';</code> копируется в буфер. Консоль и <code>__fcore()</code> не нужны — <code>__fcore()</code> остаётся как ручной способ.</li>
+        <li>Заменили строку эталона в конце файла, перезагрузили с Ctrl+F5 — предупреждение исчезло.</li>
+    </ol>
+    <div class="note"><span class="tag">Что НЕ меняет хеш</span>
+        Правки вне пяти функций ядра: разметка, стили, слой отрисовки, <code>farmPrevYear</code>, <code>calcFinancials</code>, номера версий в заголовке и подвале печати. Подстановка самого <code>EXPECTED_CORE_HASH</code> тоже не меняет хеш — константа лежит вне хешируемых функций, схема самосогласована.</div>
+    <div class="warn"><span class="tag">Кандидат на расширение</span>
+        <code>calcFinancials</code> содержит все формулы показателей, но в состав ядра <strong>не входит</strong>. Добавить её — одна строка в <code>coreSource()</code>, но тогда эталон придётся пересчитывать при любой правке формул. Решение отложено.</div>
+</section>
+
+<section id="s10" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 10</span>
+    <h2>Движок рекомендаций</h2>
+    <p>Рекомендации генерируются из рассчитанных показателей по трёхуровневой логике (раздел 10 методики FARM v3.9).</p>
+
+    <h4>Три уровня</h4>
+    <ol>
+        <li><strong>Граничные условия</strong> — критические ситуации (отрицательный капитал, балл в зоне F). Выводятся первыми.</li>
+        <li><strong>Триггерные рекомендации</strong> — по отдельным показателям, пробившим порог (низкая ликвидность, высокий D/E и т.д.). У каждого триггера — набор конкретных действий.</li>
+        <li><strong>Паттерны</strong> — комбинации показателей, складывающиеся в типовую проблему («агрессивный рост», «кассовый разрыв» и т.п.).</li>
+    </ol>
+
+    <h4>Структура вывода и фильтр</h4>
+    <p>Рендер группирует рекомендации по типам (Граничные / Паттерны / Триггеры / Мониторинг). Карточки‑счётчики сверху кликабельны и фильтруют список по типу (CSS‑классы <code>rec-group</code> / <code>rec-hidden</code>, без перерисовки — состояние не теряется).</p>
+
+    <div class="note"><span class="tag">База расчёта</span>
+        Рекомендации считаются по двум старшим выбранным периодам: старший — база, второй — для Delta. Отжав верхний year‑chip, аналитик может «откатить» оценку на прошлую дату (бэктест). Под фильтрами выводится поясняющая строка «База расчёта: YYYY».</div>
+
+    <h4>Зоны отклонения и порог убытка</h4>
+    <p>Каждому показателю в <code>TRIGGER_RECOMMENDATIONS</code> заданы зоны с порогами нормализованной оценки: <strong>Внимание</strong> (N&nbsp;&lt;&nbsp;0.50), <strong>Риск</strong> (N&nbsp;&lt;&nbsp;0.30) и <strong>Убыток</strong> (N&nbsp;&lt;&nbsp;0.15). Третья зона по методике §7.1.2 существует <strong>только у показателей рентабельности</strong> — EBIT&nbsp;mg, ROS, ROE: они допускают отрицательные значения, и N&nbsp;&lt;&nbsp;0.15 там означает фактический убыток. Перебор идёт сверху вниз, первое совпадение выигрывает (<code>break</code>), поэтому порядок записей внутри показателя значим.</p>
+
+    <h4>Условия паттернов: факт против нормализованной оценки</h4>
+    <p>Условие паттерна получает два аргумента — нормализованные оценки и фактические значения показателей:</p>
+    <pre>if (pattern.condition(norms, rawVals)) { … }</pre>
+    <p>Большинству паттернов достаточно <code>norms</code>: они описывают состояния «показатель просел», где важна степень. Но у П3 «Бумажная прибыль» условие‑ворота качественное — прибыль либо есть, либо нет, — поэтому оно проверяет факт:</p>
+    <pre>condition: (norms, raw) =&gt; raw[<span class="st">'ROS'</span>] &gt; 0
+    &amp;&amp; norms[<span class="st">'OCF/D'</span>] &lt; 0.50 &amp;&amp; norms[<span class="st">'OCF/CX'</span>] &lt; 0.50</pre>
+    <p>Порог намеренно не записан как <code>norms['ROS'] &gt; 0.20</code>, хотя при текущей нормализации это арифметически то же самое: константа зависела бы от параметров <code>min</code>/<code>opt</code> конкретного профиля и в другом профиле сломалась бы молча. Факт наличия прибыли от профиля не зависит.</p>
+
+    <div class="note"><span class="tag">Почему не порог методики</span>
+        §7.2 задаёт условие как <code>ROS ≥ 0.50</code>, но диагноз в соседней ячейке той же таблицы гласит «прибыль по ОФР <strong>положительная</strong>» — это разные утверждения. При линейной нормализации ROS (<code>min −3%</code>, <code>opt 12%</code>) порог 0.50 соответствует рентабельности продаж 4.5%. На реальном контрагенте это дало пропуск: при чистой прибыли 422 млн и ROS 4.3% паттерн молчал, хотя разрыв «прибыль минус операционный поток» у компании вырос за год с 897 млн до 1 438 млн. После правки паттерн срабатывает шесть лет подряд вместо двух. Проверено на 39 оценках: балл, грейд и приоритет не меняются — паттерны не участвуют в расчёте FARM‑Score, они надстраиваются над готовым результатом.</div>
+
+    <p>У П7 и П8 ворота (<code>OCF/D ≥ 0.50</code> и <code>ATR ≥ 0.50</code>) оставлены в нормализованном виде намеренно: там и условие, и диагноз говорят о степени («кэш сохраняется», «выручка растёт»), противоречия нет.</p>
+
+    <h4>Приоритет и его причина</h4>
+    <p>Общий приоритет (методика §7.3) считается по трём равнозначным условиям: активировано граничное условие, сработал критический паттерн (только П1, см. ниже) либо показатель <em>из зоны убытка</em> провалился ниже 0.15. Набор таких показателей выводится из самой таблицы триггеров:</p>
+                <h4>Приоритеты паттернов: перечисление, а не смысл</h4>
+                <p>§7.3 методики задаёт приоритет <strong>перечислением</strong>: «Критический — Паттерн <strong>П1</strong> активирован ИЛИ любой показатель N &lt; 0.15 (зона убытка) ИЛИ активирована рекомендация по граничному условию»; «Высокий — Паттерн <strong>П2–П8</strong> активирован ИЛИ N &lt; 0.30 у двух и более показателей». То есть критический даёт только П1 — он фиксирует неспособность платить <em>сейчас</em> (QR, D/E и OCF/D одновременно ниже половины), тогда как остальные восемь описывают риск в перспективе.</p>
+                <p>До v3.7.7 в <code>COMBINED_PATTERNS</code> у <strong>П6 «Долговая спираль»</strong> стояло <code>priority: 'critical'</code>, а у <strong>П7 и П8</strong> — <code>'medium'</code>. Первое отклонение было видимым: оценка с баллом 68.2 (C) получала «Критический», и на одном экране оказывались «Удовлетворительно» и «требуется немедленное действие». Второе на итоговый приоритет не влияло — ветка «Высокий» срабатывает по условию «активен хотя бы один паттерн», поэтому поле <code>priority</code> у П7/П8 в расчёте не участвовало, — но расходилось с документом.</p>
+                <p>В v3.7.7 все три значения приведены к §7.3: П6, П7 и П8 получили <code>'high'</code>. Замер на 32 оценках: <strong>балл, грейд, набор паттернов и число триггеров не изменились нигде</strong>, приоритет изменился в четырёх случаях — УК Деметра‑Холдинг 2023/2024/2025 и ЛП Транс 2024, все «Критический» → «Высокий». Хеш ядра прежний: <code>COMBINED_PATTERNS</code> в защищаемый состав не входит.</p>
+                <div class="note"><span class="tag">Что ещё меняется вместе с полем</span>Значение <code>priority</code> используется в трёх местах помимо расчёта приоритета: цвет бейджа на карточке паттерна (<code>priorityConfig</code>), цвет нумерации шагов плана и отбор <code>critPats</code> для строки причины. Последнее работает само: при П6 со значением <code>'high'</code> строка перестаёт называть паттерн «критическим» и переходит к следующему по старшинству условию — «сработал паттерн «Долговая спираль»; 2 показ. ниже 30%».</div>
+
+    <pre>const LOSS_ZONE_KEYS = new Set(
+  Object.keys(TRIGGER_RECOMMENDATIONS).filter(k =&gt;
+    TRIGGER_RECOMMENDATIONS[k].some(t =&gt; t.zone === <span class="st">'loss'</span>)));
+const hasLoss = nonBoundaryResults.some(r =&gt;
+  r.norm &lt; 0.15 &amp;&amp; LOSS_ZONE_KEYS.has(r.key));</pre>
+    <p>Правило приоритета и таблица зон физически не могут разъехаться: источник один. Рядом из тех же величин собираются <code>priorityReason</code> (короткая строка «Приоритет Высокий: 2 показ. в зоне риска») и <code>priorityDetail</code> (полный перечень для подсказки), и оба возвращаются из <code>buildRecommendations</code> вместе с приоритетом — рендерер ничего не пересчитывает, поэтому подпись не может разойтись с решением.</p>
+
+    <div class="note"><span class="tag">Почему порог 0.15 сужен до рентабельности</span>
+        §7.3 методики говорит «любой показатель N&nbsp;&lt;&nbsp;0.15 (зона убытка)», но зоны убытка у прочих показателей §7.1.2 не вводит — широкое прочтение противоречит самой методике. На практике оно давало абсурдный вывод: компания с баллом 78 (грейд B) получала приоритет «Критический — требуется немедленное действие» из‑за одного D/E в нуле шкалы. На тестовой выборке из 26 оценок «Критический» стоял в 92% случаев, середина шкалы не встречалась ни разу; после сужения распределение стало 19/4/1/2. Тяжёлые случаи по‑прежнему поднимаются до критического через граничные условия и паттерн П1.</div>
+
+    <h4>Пояснения в интерфейсе</h4>
+    <ul>
+        <li><strong>Определение N — одно на раздел.</strong> Константа <code>N_TIP</code> используется и в подсказке на бейдже зоны, и на значении <code>N=…</code>, и в Справке. Триггер подсказки — класс <code>farm-ind-info</code> + атрибут <code>data-tip</code> (см. раздел «Темизация и единая система подсказок»).</li>
+        <li><strong>Плашки сводки</strong> получают метку (i) из карты <code>RSC_TIP</code>. Общее правило <code>.info-tip</code> заскоуплено под <code>#page-compare</code>/<code>#page-scenario</code>, поэтому для сводки заведено отдельное правило размера — иначе SVG растягивается на всю ячейку.</li>
+        <li><strong>Справка раздела</strong> — тот же сворачиваемый компонент <code>.sc-help</code>, что во вкладке «Сценарий», с общим делегированным обработчиком <code>toggle-sc-help</code> (он ищет <code>closest('.sc-help')</code>, поэтому работает на любой вкладке). По умолчанию свёрнута. Регистр заголовков — назывной, как в «Сценарии»: «Нормализованная оценка (N)», «Состав перечня», а не вопросы.</li>
+    </ul>
+
+    <h4>Иконки раздела</h4>
+    <p>Пути иконок лежат в реестре <code>REC_ICONS</code>, отрисовка — <code>recIcon(key, size)</code>. Источник — <a href="https://tabler.io/icons">Tabler Icons</a> (MIT), сетка 24×24 и обводка 2 совпадают с иконками меню. Поле <code>icon</code> в <code>COMBINED_PATTERNS</code> хранит <em>имя</em> иконки, а не глиф — данные отделены от отрисовки. Пути вшиты в файл: внешних запросов не добавилось, офлайн‑работа сохранена.</p>
+    <div class="note"><span class="tag">Почему не эмодзи</span>
+        Эмодзи рисует шрифт операционной системы: на разных машинах и в PDF они выглядят по‑разному, а цветной глиф не наследует <code>currentColor</code> и потому не переключается вместе с тёмной темой. У приоритетов эмодзи‑кружки <code>🔴🟠🟡🟢</code> дополнительно дублировали цвет, уже заданный в <code>pCfg.color</code>, — они заменены элементом <code>.rsc-dot</code>, который берёт цвет из той же переменной.</div>
+</section>
+
+</div>
+
+<!-- ============ PART IV ============ -->
+<div class="page page-break">
+
+<section id="s11">
+    <span class="sec-num">РАЗДЕЛ 11</span>
+    <h2>Подсистема профилей</h2>
+    <p>Профиль FARM задаёт <strong>веса показателей</strong> и <strong>пороги нормализации</strong>. Есть встроенные (отраслевые) и пользовательские профили.</p>
+
+    <h4>Структура профиля</h4>
+    <pre>FARM_PROFILES[<span class="st">"universal"</span>] = {
+  name: <span class="st">"Универсальный"</span>,
+  categories: { liquidity:{name,weight}, stability:{...}, ... },
+  indicators: {
+    QR:  { cat:<span class="st">"liquidity"</span>, weight:0.10, type:<span class="st">"piecewise"</span>, min:0.4, threshold:0.7, opt:1.0 },
+    <span class="st">"D/E"</span>:{ cat:<span class="st">"stability"</span>,  weight:0.12, type:<span class="st">"inverse"</span>,  opt:0.5, max:2.0 },
+    ...  <span class="cm">// всего 10 показателей</span>
+  }
+}</pre>
+    <p>Вес категории = сумма весов входящих показателей. Сумма весов всех показателей должна быть = 100%.</p>
+
+    <h4>Встроенные vs пользовательские</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Аспект</th><th>Встроенные</th><th>Пользовательские</th></tr></thead>
+        <tbody>
+            <tr><td>Ключ</td><td>universal, trade, …</td><td>custom_*</td></tr>
+            <tr><td>Признак</td><td>BUILTIN_PROFILE_KEYS</td><td>не входит в этот set</td></tr>
+            <tr><td>Хранение</td><td>в коде</td><td>localStorage + RAM</td></tr>
+            <tr><td>Редактирование</td><td>read-only</td><td>да (вкладка Профили)</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Жизненный цикл кастомных профилей</h4>
+    <ul>
+        <li><strong>Загрузка:</strong> при старте <code>loadCustomProfiles()</code> читает <code>localStorage['finanalyst_custom_profiles_v1']</code> и подмешивает в общий <code>FARM_PROFILES</code> через <code>Object.assign</code> — поэтому селекторы профиля во всех вкладках видят их автоматически.</li>
+        <li><strong>Сохранение:</strong> <code>saveCustomProfilesLS()</code> сериализует все ключи, не входящие в builtin.</li>
+        <li><strong>Валидация:</strong> <code>validProfileShape()</code> — проверка структуры (10 показателей, категории, имя).</li>
+        <li><strong>Экспорт/импорт:</strong> JSON‑файл с конвертом <code>{schema:'finanalyst-farm-profile', version, name, categories, indicators}</code> — для переноса между машинами.</li>
+        <li><strong>Удаление:</strong> через confirm‑модалку; если удаляемый профиль был активен — откат на <code>universal</code>.</li>
+    </ul>
+
+    <div class="note"><span class="tag">Превью балла = точный движок</span>
+        Редактор Профилей считает превью через <code>calcFarmScore(comp, y, py, draftProfile)</code> с черновым профилем как override. Балл в превью совпадает с вкладкой FARM до десятых — это гарантия согласованности.</div>
+</section>
+
+<section id="s12" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 12</span>
+    <h2>Сценарный what-if</h2>
+    <p>Вкладка «Сценарий» позволяет двигать <strong>строки отчётности</strong> (драйверы) и в реальном времени видеть, как меняется FARM‑балл. Реализован «честный» what‑if: пересчёт идёт через тот же <code>calcFinancials</code> + <code>calcFarmScore</code> с <code>lineOverrides</code>.</p>
+
+    <h4>Состояние сценария — объект SC</h4>
+    <p>Отдельный объект <code>SC</code> (не в appState) хранит: <code>fact</code> (фактические значения строк), <code>cur</code> (текущие/сценарные), режим (<code>mode</code>: auto/manual), тумблеры связей (<code>linkRevenue</code>, <code>linkDebt</code>), активный пресет.</p>
+
+    <h4>Драйверы (SC_DRIVERS)</h4>
+    <p>16 строк из трёх форм, которые можно крутить:</p>
+    <div class="tbl-scroll"><table>
+        <thead><tr><th>Форма</th><th>Драйверы</th></tr></thead>
+        <tbody>
+            <tr><td>Баланс (Ф1)</td><td>1300 капитал, 1400 долгоср., 1500 краткоср., 1200 оборотные, 1210 запасы, 1230 дебиторка</td></tr>
+            <tr><td>ОФР (Ф2)</td><td>2110 выручка, 2200 приб. от продаж, 2400 чист. прибыль, 2330 проценты</td></tr>
+            <tr><td>ОДДС (Ф4)</td><td>4111 поступления, 4121 платежи поставщикам, 4123 платежи процентов, 4221 капвложения</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Причинные связи (золотая середина)</h4>
+    <p>Часть строк зависит от других. Связи включаются тумблерами и работают только в авто‑режиме:</p>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Тумблер</th><th>Мастер</th><th>Слейвы (pro-rata)</th></tr></thead>
+        <tbody>
+            <tr><td>linkRevenue</td><td>2110 выручка</td><td>2200, 2400, 4111, 4121 (масштабируются ∝ выручке)</td></tr>
+            <tr><td>linkDebt</td><td>1400+1500 долг</td><td>2330, 4123 проценты (∝ долгу)</td></tr>
+        </tbody>
+    </table></div>
+    <p>Формула слейва: <code>cur[slave] = fact[slave] × (cur[master] / fact[master])</code> — пропорция сохраняет маржу/ставку. Это даёт реалистичный сценарий «рост за счёт объёма» в авто‑режиме; ручной режим позволяет ломать пропорции (рост за счёт цены).</p>
+
+    <h4>OCF-декомпозиция</h4>
+    <p>Операционный поток не двигается напрямую, а собирается из компонентов, чтобы итог сходился с отчётностью:</p>
+    <pre>OCF (4100) = |4111| − |4121| − |4123| + Прочие
+<span class="cm">// Прочие = факт.4100 − (|факт.4111| − |факт.4121| − |факт.4123|), фиксируется при инициализации</span></pre>
+    <p>Это позволяет, двигая выручку (→ 4111, 4121 по связям) и долг (→ 4123), корректно пересчитывать денежный поток, сохраняя «прочие» статьи нетронутыми.</p>
+
+    <h4>Мост к движку — scOverrides()</h4>
+    <p>Функция собирает <code>lineOverrides</code> для <code>calcFinancials</code>: применяет связи, кладёт значения драйверов, пересчитывает производные (<code>1600</code> активы на дельту пассивов; <code>4100</code> из компонентов). Этот объект передаётся в <code>calcFinancials(comp, year, prevYear, overrides)</code> — и весь движок работает на сценарных данных.</p>
+
+    <h4>Пресеты (SC_PRESETS)</h4>
+    <p>Три готовых сценария — <strong>Негативный</strong> (стресс‑тест), <strong>Умеренный</strong> (базовый), <strong>Позитивный</strong> (оптимистичный). Каждый задаёт дельты в % на мастер/независимых строках; слейвы пересчитываются автоматически.</p>
+
+    <div class="warn"><span class="tag">Авто-диапазон −100%</span>
+        В авто‑режиме драйверы ограничены −100%..+300% (строка может максимум обнулиться вниз — защита от ввода нереальных отрицательных активов). В ручном режиме ограничений нет — значение вводится в абсолюте, проценты пересчитываются.</div>
+
+    <h4>График «Динамика FARM‑Score с прогнозом»</h4>
+    <p>Над блоком «% потенциала категории» рендерится бар‑чарт: столбцы фактического FARM‑Score по всем годам (слева направо) + добавочный столбец <strong>«Сценарий»</strong> справа — балл текущего сценария (<code>scen.finalScore</code>). Рисуется функцией <code>scRenderTrend(comp, scenScore)</code>; пересчитывается вживую из <code>scUpdate</code> при каждом движении драйвера / применении пресета / сбросе.</p>
+    <p>Состояние столбца «Сценарий» определяет <code>scTrendState()</code> — от него зависят цвет плашки, заливка зоны и цвет отклонения:</p>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Состояние</th><th>Условие</th><th>Оформление</th></tr></thead>
+        <tbody>
+            <tr><td>Исходный</td><td>нет пресета и <code>SC.cur == SC.fact</code> (прогноз = факт)</td><td>ghost‑плашка, без заливки зоны — только пунктир; отклонение «— 0.0»</td></tr>
+            <tr><td>Ручной</td><td>нет пресета, драйверы изменены вручную</td><td>нейтральный (серый)</td></tr>
+            <tr><td>Негативный / Умеренный / Позитивный</td><td>активен пресет (<code>SC.activePreset</code>)</td><td>цвет по семантике (красный / жёлтый / зелёный)</td></tr>
+        </tbody>
+    </table></div>
+    <p>Над столбцом по центру — плашка состояния и <strong>отклонение</strong> прогноза от факта последнего года (▲ зелёное — выше, ▼ красное — ниже, «—» серое — без изменений). Отклонение считается по <em>округлённым</em> значениям (<code>round(fc,1) − round(факт,1)</code>), чтобы арифметика на графике сходилась. Столбец окрашен по грейду. Плашка и отклонение вынесены <strong>внутрь SVG</strong> — масштабируются вместе с графиком (нет наложений на мобильном); ширина ограничена (<code>max-width</code>), чтобы на десктопе высота оставалась адекватной.</p>
+</section>
+
+<section id="s13" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 13</span>
+    <h2>Кеширование и инвалидация</h2>
+    <p>Три уровня мемоизации гасят повторные расчёты. Ключи кешей включают параметры, влияющие на результат.</p>
+
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Кеш</th><th>Ключ</th><th>Что хранит</th></tr></thead>
+        <tbody>
+            <tr><td>_cacheFinancials</td><td>inn|year|prevYear</td><td>Результат calcFinancials</td></tr>
+            <tr><td>_cacheFarmScore</td><td>inn|year|prevYear|profile</td><td>Результат calcFarmScore</td></tr>
+            <tr><td>_cacheRenderedHtml</td><td>вкладка+контекст</td><td>Готовый HTML вкладки</td></tr>
+        </tbody>
+    </table></div>
+
+    <div class="note"><span class="tag">Ключи устойчивы к фильтру периодов</span>
+        <code>prevYear</code> в ключах больше не зависит от набора отмеченных периодов: он вычисляется через <code>farmPrevYear</code> из данных компании (§8). Комбинаций ключей стало меньше, а значение под одним ключом перестало «плавать» от действий пользователя в фильтре. Ключ <code>_cacheRenderedHtml</code> по‑прежнему включает набор выбранных лет — это корректно, состав отображения от фильтра зависит.</div>
+
+    <h4>Правила инвалидации</h4>
+    <ul>
+        <li><strong>Новые данные:</strong> <code>invalidateCaches()</code> — чистит все три (вызывается в конце загрузки).</li>
+        <li><strong>Смена профиля:</strong> <code>_cacheFarmScore.clear()</code> + <code>_cacheRenderedHtml.clear()</code> (баллы зависят от профиля).</li>
+        <li><strong>Override‑расчёты</strong> (Сценарий, превью профиля, блок «Сценарий» в Отчёте): <code>calcFinancials</code>/<code>calcFarmScore</code> с аргументами <code>lineOverrides</code> или <code>profileOverride</code> идут <strong>мимо кеша</strong> — и на чтение, и на запись. Ключи кешей не включают оверрайды, поэтому и читать, и писать их для таких расчётов нельзя.</li>
+    </ul>
+
+    <div class="danger"><span class="tag">Защита записи кеша при оверрайдах</span>
+        И <code>_cacheFinancials</code>, и <code>_cacheFarmScore</code> обязаны и читать, <strong>и писать</strong> кеш только при отсутствии оверрайдов (<code>if (!useOv) cache.set(…)</code>). Если снять защиту с записи, сценарный расчёт «отравит» кеш факта под тем же ключом — и фактические баллы станут сценарными (например, во вкладке «Сценарий» столбец «Факт» покажет сценарные значения, а в «Отчёте» блоки ниже «Сценария» получат искажённые данные). Это <strong>реальный баг, который уже случался</strong>: <code>calcFinancials</code> защищал чтение, но не запись.</div>
+
+    <div class="danger"><span class="tag">Главная ловушка кешей</span>
+        Если вы добавляете фактор, влияющий на расчёт (новый параметр профиля, новый режим), <strong>включите его в ключ кеша ИЛИ чистите кеш при его смене</strong>. Иначе вкладка покажет устаревший балл. Симптом: «поменял настройку — число не изменилось, пока не переключил вкладку».</div>
+</section>
+
+</div>
+
+<!-- ============ PART IV-b ============ -->
+<div class="page page-break">
+
+<section id="s14">
+    <span class="sec-num">РАЗДЕЛ 14</span>
+    <h2>Печать / PDF</h2>
+    <p>С версии 2.4.0 печать и PDF — единый путь через нативный <code>window.print()</code>. Библиотека jsPDF удалена (≈48 КБ кода). Источник вёрстки один — экранный HTML, поэтому правки контента (например методики) автоматически попадают в печать.</p>
+
+    <h4>Функция printActiveTab()</h4>
+    <ul>
+        <li>Подставляет осмысленный <code>document.title</code> (имя PDF‑файла): «FIN ANALYST — Методика», «… — FARM‑Score — <em>Компания</em>».</li>
+        <li>Восстанавливает заголовок и временные стили по событию <code>afterprint</code>.</li>
+        <li>Для широких таблиц (>7 столбцов) авто‑уменьшает шрифт под портретную ширину A4 — печать не ломается при добавлении лет.</li>
+    </ul>
+
+    <h4>Стили печати — @media print</h4>
+    <ul>
+        <li>Печатается только активная вкладка; сайдбар, кнопки, чипы скрыты.</li>
+        <li>Цвета грейдов/бейджей — через текст и рамки (печатаются без «фоновой графики»).</li>
+        <li>SVG (gauge, радар, sparklines) — цветные.</li>
+        <li>Таблицы: <code>border-collapse: collapse</code> + границы <code>1px</code> (ровная сетка); карточки и радар защищены от разрывов между страницами.</li>
+    </ul>
+
+    <h4>Печать «Отчёта»</h4>
+    <p>Вкладка «Отчёт» готовит печатный «лист» (<code>#rb-page</code>) из включённых блоков. Печать здесь работает и через <strong>системное меню браузера</strong> (Ctrl+P), а не только по кнопке: правила <code>@media print</code> изолируют лист по классам <code>.rb-*</code> (панель блоков, тулбар и остальной UI скрываются, лист растягивается на ширину страницы). Блоки (строки таблиц, карточки, строки блока «Сценарий» <code>.rbsc-row</code>) защищены от разрыва между листами (<code>break-inside: avoid</code>); цветные фоны блоков печатаются за счёт <code>print-color-adjust: exact</code>.</p>
+
+    <div class="note"><span class="tag">Кнопки</span>
+        Все кнопки печати («Печать / PDF» с иконкой принтера) вызывают <code>printActiveTab()</code> через <code>data-action</code>. Старая jsPDF‑кнопка <code>#btn-rec-pdf</code> и мёртвые функции экспорта удалены — не воскрешайте их.</div>
+</section>
+
+<section id="s15" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 15</span>
+    <h2>Рендер вкладок и система событий</h2>
+    <p>UI рендерится строками HTML, интерактивность — через делегирование событий. Это критично понять перед любой правкой UI.</p>
+
+    <h4>Диспетчер рендера</h4>
+    <p><code>renderDashboard()</code> по <code>appState.activeMenu</code> вызывает рендерер активной вкладки и управляет видимостью org‑card / main‑area / empty‑state. Технические вкладки (methodology, profiles) прячут org‑card и main‑area.</p>
+
+    <h4>Делегирование событий через data-action</h4>
+    <pre><span class="cm">// В разметке (строка HTML):</span>
+&lt;button data-action=<span class="st">"goto-profiles"</span>&gt;Профили&lt;/button&gt;
+
+<span class="cm">// Один общий слушатель (в init):</span>
+document.<span class="fn">addEventListener</span>(<span class="st">'click'</span>, (e) =&gt; {
+  <span class="kw">const</span> el = e.target.<span class="fn">closest</span>(<span class="st">'[data-action]'</span>);
+  <span class="kw">if</span> (!el) <span class="kw">return</span>;
+  <span class="kw">const</span> action = el.dataset.action;
+  <span class="kw">if</span> (action === <span class="st">'goto-profiles'</span>) { ... }
+  <span class="kw">else if</span> (action === <span class="st">'print-tab'</span>) { <span class="fn">printActiveTab</span>(); }
+  ...
+});</pre>
+
+    <h4>Где какие делегаторы</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Событие</th><th>Обрабатывает</th></tr></thead>
+        <tbody>
+            <tr><td>click [data-action]</td><td>Главный делегатор: навигация, печать, фильтры, toggle карточек, драйверы сценария</td></tr>
+            <tr><td>change .profile-select</td><td>Смена профиля FARM (синхронно во всех вкладках)</td></tr>
+            <tr><td>change [data-cmp-inn]</td><td>Чекбоксы выбора компаний в Сравнении</td></tr>
+            <tr><td>change [data-pf-*]</td><td>Контролы редактора Профилей</td></tr>
+            <tr><td>input [data-pf-name]</td><td>Имя профиля (живой пересчёт превью)</td></tr>
+        </tbody>
+    </table></div>
+
+    <div class="danger"><span class="tag">Главное правило UI</span>
+        НЕ вешайте <code>addEventListener</code> на конкретные узлы внутри вкладок — при следующем рендере <code>innerHTML</code> их пересоздаст, и слушатель пропадёт. Всегда: атрибут <code>data-action</code> в разметке + ветка в делегаторе. Так интерактивность переживает перерисовку.</div>
+</section>
+
+</div>
+
+<!-- ============ PART V · TABS-SUBSYSTEMS ============ -->
+<div class="page page-break">
+
+<section id="s-constr">
+    <span class="sec-num">РАЗДЕЛ 16</span>
+    <h2>Конструктор показателей</h2>
+    <p>Вкладка <code>constructor</code> позволяет создать <strong>пользовательский показатель</strong> по формуле из строк отчётности и уже существующих показателей. Такие показатели складываются в <code>appState.userMetrics</code> и попадают в реестр наравне со встроенными — их видно в дашборде «Финансовый анализ», «Сравнении» и «Отчёте».</p>
+
+    <div class="danger"><span class="tag">Только отображение</span>
+        Пользовательские показатели <strong>не участвуют в расчёте FARM‑Score</strong>. Набор FARM фиксирован (<code>INDICATOR_DEFS</code> / профиль). Конструктор — про визуализацию и мониторинг произвольных метрик, а не про изменение интегральной модели.</div>
+
+    <h4>Формула и парсер</h4>
+    <p>Выражение состоит из <em>термов</em> (строка отчётности с указанием формы и «вида» значения — на период / на начало / на конец), ссылок на другие показатели (источник <code>М</code>), чисел и операций <code>+ − × / ^</code> со скобками. Парсер проверяет корректность (сбалансированность скобок, приоритет операций) и подсвечивает ошибки.</p>
+
+    <h4>Формат значения (fmt)</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>fmt</th><th>Вид</th><th>Формат</th></tr></thead>
+        <tbody>
+            <tr><td>ratio</td><td>коэффициент</td><td>число с 2 знаками, разрядность</td></tr>
+            <tr><td>pct</td><td>процент</td><td>×100 + «%», разрядность</td></tr>
+            <tr><td>money</td><td><strong>значение</strong></td><td>целое с разрядностью + единица измерения из шапки компании (нижний регистр), напр. «172 608 034 тыс. руб.»</td></tr>
+        </tbody>
+    </table></div>
+    <p>Форматирование — <code>fmtIndicator(val, fmt)</code> поверх <code>fmtGroup</code> (целое с разрядностью, минус U+2212) и <code>fmtGroupDec</code> (группировка целой части с сохранением знака/десятичных). Единица берётся из <code>comp.info.unit</code> (<code>appUnit()</code>). Пробел‑разделитель разрядов в моношрифте поджимается через <code>word-spacing</code>, чтобы не «зиял».</p>
+
+    <h4>Карточка показателя</h4>
+    <p>Карточку рисует <code>cmRenderCard(def, opts)</code>. Общая «начинка» (значение + ед. изм., цвет по <code>getColor(val, good, inv)</code>, шкала‑прогресс, подпись нормы, спарклайн) вынесена в хелпер <code>mcParts(def, val, series, years)</code> — <strong>тот же код</strong> использует дашборд «Финансовый анализ». Правки форматирования делаются в одном месте.</p>
+
+    <div class="note"><span class="tag">Хранение</span>
+        Показатели — <code>fa_custom_metrics_v1</code>, пользовательские категории — <code>fa_custom_cats_v1</code>. Направление показателя — <code>def.inv</code> («меньше = лучше»), норма — <code>def.good = [lo, hi]</code> (для «значения» может быть <code>null</code> → «Норма: не задана»).</div>
+</section>
+
+<section id="s-mmap" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 17</span>
+    <h2>Карта метрик (факторное разложение)</h2>
+    <p>Вкладка <code>metricmap</code> отвечает на вопрос «за счёт чего изменился показатель». Она строит <strong>дерево драйверов</strong> выбранного показателя и <strong>торнадо/водопад</strong> — вклад каждого драйвера в изменение показателя между двумя периодами.</p>
+
+    <h4>Движок — decompose(id, y0, y1)</h4>
+    <p>Показатель описан как узел <code>N[id]</code> с видом операции (произведение / отношение / сумма) и дочерними драйверами. <code>decompose</code> раскладывает изменение <code>val(id, y1) − val(id, y0)</code> на вклады драйверов (аддитивно или по LMDI для мультипликативных узлов) и возвращает <code>{ ok, total, parts:[{id, label, delta}], reason }</code>.</p>
+
+    <div class="danger"><span class="tag">Показатели, обнулённые по методике</span>
+        Некоторые показатели по методике принудительно обнуляются или не определены: ICR при операционном убытке (прибыль от продаж ≤ 0), OCF‑коэффициенты при отрицательном операционном потоке, любые показатели при отрицательном собственном капитале. Такие узлы <strong>не раскладываются на факторы</strong> — <code>decompose</code> возвращает <code>ok:false</code> с текстовым пояснением (<code>zeroWhen</code>/<code>zeroMsg</code>). Не «чините» это разложением — оно будет некорректным.</div>
+
+    <div class="note"><span class="tag">Агрегаты по кодам РСБУ</span>
+        Узлы-агрегаты (итоговые строки: 1100/1200/1300/1400/1500/1600, 2200/2300/2400, 4100/4110/4120) раскрыты на <strong>полную</strong> регламентированную структуру под-кодов Минфина. Значение агрегата с кодом РСБУ берётся из <strong>авторитетной строки-итога</strong> (<code>getVal</code>) — оно совпадает с <code>calcFinancials</code> и всем остальным приложением; сумма под-кодов служит для <em>разложения</em> на факторы, а не для значения. Если в исходной выгрузке ГИР БО итог ≠ сумме под-строк (бывает), <code>decompose</code> дорисовывает фактор <strong>«Прочее (неразнесённое)»</strong>, чтобы Σ вкладов равнялась дельте. Ранее агрегаты считались как сумма <em>неполного</em> набора под-кодов — это занижало/искажало балансовые и прибыльные показатели в Карте метрик (CR, ROE, ROS и др.) относительно остального приложения.</div>
+
+    <div class="note"><span class="tag">Знак строки — из отчётности</span>
+        Для строк, которые могут <strong>менять знак</strong> (налог на прибыль <code>2410</code> — расход или налоговая выгода; собственные акции <code>1320</code>), знак берётся <strong>из отчётности</strong> (вес <code>+1</code>, без модуля). Принудительный модуль со скобочным отображением (флаги <code>abs</code>/<code>neg</code>) оставлен <strong>только</strong> для структурно однонаправленных строк (себестоимость 2120, коммерческие/управленческие 2210/2220, проценты к уплате 2330, прочие расходы 2350, платежи ОДДС 4121–4124/4129). Раньше <code>2410</code> принудительно вычитался по модулю — у компаний с налоговой выгодой (стр.2410 &gt; 0) это переворачивало знак фактора и порождало ложный остаток «Прочее».</div>
+
+    <p>Наружу движок экспортирует <code>window.mmFactorDrivers</code> и <code>window.mmHasRoot(id)</code> — их использует блок «Факторы» в «Отчёте» (то же разложение, но в печатной вёрстке). Рендер вкладки — <code>renderMetricMap()</code>. Пользовательские показатели из «Конструктора» в дереве факторов <strong>не раскладываются</strong> (граф узлов <code>N</code> — только для встроенных показателей).</p>
+</section>
+
+<section id="s-cmp" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 18</span>
+    <h2>Сравнение</h2>
+    <p>Вкладка <code>compare</code> сопоставляет несколько загруженных компаний. Целевая компания (<code>appState.currentInn</code>) выделяется; список сравниваемых — <code>appState.compareInns</code> (мультивыбор через <code>makeCompanyCombo</code> в режиме multi).</p>
+
+    <h4>Состав вкладки</h4>
+    <ul>
+        <li><strong>Карточки компаний</strong> — грейд + FARM‑балл, показатели по категориям (ключевой + разворот «показать все»).</li>
+        <li><strong>Радар</strong> — <code>buildRadarCompare(companyData, mode)</code>, режимы «Категории» (среднее по категории) и «Показатели» (нормализованные баллы). Полигоны окрашены по компаниям; подписи‑аббревиатуры показателей имеют подсказку с полным названием.</li>
+        <li><strong>Таблица показателей</strong> — side‑by‑side; строки перетаскиваются, показатели добавляются/убираются. В заголовках столбцов — цветные точки компаний.</li>
+        <li><strong>Цветовая легенда компаний</strong> — под заголовком радара (легенда стоит у самой диаграммы, а не вверху страницы; целевая компания выделена).</li>
+    </ul>
+
+    <div class="note"><span class="tag">Цвета компаний</span>
+        <code>COMPARE_COLORS</code> — палитра из 8 различимых цветов; цвет назначается по индексу компании в списке. Один и тот же цвет используется в радаре, таблице и легенде — легенда служит цветовым ключом радара, поэтому и стоит рядом с ним.</div>
+</section>
+
+<section id="s-dash" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 19</span>
+    <h2>Дашборд «Финансовый анализ»</h2>
+    <p>Вкладка <code>analysis</code> — настраиваемый дашборд карточек показателей (встроенные + пользовательские). Рендер — <code>renderAnalysis(comp)</code>.</p>
+    <ul>
+        <li><strong>Состав карточек</strong> — <code>appState.activeIds</code> (сохраняется в <code>fa_dashboard_v1</code>; <code>null</code> → все встроенные до гидрации). Реестр показателей — <code>metricRegistry()</code>, ряд значений по годам — <code>metricSeries(comp, def, yearsAsc, allCalc)</code>.</li>
+        <li><strong>Карточки</strong> используют тот же <code>mcParts</code>, что и «Конструктор» (значение, цвет, шкала, норма, спарклайн). Поддержаны перетаскивание, добавление/удаление и кнопка «разложить драйверы» (переход в «Карту метрик»).</li>
+        <li><strong>Спарклайны</strong> — <code>buildSparklineSVG(values, years, opts)</code> (мини‑график динамики в карточке).</li>
+    </ul>
+
+    <h4>Пропуски в ряду спарклайна</h4>
+    <p>Ряд показателя может содержать <code>null</code> — год, за который показатель не считается (нет знаменателя, не заполнена нужная форма). Координата X берётся из <strong>календарного года</strong>, а не из порядкового номера выжившей точки, поэтому пропущенный период сохраняет своё место на оси. Правила отрисовки:</p>
+    <ul>
+        <li>края ряда <strong>не обрезаются</strong>: пустой хвост — это факт «показатель перестал считаться», пустое начало — «ещё не считался». Ось всегда покрывает весь переданный период;</li>
+        <li>непрерывные отрезки (<code>segs</code>) рисуются сплошной линией с градиентной заливкой под каждым; над разрывом заливки нет;</li>
+        <li>между отрезками — пунктирный «мостик» (<code>stroke-dasharray="3 3"</code>, <code>stroke-opacity .5</code>): связь показана, но не измерена. У краевого пропуска соединять нечего — линия просто обрывается;</li>
+        <li>каждый пропуск помечен вертикальным пунктиром (<code>currentColor</code>, opacity .22 — живёт в обеих темах) и прозрачным <code>rect.spark-gap</code> с подсказкой «<em>год</em>: показатель не рассчитан» (та же делегация событий, что у <code>.spark-dot</code>);</li>
+        <li>если валидных значений меньше двух — функция возвращает пустую строку, карточка остаётся без графика.</li>
+    </ul>
+    <p>Подпись <code>.sf-years</code> внизу карточки — это границы <strong>оси</strong> (<code>axisFrom</code>–<code>axisTo</code>), а не крайние значения: иначе пустой хвост исчезал бы и из подписи. Тег дельты правдив только когда сравниваются два последних периода оси подряд (<code>yStep === 1 &amp;&amp; lastYear === axisTo</code>); иначе «г/г» заменяется реальным шагом (<code>21→24</code>, <code>20→21</code>), а заголовок подсказки — с «Год к году» на «Изменение».</p>
+
+    <div class="note"><span class="tag">Почему не проще</span>
+        Прежняя реализация просто отфильтровывала <code>null</code> и раскладывала выжившие точки равномерно по ширине: ряд 2020 → 2021 → 2024 давал три равноудалённые точки и читался как непрерывный рост год за годом — трёхлетняя дыра исчезала. Подстановка нуля вместо <code>null</code> тоже не годится: ноль здесь <strong>настоящее значение</strong> (ROE = 0 — нулевая прибыль, D/E = 0 — отсутствие долга), и график получит выдуманные обвалы там, где данных просто нет. Обрезка пустых краёв «чтобы не съедать ширину» — та же ошибка в профиль: у компании с ROE до 2021 и выбранным периодом до 2025 график сжимался до 2020–2021, и обрыв ряда становился невидимым. <code>buildSparklineSVG</code> в хешируемое ядро не входит — правки отрисовки не требуют пересчёта <code>EXPECTED_CORE_HASH</code> (раздел 9.8).</div>
+</section>
+
+<section id="s-report" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 20</span>
+    <h2>Отчёт (конструктор отчёта)</h2>
+    <p>Вкладка <code>report</code> собирает <strong>печатный отчёт</strong> по компании из включаемых блоков. Состояние — объект <code>reportState</code> (компания, период, список и вкл/выкл блоков, выбранные показатели/факторы/компании). Палитра доступных блоков — <code>RB_BLOCK_DEFS</code>.</p>
+
+    <h4>Блоки отчёта</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Ключ</th><th>Блок</th></tr></thead>
+        <tbody>
+            <tr><td>farm</td><td>FARM‑вердикт (балл, грейд, разбивка по категориям)</td></tr>
+            <tr><td>risks</td><td>Рекомендации (движок buildRecommendations)</td></tr>
+            <tr><td>trend</td><td>Динамика FARM‑Score по годам</td></tr>
+            <tr><td>metrics</td><td>Показатели (значение · норма · отклонение)</td></tr>
+            <tr><td>factor</td><td>Факторы (торнадо‑разложение через <code>mmFactorDrivers</code>)</td></tr>
+            <tr><td>compare</td><td>Сравнение (ранжирование среди загруженных компаний)</td></tr>
+            <tr><td>scenario</td><td><strong>Сценарий</strong> — факт + 3 встроенных пресета FARM‑Score</td></tr>
+        </tbody>
+    </table></div>
+
+    <p>Предпросмотр собирает <code>rbRenderPreview()</code>: перебирает <code>reportState.blocks</code> и для включённых (<code>reportState.on[key]</code>) вызывает билдер блока. Блоки можно включать/выключать, перетаскивать и настраивать; настройки экспортируются/импортируются в JSON.</p>
+
+    <div class="danger"><span class="tag">Блок «Сценарий» — чистый расчёт</span>
+        Блок <code>rbScenarioBlockHTML</code> считает 3 пресета «на лету» тем же движком (<code>calcFarmScore</code> + <code>lineOverrides</code>), но <strong>через локальный хелпер</strong> <code>rbScenarioOverrides</code> — он НЕ трогает глобальное состояние <code>SC</code> вкладки «Сценарий». Иначе рендер отчёта сбрасывал бы настроенный пользователем сценарий. Override‑расчёты идут мимо кеша (см. §13).</div>
+
+    <p>Печать «листа» отчёта — через системное меню браузера или кнопку; изоляция вёрстки описана в разделе «Печать / PDF».</p>
+</section>
+
+<section id="s-theme" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 21</span>
+    <h2>Темизация и единая система подсказок</h2>
+
+    <h4>Светлая / тёмная тема</h4>
+    <p>Все цвета — CSS‑переменные, объявленные на <code>:root</code> (светлая палитра). Тёмная тема переопределяет те же токены двумя способами: под <code>@media (prefers-color-scheme: dark)</code> (системная) и под <code>:root[data-theme="dark"]</code> (явный выбор тумблером). Тумблер выставляет <code>data-theme</code> на <code>&lt;html&gt;</code> и пишет выбор в <code>fa_theme</code>; при отсутствии — берётся системная тема. SVG (гейджи, радар, спарклайны, бар‑чарты) используют <code>var(--…)</code> и адаптируются автоматически.</p>
+
+    <h4>Единая система подсказок (.tt)</h4>
+    <p>Вместо нативных <code>title</code> используется один top‑layer‑тултип <code>.tt</code> в <code>&lt;body&gt;</code>. Триггеры перечислены в селекторе <code>TT_SEL</code> (<code>.info-tip</code>, <code>.sc-lk-info</code>, <code>.cm-info-tip</code>, <code>.sc-mode-info</code>, <code>.cmp-ax-info</code> и др.). Текст подсказки берётся из вложенного спана (<code>.info-bubble</code> / <code>.sc-tip</code> / <code>.cm-info-bubble</code>) либо из атрибута <code>data-tip</code>. Обработчики делегированы на <code>document</code> (<code>pointerover</code>/<code>pointerout</code>/<code>focusin</code>/<code>click</code>) — работает и наведение, и фокус с клавиатуры, и тап на мобильном. Позиционирование учитывает края контейнера и переворачивает «стрелку» при нехватке места снизу.</p>
+
+    <div class="note"><span class="tag">Как добавить подсказку</span>
+        Повесьте на элемент класс из <code>TT_SEL</code> (или добавьте новый класс в <code>TT_SEL</code>) и положите текст во вложенный <code>.info-bubble</code> либо в атрибут <code>data-tip</code>. Для SVG‑подписей подойдёт <code>data-tip</code> + <code>pointer-events</code>. Никаких индивидуальных слушателей — движок делегированный.</div>
+
+    <h4>Тултип спарклайна (.spark-tooltip)</h4>
+    <p>У карточек показателей свой лёгкий тултип — <code>showSparkTip</code>/<code>hideSparkTip</code>, отдельный от <code>.tt</code>. Он <code>position: fixed</code> (координаты совпадают с <code>getBoundingClientRect</code>, иначе при прокрутке уезжает на <code>scrollY</code>) и <strong>прижимается к краям окна</strong>: центрирование по цели ограничено отступом 8px слева и справа, а если сверху не хватает места — подсказка переворачивается под элемент. Без этого длинная подсказка («<em>2025: показатель не рассчитан</em>») у карточки правой колонки выезжала за экран и обрезалась. Триггеры — <code>.spark-dot</code> (значение) и <code>.spark-gap</code> (пропуск), делегация на <code>mouseenter</code>/<code>mouseleave</code> в фазе перехвата.</p>
+</section>
+
+</div>
+
+<!-- ============ PART VI ============ -->
+<div class="page page-break">
+
+<section id="s16">
+    <span class="sec-num">РАЗДЕЛ 22</span>
+    <h2>Справочник ключевых функций</h2>
+
+    <h4>Данные и парсинг</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Функция</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>processFiles(files)</td><td>Точка входа загрузки. Guard XLSX, оркестрация парсинга.</td></tr>
+            <tr><td>expandToWorkbookFiles(files)</td><td>Распаковка zip → массив xlsx‑буферов.</td></tr>
+            <tr><td>parseSingleWorkbook(buf)</td><td>Книга → формы/годы/коды.</td></tr>
+            <tr><td>extractYear(str)</td><td>Год из заголовка (4 приоритета, защита от годов приказов).</td></tr>
+            <tr><td>mergeFilesIntoState(parsed)</td><td>Слияние результата в appState.companies.</td></tr>
+            <tr><td>invalidateCaches()</td><td>Очистка всех трёх кешей.</td></tr>
+            <tr><td>updateCompanyDropdown()</td><td>Пересборка списка компаний (combobox).</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Движки</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Функция</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>calcFinancials(c,y,py,ov)</td><td>Все коэффициенты за год (ov = <code>lineOverrides</code>, сценарий).</td></tr>
+            <tr><td>normalize(value,indicator)</td><td>Показатель → балл 0..1 (linear/inverse/piecewise).</td></tr>
+            <tr><td>calcFarmScore(c,y,py,prof,ov)</td><td>Полный FARM‑расчёт; prof = override профиля, ov = <code>lineOverrides</code> (сценарий).</td></tr>
+            <tr><td>calcFarmScoreBase(c,y,prof)</td><td>baseScore прошлого года для Delta (делегирует в calcFarmScore).</td></tr>
+            <tr><td>gradeForScore(score)</td><td>Балл → грейд A–F (матчинг по нижней границе).</td></tr>
+            <tr><td>buildRecommendations(c,y,py,profileKey)</td><td>Движок рекомендаций: граничные → паттерны → триггеры + сильные стороны.</td></tr>
+            <tr><td>decompose(id,y0,y1)</td><td>Факторное разложение показателя (движок «Карты метрик»): вклад драйверов в изменение.</td></tr>
+            <tr><td>metricRegistry() / metricSeries(…)</td><td>Реестр показателей (встроенные + пользовательские) и ряд значений по годам.</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Рендер и состояние</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Функция</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>renderDashboard()</td><td>Диспетчер рендера активной вкладки.</td></tr>
+            <tr><td>render*()</td><td>Рендереры вкладок: Reporting, Analysis (дашборд), FarmScore, Recommendations, Compare, Scenario, <strong>Constructor</strong>, <strong>MetricMap</strong>, <strong>Report</strong>, ProfilesTab, Methodology.</td></tr>
+            <tr><td>batchState(fn)</td><td>Несколько мутаций — один рендер.</td></tr>
+            <tr><td>printActiveTab()</td><td>Печать/PDF активной вкладки.</td></tr>
+            <tr><td>showNotification / showConfirm</td><td>Тосты и модалка подтверждения.</td></tr>
+            <tr><td>escapeHtml(str)</td><td>Экранирование пользовательских данных в HTML‑строках.</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Конструктор · Карта метрик · Отчёт · графики</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Функция</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>cmRenderCard(def, opts)</td><td>Карточка показателя (Конструктор и дашборд): значение, ед. изм., цвет, шкала, норма, спарклайн.</td></tr>
+            <tr><td>mcParts(def, val, series, years)</td><td>Общая «начинка» карточки — источник цвета/шкалы/нормы/значения/спарклайна для cmRenderCard и дашборда (правки формата — в одном месте).</td></tr>
+            <tr><td>renderMetricMap()</td><td>Вкладка «Карта метрик»: дерево драйверов + торнадо/водопад факторного разложения.</td></tr>
+            <tr><td>renderReport() / rbRenderPreview()</td><td>Вкладка «Отчёт»: сборка предпросмотра из включённых блоков по <code>reportState</code>/<code>RB_BLOCK_DEFS</code>.</td></tr>
+            <tr><td>rbScenarioBlockHTML(c,y,py)</td><td>Блок «Сценарий» в Отчёте: факт + 3 встроенных пресета FARM‑Score.</td></tr>
+            <tr><td>buildRadarCompare(companyData, mode)</td><td>SVG‑радар «Сравнения» (mode = «cat» категории / «ind» показатели).</td></tr>
+            <tr><td>buildBarChart(values, years, opts)</td><td>SVG бар‑чарт динамики FARM‑Score (FARM‑Score и Сценарий).</td></tr>
+            <tr><td>recIcon(key, size)</td><td>SVG‑иконка раздела «Рекомендации» из реестра <code>REC_ICONS</code> (Tabler Icons, MIT). <code>currentColor</code> — цвет наследуется от плашки.</td></tr>
+            <tr><td>buildSparklineSVG(values, years, opts)</td><td>SVG‑спарклайн карточки показателя. Ось X — по календарному году; <code>null</code> сохраняет место, разрыв помечается пунктиром (см. раздел «Дашборд «Финансовый анализ»»).</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Сценарий</h4>
+    <div class="tbl-scroll"><table class="t-mono">
+        <thead><tr><th>Функция</th><th>Назначение</th></tr></thead>
+        <tbody>
+            <tr><td>scInitState(c,y,py)</td><td>Инициализация SC из фактических данных.</td></tr>
+            <tr><td>scApplyLinks()</td><td>Пересчёт слейвов по тумблерам (pro-rata).</td></tr>
+            <tr><td>scOverrides()</td><td>Сборка lineOverrides для движка.</td></tr>
+            <tr><td>scDeriveOcf()</td><td>OCF из компонентов 4111/4121/4123 + прочие.</td></tr>
+            <tr><td>scApplyPreset(name)</td><td>Применить встроенный пресет (neg/mod/pos): дельты по строкам + пересчёт слейвов.</td></tr>
+            <tr><td>scUpdate(skipInput)</td><td>Живой пересчёт вкладки: показатели, гейдж, «% потенциала», график динамики с прогнозом.</td></tr>
+            <tr><td>scRenderTrend(c,scen) / scTrendState()</td><td>График «Динамика FARM‑Score с прогнозом»: столбцы факта по годам + столбец «Сценарий»; состояние задаёт цвет/плашку/отклонение.</td></tr>
+        </tbody>
+    </table></div>
+</section>
+
+</div>
+
+<!-- ============ PART V-b: RECIPES ============ -->
+<div class="page page-break">
+
+<section id="s17">
+    <span class="sec-num">РАЗДЕЛ 23</span>
+    <h2>Рецепты доработок (how-to)</h2>
+    <p>Пошаговые инструкции для типовых изменений. Перед любой правкой — скопируйте файл в новую версию (§24, версионирование).</p>
+
+    <h3>Рецепт 1 — Добавить новый финансовый показатель</h3>
+    <ol>
+        <li><strong>Расчёт.</strong> В <code>calcFinancials</code> (через <code>_calcFinancialsImpl</code>) добавьте вычисление нового коэффициента из строк отчётности (<code>gv(form, code)</code>). Верните <code>null</code>, если знаменатель отсутствует.</li>
+        <li><strong>Профили.</strong> Во ВСЕ профили в <code>FARM_PROFILES</code> добавьте запись в <code>indicators</code>: <code>{cat, weight, type, …пороги}</code>. Скорректируйте веса так, чтобы сумма осталась 100%.</li>
+        <li><strong>Метаданные.</strong> Если показатель участвует в Сценарии — добавьте в <code>SC_IND</code>, <code>SC_RAT_NAMES</code> и при необходимости в драйверы.</li>
+        <li><strong>Тест.</strong> Проверьте, что веса категорий пересчитались и сумма = 100%; что грейд не «поехал».</li>
+    </ol>
+    <div class="warn"><span class="tag">Не забыть</span> Тип нормализации (linear/inverse/piecewise) — свойство показателя, одинаковое во всех профилях. Различаются только пороги и веса.</div>
+
+    <h3>Рецепт 2 — Изменить формулу существующего показателя</h3>
+    <ol>
+        <li>Найдите расчёт в <code>_calcFinancialsImpl</code> (поиск по ключу показателя, напр. <code>ROE</code>).</li>
+        <li>Измените формулу, сохранив контракт: возврат <code>null</code> при невозможности расчёта, использование <code>gv()</code> (чтобы Сценарий продолжал работать через override).</li>
+        <li>Если показатель «средний» (ROE/ATR/RTR) — учтите логику <code>prevYear</code> и средних величин.</li>
+        <li>Сверьтесь с эталоном <code>FARM_Score_v3.9.pdf</code> — формулы должны совпадать с методикой.</li>
+    </ol>
+
+    <h3>Рецепт 3 — Добавить новую вкладку</h3>
+    <ol>
+        <li><strong>Навигация.</strong> В сайдбар добавьте <code>&lt;button class="nav-item" data-menu="myТab"&gt;</code>.</li>
+        <li><strong>Контейнер.</strong> В разметку — <code>&lt;div id="page-mytab" class="page-content"&gt;&lt;div id="mytab-content"&gt;&lt;/div&gt;&lt;/div&gt;</code>.</li>
+        <li><strong>Маршрутизация.</strong> В <code>switchMenu</code>/<code>renderDashboard</code> добавьте ветку и в массив <code>VALID_TABS</code> ключ вкладки.</li>
+        <li><strong>Рендерер.</strong> Напишите <code>renderMyTab()</code> — собирает HTML‑строку, пишет в <code>#mytab-content</code>.</li>
+        <li><strong>Заголовок.</strong> Добавьте подпись в объект <code>titles</code> (switchMenu).</li>
+        <li><strong>События.</strong> Интерактив — через <code>data-action</code> и делегатор.</li>
+    </ol>
+
+    <h3>Рецепт 4 — Расширить распознавание года/формы</h3>
+    <ol>
+        <li><strong>Год:</strong> добавьте паттерн в <code>extractYear</code> ПЕРЕД фолбэком. Сохраните защиту от годов приказов.</li>
+        <li><strong>Форма:</strong> в <code>FORM_TEMPLATES</code> расширьте набор маркерных кодов или добавьте новую форму.</li>
+        <li>Проверьте на проблемной выгрузке: вкладка «Отчётность» должна показать корректные годы/столбцы.</li>
+    </ol>
+
+    <h3>Рецепт 5 — Добавить отраслевой профиль (встроенный)</h3>
+    <ol>
+        <li>В <code>FARM_PROFILES</code> добавьте ключ (напр. <code>construction</code>) с полной структурой (10 показателей, веса = 100%, пороги под отрасль).</li>
+        <li>Ключ автоматически появится в селекторах (группа «Отраслевые») и в редакторе как заготовка «на основе».</li>
+        <li>Если нужна подсказка по ОКВЭД — обновите соответствующий маппинг класс→профиль.</li>
+    </ol>
+
+    <h3>Рецепт 6 — Изменить шкалу грейдов или Delta</h3>
+    <ol>
+        <li><strong>Шкала:</strong> правьте <code>FARM_SCALE</code> (границы/цвета/подписи). Менять матчинг (<code>gradeForScore</code>) НЕ нужно — он работает по нижней границе.</li>
+        <li><strong>Delta:</strong> коэффициент 0.3 и зажим ±5 — в <code>calcFarmScore</code>. Прошлый год берётся через <code>calcFarmScoreBase</code> (не ломайте единую методику, §9.3).</li>
+    </ol>
+</section>
+
+</div>
+
+<div class="page page-break">
+
+<section id="s18">
+    <span class="sec-num">РАЗДЕЛ 24</span>
+    <h2>Известные ограничения и риски</h2>
+
+    <div class="tbl-scroll"><table>
+        <thead><tr><th>Область</th><th>Ограничение / риск</th><th>Митигация</th></tr></thead>
+        <tbody>
+            <tr><td>CDN‑зависимость</td><td>Без интернета не загрузятся xlsx/JSZip/шрифты</td><td>Guard‑сообщения для XLSX и JSZip; можно вшить библиотеки локально при необходимости offline</td></tr>
+            <tr><td>Парсинг года</td><td>Нестандартные заголовки могут дать неверный год</td><td>4 приоритетных паттерна + защита от годов приказов; проверка на вкладке «Отчётность»</td></tr>
+            <tr><td>Персистентность</td><td>Данные компаний теряются при F5</td><td>Осознанное решение; профили сохраняются в localStorage</td></tr>
+            <tr><td>Single‑file</td><td>Нет модульной изоляции, глобальные имена</td><td>Дисциплина именования; уникальные имена style‑объектов</td></tr>
+            <tr><td>Строковый рендер</td><td>XSS при небрежной вставке данных</td><td>escapeHtml для всех пользовательских строк (имя, ИНН и т.д.)</td></tr>
+            <tr><td>Кеши</td><td>Устаревший расчёт при новом факторе</td><td>Включать фактор в ключ кеша или чистить кеш при смене (§13)</td></tr>
+            <tr><td>Печать таблиц</td><td>Браузерная печать не идеальна пиксельно</td><td>collapse + 1px границы + авто‑шрифт для широких таблиц</td></tr>
+            <tr><td>Глубина выгрузки</td><td>Самая ранняя строка в списке периодов приходит только балансом — оценке не подлежит</td><td>Следствие формата РСБУ (§9.2), не дефект. Объём анализа не страдает: N отчётов подряд дают N+1 оцениваемый период</td></tr>
+            <tr><td>Первый год деятельности</td><td>Среднегодовые считаются от нулевого начала — ROE и оборачиваемость выглядят завышенно</td><td>При нулевой валюте баланса предыдущего года берётся остаток на конец (§8). Отдельной пометки «первый год» в интерфейсе пока нет</td></tr>
+            <tr><td>Сценарные связи</td><td>Pro-rata — упрощение реальности</td><td>«Золотая середина»: проходит финансовую логику; ручной режим для тонкой настройки</td></tr>
+        </tbody>
+    </table></div>
+
+    <h4>Неочевидные решения: почему код такой</h4>
+    <p>Ниже — места, которые при беглом чтении выглядят как избыточность или странность, и их легко «упростить» обратно в дефект. Каждое из них уже один раз стоило разбирательства.</p>
+    <div class="tbl-scroll"><table>
+        <thead><tr><th style="width:26%">Решение в коде</th><th style="width:37%">Почему так</th><th>Что будет, если «починить»</th></tr></thead>
+        <tbody>
+            <tr><td>Грейд ищется <strong>только по нижней границе</strong>: <code>FARM_SCALE.find(s =&gt; score &gt;= s.min)</code></td><td>Границы шкалы целочисленные с зазорами, а балл дробный</td><td>Условие <code>score &gt;= s.min &amp;&amp; score &lt;= s.max</code> не находит значения в «щели» (например 84.6) и роняет оценку в фолбэк F</td></tr>
+            <tr><td><code>calcFarmScoreBase</code> делегирует в <code>calcFarmScore</code>, а не считает сам</td><td>Балл прошлого года для Delta обязан считаться той же методикой — с граничными правилами</td><td>Упрощённый расчёт без граничных правил систематически занижает прошлый год: Delta может получить неверный знак</td></tr>
+            <tr><td><code>extractYear</code> — четыре приоритетных шаблона, а не одна регулярка</td><td>В шапках ГИР БО рядом с отчётной датой встречаются годы приказов и нормативов</td><td>Простой поиск «первого четырёхзначного числа» подставляет год приказа — вся отчётность уезжает не в тот период</td></tr>
+            <tr><td>Кеши проверяют <code>if (!useOv)</code> и на чтение, <strong>и на запись</strong></td><td>Ключи кешей не включают сценарные оверрайды</td><td>Сценарный расчёт «отравляет» кеш факта под тем же ключом: во вкладке «Сценарий» столбец «Факт» покажет сценарные числа, а в «Отчёте» поедут блоки ниже</td></tr>
+            <tr><td>Слияние сверяет <code>srcYear</code> и <strong>не даёт прочерку занять ячейку</strong></td><td>Один период приходит из разных отчётов: как основная форма и как сравнительная колонка более позднего</td><td>Правило «первый записал — тот и прав» либо запись прочерка поверх числа делают результат зависимым от порядка загрузки файлов</td></tr>
+            <tr><td>Знак строки берётся из отчётности, а не «выпрямляется» (флаги <code>abs</code>/<code>neg</code>)</td><td>Часть строк меняет знак между периодами — налог на прибыль 2410, собственные акции 1320</td><td>Жёсткое приведение знака ломает водопад и «Мост изменений»: суммы перестают сходиться к итогу</td></tr>
+            <tr><td>Узлы «Карты метрик» имеют <code>zeroWhen</code> и не раскладываются</td><td>Показатели, обнулённые по методике (ICR при операционном убытке, OCF‑коэффициенты при отрицательном потоке), факторно разложить нельзя</td><td>Разложение обнулённого показателя даёт бессмысленные вклады, которые выглядят как расчётная ошибка</td></tr>
+            <tr><td>Перераспределение весов — <strong>двухшаговое</strong> (§9.3)</td><td>Методика §4.4: категория сохраняет свой вес, между категориями делится только выпавшая целиком</td><td>Плоская нормировка <code>weight / totalWeight</code> расходится с методикой до 12 баллов со сменой грейда</td></tr>
+            <tr><td><code>calcFarmScore</code> возвращает <code>null</code> на пустом периоде (§9.2)</td><td>Граничные правила написаны для действующей компании: нулевой знаменатель у них означает «нет нагрузки»</td><td>Формальный расчёт по одному балансу выдаёт грейд вплоть до A — компания без единой строки ОФР выглядит отличной</td></tr>
+            <tr><td>Предыдущий период берётся через <code>farmPrevYear</code>, а не из выбранных чипов (§8)</td><td>Фильтр периодов управляет отображением, а не расчётом</td><td>Балл за один и тот же год начинает зависеть от галочек: снятие галочки меняет грейд в обе стороны, показатели со средним пропадают</td></tr>
+            <tr><td><code>escapeHtml</code> экранирует и апостроф (<code>&amp;#39;</code>)</td><td>Значения подставляются в том числе внутрь одинарных кавычек в атрибутах</td><td>Без апострофа остаётся вектор для инъекции разметки из имени компании или ИНН</td></tr>
+        </tbody>
+    </table></div>
+</section>
+
+<section id="s19" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 25</span>
+    <h2>Тестирование</h2>
+    <p>Движки — чистые функции, поэтому тестируются вызовом из консоли браузера. Ключевые функции экспортированы в <code>window</code> (см. конец файла, блок экспорта тест‑API).</p>
+
+    <h4>Быстрая проверка из консоли</h4>
+    <pre><span class="cm">// 1) Загрузить файл программно</span>
+<span class="kw">const</span> r = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'uploads/…2025….xlsx'</span>);
+<span class="kw">const</span> b = <span class="kw">await</span> r.<span class="fn">blob</span>();
+<span class="kw">await</span> <span class="fn">processFiles</span>([<span class="kw">new</span> <span class="fn">File</span>([b], <span class="st">'c.xlsx'</span>)]);
+
+<span class="cm">// 2) Проверить грейды на границах шкалы</span>
+[84.6, 69.5, 54.9, 39.7, 24.3, 85, 0].<span class="fn">map</span>(s =&gt; <span class="fn">gradeForScore</span>(s).grade);
+<span class="cm">// ожидаем: B, C, D, E, F, A, F</span>
+
+<span class="cm">// 3) Delta — единая методика для обоих периодов</span>
+<span class="kw">const</span> c = appState.companies[appState.currentInn];
+<span class="fn">calcFarmScoreBase</span>(c, prev, <span class="kw">null</span>) === <span class="fn">calcFarmScore</span>(c, prev, <span class="kw">null</span>).baseScore; <span class="cm">// true</span></pre>
+
+    <h4>Чек-лист регрессии перед релизом</h4>
+    <ul>
+        <li>Все <strong>11 вкладок</strong> рендерятся без ошибок в консоли (Отчётность, Финансовый анализ, FARM‑Score, Рекомендации, Сравнение, Сценарий, Конструктор, Карта метрик, Отчёт, Методика, Профили).</li>
+        <li>Грейд в кольце совпадает с грейдом в рекомендациях.</li>
+        <li>Превью балла в Профилях = вкладка FARM для того же профиля.</li>
+        <li>Сценарий: факт‑значения дают тот же балл, что вкладка FARM (состояние «Исходный»); столбец «Сценарий» на графике динамики = баллу гейджа.</li>
+        <li><strong>Кеш:</strong> после применения/сброса сценария фактические баллы корректны (override не «отравил» кеш факта); блоки «Отчёта» ниже «Сценария» показывают фактические значения.</li>
+        <li><strong>Конструктор:</strong> пользовательский показатель отображается в карточке и на дашборде, но НЕ меняет FARM‑Score.</li>
+        <li><strong>Отчёт:</strong> все блоки (включая «Сценарий») рендерятся; вкл/выкл и перетаскивание работают; печать даёт только «лист».</li>
+        <li><strong>Тема:</strong> переключение светлая/тёмная не ломает цвета грейдов и графиков.</li>
+        <li>Печать активной вкладки: только её контент, цвета грейдов читаются.</li>
+        <li>Строка версии обновлена во всех местах (заголовок, футер сайдбара, empty‑state, колонтитул печати).</li>
+    </ul>
+    <div class="note"><span class="tag">Файл tests.html</span> В проекте есть отдельный <code>tests.html</code> — заготовка тестового рантайма. Может использоваться для авто‑проверок движков.</div>
+</section>
+
+<section id="s20" class="page-break">
+    <span class="sec-num">РАЗДЕЛ 26</span>
+    <h2>Глоссарий</h2>
+    <div class="tbl-scroll"><table>
+        <thead><tr><th>Термин</th><th>Значение</th></tr></thead>
+        <tbody>
+            <tr><td><strong>FARM‑Score</strong></td><td>Интегральная рейтинговая оценка (0–100) по 5 группам показателей. FARM = Financial Assessment &amp; Risk Model. Текущая модель — v3.9.</td></tr>
+            <tr><td><strong>Грейд</strong></td><td>Буквенный класс A–F, соответствующий диапазону баллов («Шкала интерпретации», §8 методики). A — отлично, F — кризис.</td></tr>
+            <tr><td><strong>Балл / Score</strong></td><td>Числовое значение 0–100. Грейд — буква, баллы — диапазон (это разные сущности, см. подпись шкалы под кольцом).</td></tr>
+            <tr><td><strong>N (норма)</strong></td><td>Нормализованное значение показателя в диапазоне 0..1 после функции normalize.</td></tr>
+            <tr><td><strong>Профиль</strong></td><td>Набор весов показателей и порогов нормализации. Отраслевой (встроенный) или пользовательский.</td></tr>
+            <tr><td><strong>Драйвер</strong></td><td>Строка отчётности, которую можно двигать в Сценарии (выручка, долг, капитал и т.д.).</td></tr>
+            <tr><td><strong>Конструктор</strong></td><td>Вкладка создания пользовательских показателей по формуле из строк отчётности. Форматы: коэффициент / процент / <strong>значение</strong>. Показатели — только для отображения (в FARM‑Score не участвуют).</td></tr>
+            <tr><td><strong>Карта метрик</strong></td><td>Вкладка факторного разложения: дерево драйверов и «торнадо/водопад» — вклад драйверов в изменение показателя (движок <code>decompose</code>).</td></tr>
+            <tr><td><strong>Отчёт (конструктор отчёта)</strong></td><td>Сборка печатного отчёта из блоков (FARM‑вердикт, Рекомендации, Динамика, Показатели, Факторы, Сравнение, Сценарий); состав/порядок настраиваются, состояние — <code>reportState</code>.</td></tr>
+            <tr><td><strong>Пресет сценария</strong></td><td>Встроенный сценарий (<code>SC_PRESETS</code>): негативный (стресс), умеренный (база), позитивный (оптимизм) — фиксированные дельты по строкам отчётности.</td></tr>
+            <tr><td><strong>Тема (data-theme)</strong></td><td>Светлое/тёмное оформление; цвета заданы CSS‑переменными и переключаются атрибутом <code>data-theme</code> / системным <code>prefers-color-scheme</code>.</td></tr>
+            <tr><td><strong>Слейв / Мастер</strong></td><td>В причинных связях Сценария: мастер (выручка/долг) тянет за собой слейвы (прибыль/потоки/проценты) пропорционально.</td></tr>
+            <tr><td><strong>OCF</strong></td><td>Операционный денежный поток (строка 4100 Ф4). В Сценарии собирается из компонентов 4111/4121/4123 + прочие.</td></tr>
+            <tr><td><strong>Delta‑коррекция</strong></td><td>Поправка финального балла на динамику год‑к‑году: 0.3 × (тек − прош), зажим ±5.</td></tr>
+            <tr><td><strong>Граничные правила</strong></td><td>Корректные значения нормализации для пограничных ситуаций (нет процентов → ICR=1, отриц. капитал → потолок 39 и т.д.).</td></tr>
+            <tr><td><strong>ГИР БО</strong></td><td>Государственный информационный ресурс бухгалтерской отчётности (bo.nalog.gov.ru) — источник данных.</td></tr>
+            <tr><td><strong>Ф1 / Ф2 / Ф4</strong></td><td>Формы отчётности: Ф1 — Бухгалтерский баланс, Ф2 — Отчёт о финрезультатах (ОФР), Ф4 — Отчёт о движении денежных средств (ОДДС).</td></tr>
+        </tbody>
+    </table></div>
+
+    <hr>
+    <div style="display:flex; align-items:center; gap:12px; margin-top:6px;">
+        <svg width="34" height="34" viewBox="17 17 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0"><defs><linearGradient id="faFoot" x1="17" y1="103" x2="103" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#3b82f6"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient></defs><path d="M17.00 103.00 L17.00 80.48 Q17.00 70.15 27.33 70.15 L33.71 70.15 L33.71 103.00 Z" fill="url(#faFoot)"></path><path d="M40.10 103.00 L40.10 68.05 Q40.10 57.73 50.42 57.73 L56.81 57.73 L56.81 103.00 Z" fill="url(#faFoot)"></path><path d="M63.19 103.00 L63.19 50.93 Q63.19 40.60 73.52 40.60 L79.90 40.60 L79.90 103.00 Z" fill="url(#faFoot)"></path><path d="M86.29 103.00 L86.29 27.33 Q86.29 17.00 96.62 17.00 L103.00 17.00 L103.00 103.00 Z" fill="url(#faFoot)"></path></svg>
+        <p class="small" style="margin:0;"><strong>FIN ANALYST</strong> · Техническая документация по коду · версия приложения v3.7.7 · модель FARM‑Score v3.9.<br>
+        Документ предназначен для разработчика, принимающего проект на сопровождение. Эталон бизнес‑логики — <code>FARM_Score_v3.9.pdf</code>. При правках соблюдайте версионирование и чек‑лист регрессии (§25).</p>
+    </div>
+</section>
+
+</div>
+
+
+
+<script>
+  // Подгонка ширины подписи логотипа точно под ширину «FIN ANALYST»
+  // (надёжно при любом шрифте: после загрузки Manrope трекинг пересчитывается).
+  function fitLogoTagline() {
+    var nm = document.querySelector('.cover .wm .nm');
+    var sm = document.querySelector('.cover .wm small');
+    if (!nm || !sm) return;
+    sm.style.alignSelf = 'flex-start';   // не растягивать — мерить ширину текста
+    var nameW = nm.getBoundingClientRect().width - 3; // минус padding-right названия
+    sm.style.letterSpacing = '0px';
+    var natural = sm.getBoundingClientRect().width;
+    var gaps = Math.max(1, sm.textContent.length - 1);
+    var ls = (nameW - natural) / gaps;
+    sm.style.letterSpacing = ls.toFixed(3) + 'px';
+  }
+  window.addEventListener('load', fitLogoTagline);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLogoTagline);
+</script>
+</body>
+</html>
